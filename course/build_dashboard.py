@@ -274,7 +274,8 @@ def embed_figures(md: str, rel: str) -> str:
             print(f"  warning: figure not found: {src} (in {rel})")
             return m.group(0)
         alt = re.sub(r"\s*\b(?:w|h|width|height):\S+", "", alt).strip()
-        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        # Normalise line endings so a build on Windows and on Linux/macOS is identical.
+        data = base64.b64encode(path.read_bytes().replace(b"\r\n", b"\n")).decode("ascii")
         title = m.group(3) or ""
         return f"![{alt}](data:image/svg+xml;base64,{data}{title})"
     return re.sub(r"!\[([^\]]*)\]\(([^)\s]+\.svg)(\s+\"[^\"]*\")?\)", repl, md)
@@ -473,7 +474,7 @@ def main() -> None:
     dictionary = parse_glossary()
     add_course_links(modules, dictionary)
     # dictionary figures: embedded once, shared by every word that uses them
-    dict_figs = {e["fig"]: "data:image/svg+xml;base64," + base64.b64encode((ROOT / e["fig"]).read_bytes()).decode("ascii")
+    dict_figs = {e["fig"]: "data:image/svg+xml;base64," + base64.b64encode((ROOT / e["fig"]).read_bytes().replace(b"\r\n", b"\n")).decode("ascii")
                  for e in dictionary if e.get("fig")}
     data = {"version": VERSION, "built": date.today().isoformat(), "modules": modules, "resources": resources,
             "dictionary": dictionary, "dictionary_path": "course/glossary.md", "dict_figs": dict_figs,

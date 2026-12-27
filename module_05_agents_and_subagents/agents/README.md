@@ -11,3 +11,4 @@ reporting). The description in the agent file still says plainly what it does.
 | Name | Job | Tools | Read-only? | Version | File |
 |------|-----|-------|-----------|---------|------|
 | Themis | Audits a project against the ENCORE structure and reports findings | Read, Grep, Glob | Yes | not yet versioned | `themis.md` |
+| Argus | Reviews research code for bugs that change results, duplication and reproducibility problems, and reports findings | Read, Grep, Glob | Yes | not yet versioned | `argus.md` |

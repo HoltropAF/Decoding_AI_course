@@ -29,10 +29,12 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import sys
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlparse
 
 import requests
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -40,6 +42,23 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 TEMPLATE_PATH = Path(__file__).resolve().parent.parent / "templates" / "structured_bio_prompt.json"
 DEFAULT_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
 DEFAULT_MODEL = "llama3.1:8b"
+LOCAL_HOSTNAMES = {"localhost", "127.0.0.1", "::1"}
+
+
+def normalise_host(host: str) -> str:
+    """Accept 'localhost:11434' or '0.0.0.0' style OLLAMA_HOST values."""
+    if not host.startswith(("http://", "https://")):
+        host = "http://" + host
+    parsed = urlparse(host)
+    hostname = parsed.hostname or "127.0.0.1"
+    if hostname == "0.0.0.0":
+        hostname = "127.0.0.1"
+    port = parsed.port or 11434
+    return f"{parsed.scheme}://{hostname}:{port}"
+
+
+def is_local(host: str) -> bool:
+    return (urlparse(host).hostname or "") in LOCAL_HOSTNAMES
 
 # Synthetic demo: LPS-stimulated murine BMDCs (values are illustrative, not real data).
 DEMO_DEGS = [
@@ -93,22 +112,37 @@ def _pick(header: list[str], candidates: tuple[str, ...]) -> str:
 def load_degs(path: Path | None) -> list[tuple[str, float, float]]:
     if path is None:
         return DEMO_DEGS
-    with path.open(newline="", encoding="utf-8") as fh:
+    # utf-8-sig: Excel's "CSV UTF-8" starts with an invisible byte-order mark.
+    with path.open(newline="", encoding="utf-8-sig") as fh:
         sample = fh.read(2048)
         fh.seek(0)
-        dialect = csv.Sniffer().sniff(sample, delimiters=",\t;")
+        try:
+            dialect = csv.Sniffer().sniff(sample, delimiters=",\t;")
+        except csv.Error:
+            raise SystemExit(f"[error] Cannot tell how {path} is delimited; "
+                             "use commas, tabs or semicolons.")
         reader = csv.DictReader(fh, dialect=dialect)
         header = reader.fieldnames or []
-        g, l, p = _pick(header, GENE_COLS), _pick(header, LFC_COLS), _pick(header, PADJ_COLS)
-        rows = []
+        # R's write.csv() puts the gene names in a first column without a name.
+        g = header[0] if header and header[0] == "" else _pick(header, GENE_COLS)
+        l, p = _pick(header, LFC_COLS), _pick(header, PADJ_COLS)
+        best: dict[str, tuple[str, float, float]] = {}
         for row in reader:
             try:
-                rows.append((row[g].strip(), float(row[l]), float(row[p])))
-            except (ValueError, KeyError):
+                gene, lfc, padj = row[g].strip(), float(row[l]), float(row[p])
+            except (ValueError, KeyError, AttributeError):
                 continue  # skip NA rows
-    if not rows:
-        raise SystemExit(f"[error] No usable rows in {path}")
-    return rows
+            if not gene or math.isnan(lfc) or math.isnan(padj):
+                continue
+            # A gene listed twice: keep its most significant row.
+            if gene not in best or padj < best[gene][2]:
+                best[gene] = (gene, lfc, padj)
+    if not best:
+        raise SystemExit(
+            f"[error] No usable rows in {path}. Numbers need a decimal point "
+            "(4.1, not 4,1), and rows with NA are skipped."
+        )
+    return list(best.values())
 
 
 def format_deg_table(degs: list[tuple[str, float, float]], max_genes: int) -> str:
@@ -179,10 +213,17 @@ def call_ollama(host: str, model: str, system: str, messages: list[dict],
     if schema is not None:
         payload["format"] = schema  # constrained decoding (Ollama >= 0.5)
     try:
-        response = requests.post(f"{host.rstrip('/')}/api/chat", json=payload, timeout=900)
-        response.raise_for_status()
+        response = requests.post(f"{host}/api/chat", json=payload, timeout=900)
     except requests.exceptions.ConnectionError:
         sys.exit(f"[error] Cannot reach Ollama at {host}. Is `ollama serve` running?")
+    except requests.exceptions.RequestException as exc:
+        sys.exit(f"[error] The request to Ollama failed: {exc}")
+    if response.status_code == 404:
+        sys.exit(f"[error] Model '{model}' is not available locally.\n"
+                 f"        Pull it with:  ollama pull {model}")
+    if not response.ok:
+        sys.exit(f"[error] Ollama answered with HTTP {response.status_code}: "
+                 f"{response.text.strip()[:300]}")
     return response.json()["message"]["content"]
 
 
@@ -280,7 +321,8 @@ def main() -> None:
     template = json.loads(TEMPLATE_PATH.read_text(encoding="utf-8"))
     degs = load_degs(args.input)
     deg_table = format_deg_table(degs, args.max_genes)
-    input_genes = {row.split("\t")[0]: float(row.split("\t")[1]) for row in deg_table.splitlines()[1:]}
+    sent = sorted(degs, key=lambda r: r[2])[:args.max_genes]   # the rows in deg_table
+    input_genes = {gene: lfc for gene, lfc, _ in sent}
 
     overrides = {k: v for k, v in {"organism": args.organism,
                                    "comparison": args.comparison}.items() if v}
@@ -290,9 +332,14 @@ def main() -> None:
         print("=== SYSTEM ===\n" + system + "\n\n=== USER ===\n" + user)
         return
 
+    host = normalise_host(args.host)
+    if not is_local(host):
+        print(f"[warning] {host} is NOT a localhost address. Data sent to this "
+              "server leaves your machine. Do not use confidential data.")
+
     temperature = args.temperature if args.temperature is not None \
         else template["constraints"]["temperature"]
-    report, attempts = extract(args.host, args.model, system, user, input_genes,
+    report, attempts = extract(host, args.model, system, user, input_genes,
                      use_schema=not args.no_schema, temperature=temperature,
                      max_retries=template["constraints"]["max_retries_on_validation_error"],
                      num_ctx=args.num_ctx)
@@ -300,7 +347,7 @@ def main() -> None:
     result = {
         "provenance": {
             "model": args.model,
-            "host": args.host,
+            "host": host,
             "template": template["template_name"],
             "template_version": template["template_version"],
             "input": str(args.input) if args.input else "built-in synthetic demo",

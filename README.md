@@ -38,3 +38,4 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install requests ollama pydantic
 ollama pull llama3.1:8b
 python module_01_foundations_and_privacy/exercises/test_ollama_local.py
+```

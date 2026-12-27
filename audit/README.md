@@ -14,7 +14,7 @@
 > | Module 2 (now Module 3) | 20 | 16 | 4 | 0 |
 > | Modules 3–4 (now 4–5) | 30 | 29 | 0 | 1 |
 > | Modules 5–6 (now 6–7) | 27 | 27 | 0 | 0 |
-> | Course resources | 33 | 31 | 1 | 1 |
+> | Course resources | 33 | 30 | 1 | 2 (blog links for tool comparisons; two unused Dictionary terms) |
 > | Newer reading pages (not in the first audit) | 33 | 33 | 0 | 0 |
 >
 > **Still open**

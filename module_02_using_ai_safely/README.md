@@ -80,7 +80,7 @@ whether flagged content can be read by the provider's safety staff. Agents
 deserve a special mention. A coding agent working in a project folder can
 read any file it has permission to open, including data folders, `.env`
 files with passwords and old exports, and whatever it reads is sent along
-as part of the conversation. That's why Modules 5 and 6 spend so much time
+as part of the conversation. That's why Modules 6 and 7 spend so much time
 on keeping agents to the folders they need.
 
 #### Accounts and contracts
@@ -503,7 +503,7 @@ a question for the institution.
 Claude has a reputation for clear, careful writing and for working well
 with long documents, such as a full manuscript or a long protocol. It is
 also one of the strongest models for programming, and Anthropic's Claude
-Code (Modules 4–6) turns it into an agent that can work inside a project
+Code (Modules 5–7) turns it into an agent that can work inside a project
 folder: read files, run tests and propose changes, with your approval.
 Several comparison sites rate Claude's top models highest for complex
 coding and long, multi-step work. That makes it a strong choice for our
@@ -565,7 +565,7 @@ knowing about. For **coding**, GitHub Copilot lives inside your code editor (VS 
 JetBrains, Visual Studio and others). It suggests code as you type, explains
 code, writes tests and, increasingly, carries out larger changes as an
 agent, and you can choose the model behind it, from OpenAI, Anthropic,
-Google and others. Similar tools include Claude Code (Modules 4–6),
+Google and others. Similar tools include Claude Code (Modules 5–7),
 OpenAI's Codex and the Cursor editor. For R and Python they're a big
 time-saver, especially for the boring parts like plots, parsing and tests.
 Treat their suggestions like code from a fast but inexperienced colleague:
@@ -635,7 +635,7 @@ NotebookLM with the PDFs is the tool for understanding a pile of papers,
 Gemini for very long documents, audio and video, and an image generator for
 an illustration on a slide or poster, while a figure for a paper is a job
 for BioRender or your own drawing. And whichever you choose: check the
-output (Module 3), know where your data goes (this chapter), and say how you
+output (Module 4), know where your data goes (this chapter), and say how you
 used it (the AI log on the *About this course* page).
 
 <details class="think"><summary>Pause and think: you want help writing an R function that normalises your unpublished lipidomics matrix. Which tool, and how?</summary>
@@ -710,7 +710,7 @@ database and show you what they found: PubMed itself, Semantic Scholar, or
 AI search tools built on top of the literature, such as Elicit, Consensus
 and Scite, which look up actual papers and quote from them. The research
 modes of ChatGPT, Gemini and Claude also search the web before they answer
-(Module 6 looks at those). Keep in mind that each of these searches its own
+(Module 7 looks at those). Keep in mind that each of these searches its own
 index, often mostly abstracts and open-access papers, so none of them is
 complete. They're good for getting into a topic, not a replacement for a
 proper systematic search.
@@ -744,7 +744,7 @@ about. When your code breaks, paste the error message: it's surprisingly
 good at that. Start a new chat for a new topic, with a short summary of
 what matters, because long rambling chats make it worse rather than better.
 Check anything you'd put in a paper, from numbers and references to gene
-and lipid IDs. And keep the prompts that worked well; Module 4 shows how to
+and lipid IDs. And keep the prompts that worked well; Module 5 shows how to
 make that a habit.
 
 > **Tip:** let it ask the questions. End a bigger request with "Before you

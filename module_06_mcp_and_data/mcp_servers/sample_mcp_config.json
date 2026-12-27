@@ -1,0 +1,61 @@
+{
+  "_comment": [
+    "Sample MCP configuration for an ENCORE project (Module 6). Meant for reading and adapting, not for installing as it is.",
+    "Written for Claude Code: copy to <project>/.mcp.json and start Claude Code in the project root. Other applications use the same ideas but not the same file (VS Code: a 'servers' key; Claude Desktop: local servers only, with absolute paths).",
+    "Claude Code accepts this _comment key (checked December 2026); remove it if your application rejects unknown keys.",
+    "Paths are relative to the project root. Secrets come from environment variables via ${VAR}; never put literal keys here. If a variable is not set, Claude Code warns and sends the literal text ${VAR}.",
+    "encore-docs-readonly: the reference filesystem server in a Docker container. Read-only comes from the 'readonly' mounts, isolation from '--network none'. Data/ is not mounted at all.",
+    "pathway-lookup: the small custom server in mcp_servers/pathway_server.py (one text search against the public Reactome API, GET requests only). 'python' must be the Python where you ran: pip install \"mcp[cli]>=2,<3\" requests",
+    "lab-metadata-api: an invented example of a lab-internal service on this computer (Streamable HTTP on localhost) with a read-only token. Delete it; it does not exist.",
+    "web-fetch: fetches public web pages as markdown, here only from the listed hosts. Fetched content is untrusted input (prompt-injection risk).",
+    "Versions are pinned to what was current in December 2026; check for newer ones before real use.",
+    "Windows: ${PWD} is usually not defined there; replace it with the absolute project path (e.g. C:/Projects/my-encore-project)."
+  ],
+  "mcpServers": {
+    "encore-docs-readonly": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--network",
+        "none",
+        "--mount",
+        "type=bind,src=${PWD}/ProjectDocumentation,dst=/projects/ProjectDocumentation,readonly",
+        "--mount",
+        "type=bind,src=${PWD}/Processing,dst=/projects/Processing,readonly",
+        "--mount",
+        "type=bind,src=${PWD}/0_PROJECT.md,dst=/projects/0_PROJECT.md,readonly",
+        "mcp/filesystem:1.0.2",
+        "/projects"
+      ]
+    },
+    "pathway-lookup": {
+      "command": "python",
+      "args": [
+        "mcp_servers/pathway_server.py"
+      ],
+      "env": {
+        "REACTOME_BASE_URL": "https://reactome.org/ContentService",
+        "REQUEST_TIMEOUT_SECONDS": "30"
+      }
+    },
+    "lab-metadata-api": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LAB_METADATA_READONLY_TOKEN}"
+      }
+    },
+    "web-fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch==2026.12.25",
+        "--allowed-hosts",
+        "reactome.org",
+        "rest.ensembl.org",
+        "pubmed.ncbi.nlm.nih.gov"
+      ]
+    }
+  }
+}

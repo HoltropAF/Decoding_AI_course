@@ -132,7 +132,7 @@ None of this means the idea is dead. Models and datasets keep improving,
 and fine-tuned models do help on some tasks. It's also a fast-moving area:
 this was still the state of play when the page was checked in December
 2026, but look for a newer benchmark before you quote it. But it is the clearest
-example in our field of something the hackathon (Module 7) asks of every
+example in our field of something the hackathon (Module 8) asks of every
 team: before you believe a clever method, compare it with the simplest
 thing that could possibly work.
 
@@ -210,7 +210,7 @@ accuracy there is lower than for single proteins.
 
 A new model in a high-profile journal, with impressive figures and a
 memorable name, is now a weekly event. A handful of questions, most of
-them familiar from Module 7's evaluation plan, sort the strong claims from
+them familiar from Module 8's evaluation plan, sort the strong claims from
 the weak ones.
 
 Start with the baseline. What did the authors compare against, and was it

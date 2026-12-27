@@ -14,7 +14,7 @@ Each module in the dashboard follows the same route:
 | Step | What it is | Where it lives |
 |------|-----------|----------------|
 | 1. **Chapter** | The story: background, ideas, examples. Read this first. | `module_XX/README.md` |
-| 2. **Extra reading** *(only if needed; called* Examples *in Modules 4 and 6)* | Optional pages that go deeper, templates and reference files, example skills and agents. Information everyone needs belongs in the chapter itself, not here | `module_XX/docs/`, `templates/`, `course/*.md` pages, … |
+| 2. **Extra reading** *(only if needed; called* Examples *in Modules 5 and 7)* | Optional pages that go deeper, templates and reference files, example skills and agents. Information everyone needs belongs in the chapter itself, not here | `module_XX/docs/`, `templates/`, `course/*.md` pages, … |
 | 3. **Exercise** | A short practice: 10–20 minutes in a chat assistant or on paper, nothing to install, always on public or synthetic data | The `## Exercise` section of the README |
 | 4. **Self-check** | Questions with hidden answers, a mini-experiment, critical questions | `module_XX/self_check.md` |
 | *(Slides, optional)* | The same ideas in slide form. Not a step in the bar: linked from "Looking ahead" | `module_XX/slides.md` |

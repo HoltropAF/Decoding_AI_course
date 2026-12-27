@@ -64,8 +64,8 @@ This course is about **using** AI well, not building it. By the end you can:
 No programming and no installing: every exercise works in a chat assistant or on paper.
 
 <!--
-This is the promise of the course. Modules 1 and 3 are the heart; Modules 3
-to 5 show how to get more out of the tools, with technical parts people can
+This is the promise of the course. Modules 1 to 4 are the heart; Modules 5
+to 7 show how to get more out of the tools, with technical parts people can
 skim. Ask the room which of the five they care about most.
 -->
 
@@ -78,19 +78,20 @@ skim. Ask the room which of the five they care about most.
 | 1 | Foundations | A picture of how an LLM works, and why it makes things up |
 | 2 | Using AI safely | A data-classification habit; a view on the debates |
 | 3 | Prompting & Context | A prompt you can explain, test and reuse |
-| 4 | Skills & Standards | Standing instructions for your own work |
-| 5 | MCP & Data | Knowing what a connected tool can reach |
-| 6 | Agents & Subagents | Being able to review what an agent may do, and did |
-| 7 | Hackathon | A team project with an honest evaluation |
+| 4 | Making it reliable | The habit of testing an answer before you rely on it |
+| 5 | Skills & Standards | Standing instructions for your own work |
+| 6 | MCP & Data | Knowing what a connected tool can reach |
+| 7 | Agents & Subagents | Being able to review what an agent may do, and did |
+| 8 | Hackathon | A team project with an honest evaluation |
 
-Modules 1–6: 1–2 h each on your own, or read the chapter at home and
-meet for a 2-hour group session. Module 7: teams of 2–4.
+Modules 1–7: 1–2 h each on your own, or read the chapter at home and
+meet for a 2-hour group session. Module 8: teams of 2–4.
 
 <!--
 Emphasise that every module builds on the previous one. Modules can be done
 alone, but the discussion questions work much better in a group. Suggest a
-rhythm: one module every one to two weeks, hackathon after module 6. In
-total about ten hours before the hackathon. The longest chapters take about
+rhythm: one module every one to two weeks, hackathon after module 7. In
+total about eleven hours before the hackathon. The longest chapters take about
 70 minutes to read; tell people in advance which ones those are.
 -->
 

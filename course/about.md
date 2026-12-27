@@ -26,11 +26,11 @@ By the end, you should be able to:
    bias, copyright, energy use, authorship and what journals expect
    (Module 2).
 3. **Know the limitations**: when AI invents things, agrees with you too
-   easily, or is simply out of date, and how to check (Modules 1 and 3).
+   easily, or is simply out of date, and how to check (Modules 1 and 4).
 4. **Use it in your daily work**: which tool for which job, and what data
    may go where (Module 2), plus how to make tools follow your rules, look
-   things up and do small jobs for you (Modules 4 to 6).
-5. **Prompt well**: get what you want out of AI, reliably (Module 3).
+   things up and do small jobs for you (Modules 5 to 7).
+5. **Prompt well**: get what you want out of AI, reliably (Modules 3 and 4).
 
 You don't need to be able to program, and you don't need to install
 anything: a browser and a chat assistant are enough. The course is about
@@ -93,18 +93,18 @@ use (see the AI log in part 2).
 
 ### The route
 
-Start with the Orientation, then do Modules 1 to 6 in order. Modules 1 to
-3 are the heart of the course; Modules 4 to 6 show how to get more out of
+Start with the Orientation, then do Modules 1 to 7 in order. Modules 1 to
+4 are the heart of the course; Modules 5 to 7 show how to get more out of
 the tools, with technical parts you can skim. Brand new to AI? Module 1
 opens with the foundations, all the words in plain language. Do the
 modules alone or in group sessions of about two hours (more fun, and you
 can compare results); one module every week or two is a comfortable pace.
 On your own, a module takes between one and two hours: 30 to 70 minutes of
 reading, depending on the chapter, and about half an hour for the exercise
-and the self-check together. That adds up to roughly ten hours before the
+and the self-check together. That adds up to roughly eleven hours before the
 hackathon.
-Module 7, the hackathon, brings it all together: in teams of two to four,
-after Modules 1 to 6, you combine everything in one research project.
+Module 8, the hackathon, brings it all together: in teams of two to four,
+after Modules 1 to 7, you combine everything in one research project.
 
 ### Inside a module
 
@@ -113,7 +113,7 @@ Every module takes you through the same steps, in this order:
 | Step | What it is |
 |------|-----------|
 | **Chapter** | The story of the topic. Read this first. |
-| **Extra reading** | Optional pages that go deeper, plus templates and reference files, in the modules that have them. In Modules 4 and 6 this step is called *Examples*: ready-made skills and agents to read. |
+| **Extra reading** | Optional pages that go deeper, plus templates and reference files, in the modules that have them. In Modules 5 and 7 this step is called *Examples*: ready-made skills and agents to read. |
 | **Exercise** | Ten to twenty minutes of practice in a chat assistant or on paper, always on public or made-up data. Nothing to install. Optional, but that's where it clicks. |
 | **Self-check** | Questions with hidden answers, a mini-experiment, and critical questions. |
 | **Wrap-up** | Tick off what you did, read back your saved notes, add new ones. |
@@ -199,7 +199,7 @@ dashboard is generated from it; it is meant for training within our lab
 and among friends.
 
 > **In short**
-> - Orientation, Modules 1 to 6 in order, then the hackathon; each module goes chapter, extra reading, exercise, self-check, wrap-up.
+> - Orientation, Modules 1 to 7 in order, then the hackathon; each module goes chapter, extra reading, exercise, self-check, wrap-up.
 > - Start two habits now: a one-line AI log, and five questions before you trust an output.
 > - Your progress stays in this browser; report problems from the menu.
 
@@ -216,7 +216,7 @@ AI changes monthly. Model names, prices, software commands and especially
 the watermarking and EU-rules part describe the autumn of 2026 (each
 carries its own date); the boxes marked
 *AI-researched* are the most time-sensitive. The course also leans towards
-one vendor: the technical parts of Modules 4 to 6 are built around Claude
+one vendor: the technical parts of Modules 5 to 7 are built around Claude
 Code. The ideas transfer to other tools, but try those too.
 
 The parts below change fastest. Each has a "last checked" date; whoever
@@ -231,8 +231,8 @@ text and the date, and notes the change on the
 | Watermarks, provenance labels and the EU AI Act | Module 2, *Can you tell what AI made?* | 27 December 2026 | Every 6 months, and after new EU guidance |
 | The dates of the EU AI Act (including the 2026 "AI Omnibus" amendment) | Module 2, Timeline, Dictionary, References | 27 December 2026 | After any new EU amendment or guidance |
 | Model names, sizes and Ollama commands | Extra reading, *Local models, one step further* | 27 December 2026 | Every 6 months |
-| Claude Code features, settings and commands | Modules 4–6 | 27 December 2026 | Every 6 months |
-| MCP setup and the list of adopters | Module 5 | 27 December 2026 | Yearly |
+| Claude Code features, settings and commands | Modules 5–7 | 27 December 2026 | Every 6 months |
+| MCP setup and the list of adopters | Module 6 | 27 December 2026 | Yearly |
 | Journal and funder rules on AI | Extra reading, *AI in papers, grants and review* | 27 December 2026 | Every 6 months (five of them changed in 2026) |
 | History facts (dates, names) | All modules | 10 October 2026 | Only when a source changes |
 | Links on the References page | References | 8 October 2026 (the papers again on 27 December 2026) | Yearly (check for dead links) |
@@ -260,7 +260,7 @@ fine for this course, not for your own unpublished documents.
 - Which chat assistants a work account may use is for IT to say; ask
   before the first session.
 - The course itself needs no software. The optional "Going further" parts
-  do: those in Modules 4 to 6 use Claude Code, which needs a paid account
+  do: those in Modules 5 to 7 use Claude Code, which needs a paid account
   (who provides it is still open), and installing anything on a work laptop
   may need IT approval.
 - Hackathon dates, mentors and schedule are placeholders.

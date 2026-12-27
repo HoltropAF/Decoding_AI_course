@@ -232,7 +232,7 @@ like any other.
 
 Not by reading the thinking more carefully. Compare the ten genes with
 the table yourself, or better, ask for the code that does the selection
-and run it. Module 3 makes the same point from the other side: let the
+and run it. Module 4 makes the same point from the other side: let the
 model write code for anything it has to calculate, because code can be
 checked and a narrative can't.
 
@@ -262,7 +262,7 @@ up?*), now with a mechanism behind it.
 The second is to ask for steps you can check rather than steps you can
 read. "Explain your reasoning" gives you a story. "Give me the code",
 "quote the sentence from the paper", "list the rows of the table you used"
-gives you something you can hold against the source. Module 3's *How do I
+gives you something you can hold against the source. Module 4's *How do I
 keep it honest?* has prompts for this.
 
 The third is to be most careful in the half-familiar zone. The hallucination

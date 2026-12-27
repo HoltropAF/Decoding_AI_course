@@ -8,19 +8,21 @@ After this module you can:
 
 1. **Write** a five-part prompt (Role, Context, Instruction, Inputs,
    Constraints) for a biological analysis request.
-2. **Choose** a prompting technique (for example few-shot,
+2. **Explain** what the model actually receives each turn (the system
+   prompt, the whole conversation, your files) and why that makes long
+   chats worse and answers vary from run to run.
+3. **Choose** a prompting technique (for example few-shot,
    chain-of-thought, self-consistency or prompt chaining) for a given
-   problem and **test** whether it helped, using a small test set.
-3. **Explain** the three automated layers of JSON enforcement, plus the
-   human check, and what each does *not* guarantee.
-4. **Name** checks that a schema cannot express (e.g. no invented genes)
-   and say who or what has to do them.
-5. **Measure** how consistent an AI answer is from run to run, and **ask**
-   in a way that doesn't invite the model to agree with you.
+   problem, and say how you would find out whether it helped.
+4. **Give** the model the right context: delimited, grounded in material
+   you supply, focused, with the organism and the kind of identifier
+   stated.
+5. **Measure** how consistent an AI answer is from run to run.
 
 ---
 
 ## Knowledge check
+
 
 No pressure, nobody's watching. Try to answer before you peek.
 
@@ -33,18 +35,7 @@ the two, and it is a first defence against instructions hidden in inputs
 (prompt injection).
 </details>
 
-**2. The API's structured-output mode guarantees valid JSON. Why still
-validate in code?**
-
-<details><summary>Answer</summary>
-
-Constrained decoding guarantees *syntax and schema*, not *truth*. The JSON
-can be valid and still contain invented genes, wrong directions, or
-pathways that do not contain the listed genes. Semantic checks and spot
-checks against databases catch those.
-</details>
-
-**3. What is the difference between few-shot prompting and
+**2. What is the difference between few-shot prompting and
 chain-of-thought?**
 
 <details><summary>Answer</summary>
@@ -54,17 +45,7 @@ detail. Chain-of-thought asks for step-by-step reasoning before the answer,
 which helps on multi-step logic. They can be combined.
 </details>
 
-**4. Your schema has `"confidence": "high" | "medium" | "low"`. Is the model's
-confidence calibrated?**
-
-<details><summary>Answer</summary>
-
-Not necessarily. Self-reported confidence is another generated token and is
-often poorly calibrated. Treat it as a weak signal and measure calibration
-(does "high" correspond to higher accuracy?) before relying on it.
-</details>
-
-**5. Which value of `temperature` do you use for extracting pathways, and
+**3. Which value of `temperature` do you use for extracting pathways, and
 why?**
 
 <details><summary>Answer</summary>
@@ -75,17 +56,7 @@ you, and some of the newest cloud models no longer accept a temperature
 at all. There you rely on the prompt and on comparing repeated runs.
 </details>
 
-**6. You put "never invent genes" in the prompt. Why is that not enough?**
-
-<details><summary>Answer</summary>
-
-Instructions reduce but do not eliminate violations. In a pipeline you
-enforce it in code (a semantic check that compares every gene in the
-output with the input list, and a retry on failure). In a chat you are
-that check: compare the genes in the answer with your list.
-</details>
-
-**7. A colleague adds "You are a Nobel-prize-winning immunologist" to every
+**4. A colleague adds "You are a Nobel-prize-winning immunologist" to every
 prompt. Does that make the answers more accurate?**
 
 <details><summary>Answer</summary>
@@ -95,17 +66,7 @@ personas, 2,410 questions) found personas don't improve factual accuracy. A role
 vocabulary; correctness comes from context, constraints and checking.
 </details>
 
-**8. Your pathway prompt works on today's gene list. What do you need before
-you can say it "works" in general?**
-
-<details><summary>Answer</summary>
-
-A small test set of inputs with known answers (including awkward cases), a
-written definition of "better", and results from more than one run. Then
-change one thing at a time and log the effect.
-</details>
-
-**9. Why can the *format* of a prompt matter when the meaning stays the same?**
+**5. Why can the *format* of a prompt matter when the meaning stays the same?**
 
 <details><summary>Answer</summary>
 
@@ -115,7 +76,7 @@ accuracy differences of up to 76 points from formatting alone in some
 models. Modern models are less sensitive, but not immune.
 </details>
 
-**10. Why are output tokens slower (and pricier) than input tokens?**
+**6. Why are output tokens slower (and pricier) than input tokens?**
 
 <details><summary>Answer</summary>
 
@@ -123,7 +84,7 @@ The input is processed in parallel in one pass. The output has to be
 generated one token at a time, each step depending on the previous one.
 </details>
 
-**11. You correct the model in a chat and it says "you're right!". Has the
+**7. You correct the model in a chat and it says "you're right!". Has the
 model learned something for next time?**
 
 <details><summary>Answer</summary>
@@ -133,19 +94,7 @@ exists in this conversation's context; a new chat starts without it
 (unless the app's memory feature saves a note).
 </details>
 
-**12. You ask "I think this analysis plan is solid, right?" and the model
-agrees. What have you learned about the plan?**
-
-<details><summary>Answer</summary>
-
-Very little. The question told the model which answer you hoped for, and
-assistants tend to go along (sycophancy). Ask neutrally ("evaluate this
-plan"), ask for the three most serious problems first, and for a decision
-that matters do the flip test: present the same plan in a fresh chat as if
-you doubted it, and see whether the verdict turns with your tone.
-</details>
-
-**13. Why end a prompt for a bigger task with "Before you start, ask me any
+**8. Why end a prompt for a bigger task with "Before you start, ask me any
 questions you need. Don't assume."?**
 
 <details><summary>Answer</summary>
@@ -154,6 +103,29 @@ Because a prompt never holds everything that's in your head, and a model
 fills every gap with a plausible guess instead of asking. Inviting its
 questions shows you the decisions you hadn't realised you were making,
 before they are buried in the answer.
+</details>
+
+**9. Three AI tools give the same answer to your question, each with a
+different role. How much more should you trust it?**
+
+<details><summary>Answer</summary>
+
+Somewhat more, but agreement is not proof. The models learned from much
+the same internet and can share the same mistake, and a role changes the
+angle, not the knowledge. Agreement tells you the answer is stable;
+whether it is right still needs a source you can check.
+</details>
+
+**10. You paste a 40-page PDF and the answer to a simple question about it
+is wrong. What do you change first?**
+
+<details><summary>Answer</summary>
+
+Give it less, not more. Information in the middle of a long context is
+used less reliably than what stands at the start or the end. Find the
+relevant section, or ask the model first to locate and quote it, and then
+ask your question about that passage only. The quote also gives you
+something to check against the PDF.
 </details>
 
 ---
@@ -213,19 +185,17 @@ score 0.
 No right answers here. Pick one or two that make you itch and talk them
 through with a colleague over coffee.
 
-1. A schema-valid, consistent answer can still be biologically wrong. What
-   is the cheapest independent check you could add (e.g. overrepresentation
-   analysis with `clusterProfiler`/`gseapy`) and how would you compare the
-   two?
-2. Is LLM pathway annotation better than classical enrichment analysis, or
+1. Is LLM pathway annotation better than classical enrichment analysis, or
    a different thing? When would you use each?
-3. Your prompt says the cells are "BMDCs stimulated with LPS". How much
+2. Your prompt says the cells are "BMDCs stimulated with LPS". How much
    does that context steer the output toward what you expect to see? How
    would you test for that bias (hint: shuffle or mislabel the context)?
-4. Who owns a prompt template that produced a published result, and where
-   should it be archived?
-5. If a reviewer asks "how do you know the model didn't just tell you what
-   you wanted to hear?", what evidence would you show?
+3. If formatting alone can move a model's accuracy, what should a paper
+   report about an AI step before you'd believe its numbers? What would
+   you put in your own methods section?
+4. The model's written reasoning may not be how it reached the answer. Is
+   a step-by-step explanation still worth asking for, and what do you use
+   it for?
 
 ---
 
@@ -233,14 +203,14 @@ through with a colleague over coffee.
 
 | Misconception | Better model |
 |---------------|--------------|
-| "Valid JSON = correct answer." | Valid structure, unverified content. |
 | "More instructions = better output." | Clear, specific, delimited instructions beat long ones. |
-| "Confidence field = probability." | Uncalibrated until measured. |
 | "Same prompt = same answer." | Measure consistency; do not assume it. |
+| "A role makes the model smarter." | A role sets tone and vocabulary; context and constraints carry correctness. |
+| "It remembers our conversation." | The app resends the whole chat every turn; the model itself remembers nothing. |
 
 ## Done when
 
 - [ ] Bad and good prompt run on the demo gene list, and the differences written down in three lines <!-- checklist:m2-0 -->
 - [ ] Mini-experiment table filled for at least two conditions <!-- checklist:m2-1 -->
 - [ ] Three pathway assignments checked by hand in Reactome or KEGG <!-- checklist:m2-2 -->
-- [ ] You can name the three automated enforcement layers and the human check, and what each does *not* guarantee <!-- checklist:m2-3 -->
+- [ ] One thing changed in the good prompt, and one line written about what happened <!-- checklist:m2-4 -->

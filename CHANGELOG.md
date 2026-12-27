@@ -9,20 +9,22 @@ Versions follow `MAJOR.MINOR.PATCH` as described in
 This will be version 2.0.0: the modules are renumbered.
 
 ### Changed
-- **Module 1 is now two modules.** *Foundations* (what AI is, how a
-  language model works) and the new Module 2, *Using AI safely* (where
-  your data goes, which tool to pick, the debates). The later modules move
-  up one number and their folders are renamed: Prompting & Context is
-  Module 3, Skills & Standards 4, MCP & Data 5, Agents & Subagents 6 and
-  the hackathon 7. Progress and notes saved in the dashboard stay with
-  their chapters.
+- **Two long chapters are split, so the course has eight modules.**
+  Module 1 became *Foundations* (what AI is, how a language model works)
+  and the new Module 2, *Using AI safely* (where your data goes, which
+  tool to pick, the debates). Prompting became Module 3, *Prompting &
+  Context* (how to ask) and the new Module 4, *Making it reliable* (how to
+  test and check, and the limits). The later modules move up and their
+  folders are renamed: Skills & Standards is Module 5, MCP & Data 6,
+  Agents & Subagents 7 and the hackathon 8. Progress and notes saved in
+  the dashboard stay with their chapters.
 - **Nothing to install.** Local models leave the main route. Every
   exercise is now a short practice (10 to 20 minutes) in a chat assistant
   or on paper, with at most one optional *Going further* paragraph. The
   self-check experiments work the same way. Running a model yourself is
   described only on the *Local models, one step further* page, and the two
   scripts moved to `course/local_models/`.
-- Honest time estimates: Modules 1 to 6 take about ten hours together.
+- Honest time estimates: Modules 1 to 7 take about eleven hours together.
 - The facilitator guide centres on discussion and the critical questions.
 - The README follows the layout of my other projects, with new
   screenshots; the wiki's source now lives in `docs/wiki/`.
@@ -31,16 +33,16 @@ This will be version 2.0.0: the modules are renumbered.
 A full check of the course against current sources (see `audit/`) found
 132 problems in version 1.0 and 33 more in the newer reading pages. The
 ones that mattered most:
-- Module 5 (MCP): the server example no longer ran with the current MCP
+- Module 6 (MCP): the server example no longer ran with the current MCP
   software; it is rewritten and is now a real, tested file. Corrected what
   `claude mcp add` does, which permission rules have any effect, and what
   "read-only" and plan mode do and don't guarantee.
 - Module 2: "Ollama" no longer always means local; pseudonymised data is
   still personal data; the watermark and EU AI Act timeline (also in the
   Timeline, Dictionary and References).
-- Module 3: the "good" prompt called every gene up-regulated, and the
+- Modules 3 and 4: the "good" prompt called every gene up-regulated, and the
   few-shot example put target genes in the wrong pathway.
-- Module 6: the "Themis refuses to edit" test now addresses the subagent;
+- Module 7: the "Themis refuses to edit" test now addresses the subagent;
   the local-agent script sets its context size and is a real file.
 - Hackathon: five tracks everywhere, one deadline for the evaluation plan,
   prerequisites per track, a corrected chunk size in Track B, and a

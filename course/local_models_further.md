@@ -129,7 +129,7 @@ second. A handful of tokens per second, slower than you read, is normal
 on an office laptop without a graphics card; a recent Mac or a graphics
 card is many times faster.
 
-`course/local_models/extract_deg_pathways.py` belongs to Module 3 (*How do
+`course/local_models/extract_deg_pathways.py` belongs to Module 4 (*How do
 I get answers my code can read?*). It takes a list of differentially
 expressed genes, asks the model to group them into pathways, and insists
 on an answer in a fixed JSON format, which it then checks: no gene may
@@ -316,7 +316,7 @@ model card first, and note it in your project.
 Leaderboards won't tell you. They test general knowledge and reasoning on
 public benchmark questions, which the models may well have seen during
 training, and they rarely include anything that looks like a lipid table or
-a methods section. The only reliable test is your own task. Module 3's
+a methods section. The only reliable test is your own task. Module 4's
 *How do I test a prompt?* describes the method; for choosing a model it
 comes down to this. Collect ten real examples where you know the right
 answer (made-up or public data, of course), run them through two or three

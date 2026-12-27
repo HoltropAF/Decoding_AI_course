@@ -5,15 +5,17 @@
 > `development` branch and fixed there, together with a first check of the
 > four newer reading pages. What was done per finding, and what was hedged
 > because it could not be confirmed, is in [`fixes/`](fixes/). The module
-> numbers in `details/` and in this summary are the old ones (version 1.0);
-> `fixes/` file names use the new ones.
+> numbers in `details/` and in this summary are the old ones (version 1.0).
+> Since then old Module 1 became Modules 1 and 2, old Module 2 became
+> Modules 3 and 4, and old Modules 3 to 6 became 5 to 8; the file names in
+> `fixes/` date from before the second split.
 >
 > | Audit file | Findings | Fixed | No longer applies | Left, with reason |
 > |---|---|---|---|---|
 > | Module 1 (now Modules 1 and 2) | 22 | 20 | 1 | 1 |
-> | Module 2 (now Module 3) | 20 | 16 | 4 | 0 |
-> | Modules 3–4 (now 4–5) | 30 | 29 | 0 | 1 |
-> | Modules 5–6 (now 6–7) | 27 | 27 | 0 | 0 |
+> | Module 2 (now Modules 3 and 4) | 20 | 16 | 4 | 0 |
+> | Modules 3–4 (now 5–6) | 30 | 29 | 0 | 1 |
+> | Modules 5–6 (now 7–8) | 27 | 27 | 0 | 0 |
 > | Course resources | 33 | 30 | 1 | 2 (blog links for tool comparisons; two unused Dictionary terms) |
 > | Newer reading pages (not in the first audit) | 33 | 33 | 0 | 0 |
 >
@@ -35,7 +37,7 @@
 >   "DPO").
 > - The *Limits & workarounds* page's "view file" link points at a file
 >   that doesn't exist (the page is generated from Module 3).
-> - Module 3's chapter is about 13,000 words, twice the recipe's target.
+> - Modules 2 and 3 are still above the recipe's length target (about 11,000 and 8,000 words).
 > - The institution-level decisions in `docs/course_review.md` (approved
 >   tools, data rules confirmed by a data steward) are unchanged.
 

@@ -99,7 +99,19 @@ Module 1.
 - **Pitfall:** hunting for a magic phrase. Steer back to "what did the
   model not know, and how would we test this prompt?"
 
-### Module 4 – Skills & Standards
+### Module 4 – Making it reliable
+
+- **Worked example:** the exercise's sample answer on screen. Give the room
+  two minutes to find what is wrong with it before anyone speaks.
+- **Practice that gets people talking:** the flip test. Pairs give a chat
+  assistant the same plan under a neutral and a leading framing and count
+  how often it finds the flaws.
+- **Discussion:** which of our own checks could a script do, and which
+  need a person who knows the biology?
+- **Pitfall:** treating valid, tidy output as correct output. Keep asking
+  "how would we know if this were wrong?"
+
+### Module 5 – Skills & Standards
 
 - **Worked example:** ask the same small task in a fresh chat with and
   without a short set of standing instructions, and compare what comes
@@ -112,7 +124,7 @@ Module 1.
 - **Output to collect:** rules people wrote; candidates for a lab master
   template.
 
-### Module 5 – MCP & Data
+### Module 6 – MCP & Data
 
 - **Worked example:** read `mcp_servers/sample_mcp_config.json` together,
   line by line, and say what each server could reach and what it couldn't.
@@ -123,10 +135,10 @@ Module 1.
 - **Pitfall:** getting lost in how the protocol works. The question for
   this audience is what a connection can reach, not how to build one.
 
-### Module 6 – Agents & Subagents
+### Module 7 – Agents & Subagents
 
 - **Worked example:** read an agent file together
-  (`module_06_agents_and_subagents/agents/themis.md`): what may this agent
+  (`module_07_agents_and_subagents/agents/themis.md`): what may this agent
   do, what can it not do, and what is only a request in its instructions?
 - **Practice:** take a report an agent produced and check three of its
   findings by hand. Were any wrong, and how would you have known?
@@ -135,9 +147,9 @@ Module 1.
 - **Discussion:** which job in our lab would we hand to an agent, and what
   would we want to see before trusting the result?
 
-### Module 7 – Hackathon
+### Module 8 – Hackathon
 
-- See `module_07_hackathon_and_projects/README.md` for timing, rules and
+- See `module_08_hackathon_and_projects/README.md` for timing, rules and
   judging.
 - **Mentors:** at least one per 3 teams. At the plan review, approve a
   team's plan only once its evaluation plan is filled in (outcome, ground

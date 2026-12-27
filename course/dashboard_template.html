@@ -26,7 +26,7 @@ __MARKED__</script>
     --focus: #e08a3c;
     --code-bg: #eef3f2;
     --fun: #6b5394;
-    --mt-m0: #d5e7ea; --mt-m1: #dfe8f5; --mt-m1b: #dde3f4; --mt-m2: #e6e0f2; --mt-m3: #dcefe2; --mt-m4: #f3ead6; --mt-m5: #f4e1df; --mt-m6: #f6e4d2;
+    --mt-m0: #d5e7ea; --mt-m1: #dfe8f5; --mt-m1b: #dde3f4; --mt-m2: #e6e0f2; --mt-m2b: #ece0f0; --mt-m3: #dcefe2; --mt-m4: #f3ead6; --mt-m5: #f4e1df; --mt-m6: #f6e4d2;
     --slide-bg: #fbfcfc;
     --slide-ink: #1d2b36;
     --lead-bg: #0f4c5c;
@@ -44,7 +44,7 @@ __MARKED__</script>
       --danger: #ffaaa0; --accent-text: #ffbd86; --amber: #f0a464; --amber-soft: #3b2a1b; --good: #7cc79a; --focus: #f0a464;
       --code-bg: #10252b; --slide-bg: #182b31; --slide-ink: #e2eced; --lead-bg: #0f4c5c; --lead-ink: #f4f8f8;
       --fun: #b9a2e0;
-      --mt-m0: #1d3c44; --mt-m1: #1f2f45; --mt-m1b: #222a44; --mt-m2: #2b2540; --mt-m3: #1f3a2a; --mt-m4: #3a3220; --mt-m5: #3d2629; --mt-m6: #3b2a1b;
+      --mt-m0: #1d3c44; --mt-m1: #1f2f45; --mt-m1b: #222a44; --mt-m2: #2b2540; --mt-m2b: #33243d; --mt-m3: #1f3a2a; --mt-m4: #3a3220; --mt-m5: #3d2629; --mt-m6: #3b2a1b;
     }
   }
   :root[data-theme="dark"] {
@@ -55,7 +55,7 @@ __MARKED__</script>
     --danger: #ffaaa0; --accent-text: #ffbd86; --amber: #f0a464; --amber-soft: #3b2a1b; --good: #7cc79a; --focus: #f0a464;
     --code-bg: #10252b; --slide-bg: #182b31; --slide-ink: #e2eced; --lead-bg: #0f4c5c; --lead-ink: #f4f8f8;
     --fun: #b9a2e0;
-    --mt-m0: #1d3c44; --mt-m1: #1f2f45; --mt-m1b: #222a44; --mt-m2: #2b2540; --mt-m3: #1f3a2a; --mt-m4: #3a3220; --mt-m5: #3d2629; --mt-m6: #3b2a1b;
+    --mt-m0: #1d3c44; --mt-m1: #1f2f45; --mt-m1b: #222a44; --mt-m2: #2b2540; --mt-m2b: #33243d; --mt-m3: #1f3a2a; --mt-m4: #3a3220; --mt-m5: #3d2629; --mt-m6: #3b2a1b;
   }
 
   * { box-sizing: border-box; }
@@ -1511,6 +1511,7 @@ __MARKDOWN_VIEW__
     m1: "What AI is, how a language model writes, and why it makes things up.",
     m1b: "Where your data goes, which tool for which job, and the big debates.",
     m2: "Prompt engineering: how to ask so you get something useful back.",
+    m2b: "Test a prompt, keep answers honest, and work around the limits.",
     m3: "Write your instructions once, in the chat app or a project file.",
     m4: "Let AI look things up for you, without letting it touch.",
     m5: "Research modes and agents: let AI do small jobs, and check them.",
@@ -1522,6 +1523,7 @@ __MARKDOWN_VIEW__
     m1: "Rage against the machine learning",
     m1b: "Every breath you take, every prompt you make",
     m2: "Smells like prompt spirit",
+    m2b: "Trust issues (the healthy kind)",
     m3: "It works on my (local) machine!",
     m4: "To boldly prompt where no script has gone before",
     m5: "Ctrl + Alt + Agent",
@@ -1612,7 +1614,7 @@ __MARKDOWN_VIEW__
       ]));
     });
     page.appendChild(el("section", { class: "card block", "aria-label": "The modules" }, [
-      el("div", { class: "section-title" }, [el("h3", { text: "The modules" }), el("p", { text: "Orientation first, then Modules 1 to 6 in order, then the hackathon together. Click a card to open it." })]),
+      el("div", { class: "section-title" }, [el("h3", { text: "The modules" }), el("p", { text: "Orientation first, then Modules 1 to 7 in order, then the hackathon together. Click a card to open it." })]),
       journey
     ]));
 
@@ -2630,7 +2632,7 @@ __DOWNLOAD_ADAPTER__
       "<h4>Do I want help, or do I want automation?</h4>" +
       "<p>Help means you stay in the loop. You're drafting a methods paragraph, trying to understand an error message, or looking for the gaps in an experimental plan, and you read and judge every answer. That's where a chat AI shines, and where its occasional mistakes are caught, because you are right there. Automation means something runs without you, every time, often while you're not looking. Then the AI part should be as small as possible, because nobody is there to catch it when it's wrong. And a lot of automation doesn't need AI at all. A new file from the mass spectrometer landing in a folder is an event, not a question: a few lines of code that watch the folder (a <em>file watcher</em>) or a scheduled task can notice it and start the pipeline. That code never gets tired, costs nothing to run and does the same thing every time.</p>" +
       "<h4>Is this a one-time job, or will it come back?</h4>" +
-      "<p>A question you ask once is perfect for a chat. A question you ask every week deserves a script. Let the AI help you write that Python or R script once, check it and put it in git, and from then on just run it. If most cases look the same and a few are odd, split the work: let the script handle the ninety-five percent that follow the pattern, and only send the exceptions (the file with an unexpected column, the free-text comment nobody can parse) to a generative model, with a person looking at what it did. That's the <em>script with one AI step</em> from Module 6: predictable where it can be, flexible only where it has to be.</p>" +
+      "<p>A question you ask once is perfect for a chat. A question you ask every week deserves a script. Let the AI help you write that Python or R script once, check it and put it in git, and from then on just run it. If most cases look the same and a few are odd, split the work: let the script handle the ninety-five percent that follow the pattern, and only send the exceptions (the file with an unexpected column, the free-text comment nobody can parse) to a generative model, with a person looking at what it did. That's the <em>script with one AI step</em> from Module 7: predictable where it can be, flexible only where it has to be.</p>" +
       "<h4>Do I need something new, or a label on something that exists?</h4>" +
       "<p>Remember the two flavours from Module 1. Generative AI makes something new: a summary, a draft, a piece of code. Predictive AI puts a label or a number on something: is this sample an outlier, which cell type is this, will this run fail. For labels and numbers, a predictive model, or even a plain rule like a threshold, is usually the better choice. It's faster and cheaper, it gives the same answer tomorrow, and you can measure how often it's right. A generative model can do it too, but you'd be paying for creativity in a task where you want none.</p>" +
       "<p>Put together, it's a ladder: a rule, then a script, then a predictive model, then generative AI. Start at the bottom and only climb when the rung you're on can't do the job. Each step up buys flexibility and costs reproducibility, money and the ease of checking the result. The best setups often use several rungs at once. A new lipidomics batch arrives, a file watcher starts the QC script, a trained model flags the odd samples, and a generative AI drafts a short note about just those samples, which you read before anything goes further. Every tool does the part it's best at, and the clever one is saved for the cases that need it.</p>" +
@@ -3127,8 +3129,8 @@ __DICTIONARY_VIEW__
     "#efe9f4": "#2e2640", "#b9a7cc": "#6b5a85", "#6b5394": "#b9a2e0", "#fff6ea": "#33261a", "#f6c99a": "#5a3d22", "#b5462f": "#f08a70", "#f8e1dc": "#3d2420"
   };
   /* ---- Module colours: each module has a base hue; its pages, logo and figures are drawn from it. ----
-     To switch palette, change the hues (order: Orientation, Modules 1-7) and the saturation factor. */
-  var PALETTE = { hues: { m0: 190, m1: 205, m1b: 214, m2: 222, m3: 160, m4: 140, m5: 120, m6: 22 }, sat: 1, satBy: { m3: 0.75, m4: 0.7, m5: 0.65 } };   /* "Two families": core in blues, tools in greens, hackathon in orange */
+     To switch palette, change the hues (order: Orientation, Modules 1-8) and the saturation factor. */
+  var PALETTE = { hues: { m0: 190, m1: 205, m1b: 214, m2: 222, m2b: 250, m3: 160, m4: 140, m5: 120, m6: 22 }, sat: 1, satBy: { m3: 0.75, m4: 0.7, m5: 0.65 } };   /* "Two families": core in blues, tools in greens, hackathon in orange */
   function hslHex(h, s, l) {
     s = Math.max(0, Math.min(100, s)) / 100; l /= 100;
     var k = function (n) { return (n + h / 30) % 12; }, a = s * Math.min(l, 1 - l);

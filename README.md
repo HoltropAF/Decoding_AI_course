@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/readme-mobile-home.png" alt="The dashboard's module cards on a phone: Orientation, Foundations, Using AI safely, Prompting &amp; Context, Skills &amp; Standards and MCP &amp; Data" width="150">
+  <img src="docs/img/readme-mobile-home.png" alt="The dashboard's module cards on a phone: Orientation, Foundations, Using AI safely, Prompting &amp; Context, Making it reliable and Skills &amp; Standards" width="150">
   <img src="docs/img/readme-mobile-chapter.png" alt="A figure in Module 1 showing how a model scores every possible next token, picks one and repeats" width="150">
   <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary's entry for Attention: a short definition, a longer explanation and a drawing" width="150">
   <img src="docs/img/readme-mobile-practice.png" alt="The Module 1 exercise, catch a model guessing: four small checks to run in any chat assistant" width="150">
@@ -40,11 +40,11 @@ All you need is a browser. There is nothing to install and no account to make.
 
 1. On GitHub, choose **Code → Download ZIP** and extract it (or clone the repository)
 2. Double-click `course/dashboard.html`
-3. Choose **Begin with the orientation**, then follow Modules 1 to 6 in order
+3. Choose **Begin with the orientation**, then follow Modules 1 to 7 in order
 
 The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. The exercises are short and run in whatever chat assistant you may use for work, or on paper.
 
-> **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, and read part 3 of [Module 6](module_06_agents_and_subagents/README.md) before you let an agent near your files.
+> **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, and read part 3 of [Module 7](module_07_agents_and_subagents/README.md) before you let an agent near your files.
 
 ## The route
 
@@ -53,13 +53,14 @@ The dashboard works offline, contacts no other website, and keeps your progress 
 | 0 | Orientation | What the course is for and how it works |
 | 1 | [Foundations](module_01_foundations/README.md) | What AI is, how a language model writes, why it makes things up |
 | 2 | [Using AI safely](module_02_using_ai_safely/README.md) | Where your data goes, which tool to pick, and the debates |
-| 3 | [Prompting & Context](module_03_prompting_and_context/README.md) | How to ask so you get reliable, checkable answers |
-| 4 | [Skills & Standards](module_04_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
-| 5 | [MCP & Data](module_05_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
-| 6 | [Agents & Subagents](module_06_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
-| 7 | [Hackathon](module_07_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
+| 3 | [Prompting & Context](module_03_prompting_and_context/README.md) | What goes into a good prompt, and how to give it the right context |
+| 4 | [Making it reliable](module_04_making_it_reliable/README.md) | Testing a prompt, keeping answers honest, and working around the limits |
+| 5 | [Skills & Standards](module_05_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
+| 6 | [MCP & Data](module_06_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
+| 7 | [Agents & Subagents](module_07_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
+| 8 | [Hackathon](module_08_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
 
-Each module is a chapter to read (30 to 70 minutes), a short practice, a self-check and a wrap-up. Modules 1 to 6 take about ten hours together.
+Each module is a chapter to read (30 to 70 minutes), a short practice, a self-check and a wrap-up. Modules 1 to 7 take about eleven hours together.
 
 ## How far do you want to take it?
 

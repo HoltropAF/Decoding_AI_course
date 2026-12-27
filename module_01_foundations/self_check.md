@@ -58,7 +58,7 @@ all of it keeps steering the answers; models also use what sits in the
 middle of a long input less reliably than the start and the end, and at
 some point the app starts summarising quietly. Start a new chat with a
 three-line summary of what matters. Module 3 explains the mechanism, and
-Module 4 shows how to keep standing instructions in a file.
+Module 5 shows how to keep standing instructions in a file.
 </details>
 
 **4. You ask the same question in two fresh chats and get two differently

@@ -256,7 +256,7 @@ CONSTRAINTS: Use only facts from the notes. Mark anything you had to assume with
 
 The next session, yours or a colleague's, should know what's finished,
 what's open and why you chose what you chose. In Claude Code, the *wrap-up*
-skill from Module 4 does this for you.
+skill from Module 5 does this for you.
 
 ```text
 Summarise this session for a colleague who wasn't here: what we finished, what's

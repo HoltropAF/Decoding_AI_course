@@ -55,7 +55,7 @@ now. They rate again at the end.
 |---|---|---|
 | **Chatbot** | An app you type into | claude.ai, ChatGPT, Gemini |
 | **API** | Code talking to a model | Your Python script (Module 3) |
-| **Agent** | A model that can also *do* things: read files, run code | Claude Code (Modules 4–6) |
+| **Agent** | A model that can also *do* things: read files, run code | Claude Code (Modules 5–7) |
 | **Local** | A model running on your own laptop | Llama via Ollama (optional) |
 
 Cloud = the company's computer. Local = yours.

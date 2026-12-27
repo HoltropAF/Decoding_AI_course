@@ -16,13 +16,13 @@ This wiki has three parts.
 
 **Do I need to write code?** No. Where a chapter shows code or a configuration file, you read it and judge it; you never have to run it.
 
-**How long does it take?** About ten hours for Modules 1 to 6, an hour or two each. The hackathon is a two-day team event.
+**How long does it take?** About eleven hours for Modules 1 to 7, an hour or two each. The hackathon is a two-day team event.
 
 **Where are my notes and progress saved?** In the browser you open the dashboard with, on your own computer. Nothing is sent anywhere. [[Using the course]] shows how to take them to another computer.
 
 **Can I use my own lab data in an exercise?** Please don't. Every exercise works with public or made-up examples. Module 2 explains which data may go to which tool.
 
-**Which AI tool do I need?** Any chat assistant your institution allows. The course names ChatGPT, Claude, Copilot and Gemini where they differ, and Modules 4 to 6 use Claude Code for their examples, but the ideas carry over.
+**Which AI tool do I need?** Any chat assistant your institution allows. The course names ChatGPT, Claude, Copilot and Gemini where they differ, and Modules 5 to 7 use Claude Code for their examples, but the ideas carry over.
 
 **Is it up to date?** AI tools change fast. The About page in the dashboard lists the parts that age quickest and when each was last checked.
 

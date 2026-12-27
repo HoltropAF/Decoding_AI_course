@@ -5,12 +5,16 @@ the reason.
 
 ## 2026-12-27 · Module ids are not module numbers
 
-Module 1 was split, so the course has seven modules. In
-`course/build_dashboard.py` the new module has the id `m1b` and number 02;
-the later modules kept their ids (`m2` to `m6`) and got new numbers.
+Modules 1 and 3 were each split in two, so the course has eight modules.
+In `course/build_dashboard.py` the two new modules have the ids `m1b`
+(number 02) and `m2b` (number 04); the others kept their ids (`m1` to
+`m6`) and got new numbers.
 **Why:** the id is the key a reader's ticks and notes are saved under. If
 the ids had moved with the numbers, everyone's Module 2 notes would have
 shown up under a different chapter. Readers only ever see the number.
+The split itself: both chapters were two to three times the recipe's
+length, and each had a natural seam (how it works / using it safely; how
+to ask / how to check).
 
 ## 2026-12-27 · Information and questions first; nothing to install
 
@@ -49,7 +53,7 @@ no separate writing skill.
 ## 2026-10-13 · Plan mode is taught in Module 3
 
 The "plan before you build" use case sits right after chain-of-thought;
-Modules 5 and 6 point back to it.
+Modules 6 and 7 point back to it.
 **Why:** it's chain-of-thought for a whole task, and the chat version
 ("ask me questions, then give me a plan") works for everyone from week 2,
 without coding tools.

@@ -22,7 +22,7 @@
   <text x="588" y="167.0" font-size="11" fill="#2f7d4f" text-anchor="middle" font-weight="600">yes</text>
   <rect x="620" y="146" width="340" height="54" rx="10" fill="#ffffff" stroke="#1d7a8c" stroke-width="1.5"/>
   <text x="790" y="169" font-size="14" font-weight="700" fill="#0f5b6b" text-anchor="middle">CLAUDE.md / AGENTS.md</text>
-  <text x="790" y="187" font-size="11.5" fill="#55676d" text-anchor="middle">short project rules, loaded every session (Module 4)</text>
+  <text x="790" y="187" font-size="11.5" fill="#55676d" text-anchor="middle">short project rules, loaded every session (Module 5)</text>
   <line x1="300" y1="200" x2="300" y2="216" stroke="#55676d" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text x="312" y="213" font-size="11" fill="#b5462f" font-weight="600">no</text>
   <rect x="40" y="218" width="520" height="54" rx="10" fill="#d5e7ea" stroke="#0f5b6b"/>
@@ -32,7 +32,7 @@
   <text x="588" y="239.0" font-size="11" fill="#2f7d4f" text-anchor="middle" font-weight="600">yes</text>
   <rect x="620" y="218" width="340" height="54" rx="10" fill="#ffffff" stroke="#1d7a8c" stroke-width="1.5"/>
   <text x="790" y="241" font-size="14" font-weight="700" fill="#0f5b6b" text-anchor="middle">A hook or a permission rule</text>
-  <text x="790" y="259" font-size="11.5" fill="#55676d" text-anchor="middle">enforced by the software, not the model (Module 4)</text>
+  <text x="790" y="259" font-size="11.5" fill="#55676d" text-anchor="middle">enforced by the software, not the model (Module 5)</text>
   <line x1="300" y1="272" x2="300" y2="288" stroke="#55676d" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text x="312" y="285" font-size="11" fill="#b5462f" font-weight="600">no</text>
   <rect x="40" y="290" width="520" height="54" rx="10" fill="#d5e7ea" stroke="#0f5b6b"/>
@@ -42,7 +42,7 @@
   <text x="588" y="311.0" font-size="11" fill="#2f7d4f" text-anchor="middle" font-weight="600">yes</text>
   <rect x="620" y="290" width="340" height="54" rx="10" fill="#ffffff" stroke="#1d7a8c" stroke-width="1.5"/>
   <text x="790" y="313" font-size="14" font-weight="700" fill="#0f5b6b" text-anchor="middle">An MCP server</text>
-  <text x="790" y="331" font-size="11.5" fill="#55676d" text-anchor="middle">read-only, least privilege (Module 5)</text>
+  <text x="790" y="331" font-size="11.5" fill="#55676d" text-anchor="middle">read-only, least privilege (Module 6)</text>
   <line x1="300" y1="344" x2="300" y2="360" stroke="#55676d" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text x="312" y="357" font-size="11" fill="#b5462f" font-weight="600">no</text>
   <rect x="40" y="362" width="520" height="54" rx="10" fill="#d5e7ea" stroke="#0f5b6b"/>
@@ -52,7 +52,7 @@
   <text x="588" y="383.0" font-size="11" fill="#2f7d4f" text-anchor="middle" font-weight="600">yes</text>
   <rect x="620" y="362" width="340" height="54" rx="10" fill="#ffffff" stroke="#1d7a8c" stroke-width="1.5"/>
   <text x="790" y="385" font-size="14" font-weight="700" fill="#0f5b6b" text-anchor="middle">A skill</text>
-  <text x="790" y="403" font-size="11.5" fill="#55676d" text-anchor="middle">a named recipe, loaded only when needed (Module 4)</text>
+  <text x="790" y="403" font-size="11.5" fill="#55676d" text-anchor="middle">a named recipe, loaded only when needed (Module 5)</text>
   <line x1="300" y1="416" x2="300" y2="432" stroke="#55676d" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text x="312" y="429" font-size="11" fill="#b5462f" font-weight="600">no</text>
   <rect x="40" y="434" width="520" height="54" rx="10" fill="#d5e7ea" stroke="#0f5b6b"/>
@@ -62,7 +62,7 @@
   <text x="588" y="455.0" font-size="11" fill="#2f7d4f" text-anchor="middle" font-weight="600">yes</text>
   <rect x="620" y="434" width="340" height="54" rx="10" fill="#ffffff" stroke="#1d7a8c" stroke-width="1.5"/>
   <text x="790" y="457" font-size="14" font-weight="700" fill="#0f5b6b" text-anchor="middle">A subagent</text>
-  <text x="790" y="475" font-size="11.5" fill="#55676d" text-anchor="middle">own memory, own instructions, few tools (Module 6)</text>
+  <text x="790" y="475" font-size="11.5" fill="#55676d" text-anchor="middle">own memory, own instructions, few tools (Module 7)</text>
   <line x1="300" y1="488" x2="300" y2="504" stroke="#55676d" stroke-width="1.5" marker-end="url(#arrow)"/>
   <text x="312" y="501" font-size="11" fill="#b5462f" font-weight="600">no</text>
   <rect x="40" y="506" width="520" height="54" rx="10" fill="#f6e4d2" stroke="#b8641d"/>

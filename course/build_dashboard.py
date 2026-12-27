@@ -46,7 +46,7 @@ STEP_CONTRACT = json.loads((ROOT / "course" / "dashboard_step_kinds.json").read_
 # Introductions shown at the top of each module's Extra reading step.
 M2_INTRO = """This page holds the prompt template from part 2, *What goes into a good prompt?*, as a JSON file that a script can fill in: the five-part briefing with placeholders in `{curly braces}`, example values for our LPS experiment, and the schema the answer has to follow. Read it once from top to bottom and find the five parts; then copy it and fill in the example values for an experiment of your own. If you don't write code, it works just as well as a checklist to copy into a chat.
 
-While you read, think about why some lines are there. Why is there an `untrusted_content_warning` (part 3, *Prompt injection: it's not a bug, it's a feature*)? Why is there a place for `unassigned_genes` (the honest exit)? And what would you write in the changelog if you changed it and made it version 1.1.0?"""
+While you read, think about why some lines are there. Why is there an `untrusted_content_warning` (Module 4, *Prompt injection: it's not a bug, it's a feature*)? Why is there a place for `unassigned_genes` (the honest exit)? And what would you write in the changelog if you changed it and made it version 1.1.0?"""
 
 M3_INTRO = r"""These are five skills to copy and adapt. A skill is a recipe the assistant only pulls out when a task calls for it, so you can keep several without cluttering every conversation. Omics analysis makes the assistant work like an experienced computational bioinformatician: design first, quality control second, statistics that fit the experiment. Research review does the opposite of agreeing with you: it questions your plan before you build it. Clean commits keeps your git history readable, which matters even more once an agent edits your code. The prompt builder turns a rambling brief or voice note into a clean prompt for another AI. And wrap-up ends a work session by updating the project's roadmap, decisions and changelog, so the next session doesn't start from zero.
 
@@ -103,8 +103,8 @@ MODULES = [
         "exercise_files": [],
     },
     {
-        "id": "m2", "num": "03", "title": "Prompting & Context", "time": "~1.5–2 h",
-        "summary": "Prompt engineering: how to ask so you get reliable, checkable answers, and how to test your prompts.",
+        "id": "m2", "num": "03", "title": "Prompting & Context", "time": "~1.5 h",
+        "summary": "Prompt engineering: why the way you ask matters, what goes into a good prompt, and how to give the model the right context.",
         "dir": "module_03_prompting_and_context",
         "exercise_files": [],
         "materials": [
@@ -113,9 +113,16 @@ MODULES = [
         "materials_intro": M2_INTRO,
     },
     {
-        "id": "m3", "num": "04", "title": "Skills & Standards", "time": "~1–1.5 h",
+        # Split off from Module 3 in v2.0.0; see the note at m1b about ids.
+        "id": "m2b", "num": "04", "title": "Making it reliable", "time": "~1–1.5 h",
+        "summary": "How to test a prompt, get answers a script can check, keep a model honest, and work around the limits every AI tool shares.",
+        "dir": "module_04_making_it_reliable",
+        "exercise_files": [],
+    },
+    {
+        "id": "m3", "num": "05", "title": "Skills & Standards", "time": "~1–1.5 h",
         "summary": "Write your instructions once, so every AI session (and every colleague) starts from the same rules.",
-        "dir": "module_04_skills_and_standards",
+        "dir": "module_05_skills_and_standards",
         "exercise_files": ["templates/CLAUDE.md"],
         "materials": [
             ("Omics analysis", "docs/skill-omics-analysis.md", {"append": "skills/omics-analysis/SKILL.md", "as": "The skill file"}),
@@ -129,9 +136,9 @@ MODULES = [
         "materials_intro": M3_INTRO,
     },
     {
-        "id": "m4", "num": "05", "title": "MCP & Data", "time": "~1–1.5 h",
+        "id": "m4", "num": "06", "title": "MCP & Data", "time": "~1–1.5 h",
         "summary": "How AI tools look things up in your files and databases, and how to keep that safe: read-only, least privilege.",
-        "dir": "module_05_mcp_and_data",
+        "dir": "module_06_mcp_and_data",
         "exercise_files": ["mcp_servers/sample_mcp_config.json"],
         "materials": [
             ("Sample MCP configuration", "mcp_servers/sample_mcp_config.json"),
@@ -140,9 +147,9 @@ MODULES = [
         "materials_intro": M4_INTRO,
     },
     {
-        "id": "m5", "num": "06", "title": "Agents & Subagents", "time": "~1.5 h",
+        "id": "m5", "num": "07", "title": "Agents & Subagents", "time": "~1.5 h",
         "summary": "AI that does small jobs for you: research modes, agents and subagents, how to choose, and how to check their work.",
-        "dir": "module_06_agents_and_subagents",
+        "dir": "module_07_agents_and_subagents",
         "exercise_files": ["exercises/build_custom_subagent.md"],
         "materials": [
                         ("Themis: the ENCORE auditor", "docs/themis-in-detail.md", {"append": "agents/themis.md", "as": "The agent file"}),
@@ -154,9 +161,9 @@ MODULES = [
         "materials_intro": M5_INTRO,
     },
     {
-        "id": "m6", "num": "07", "title": "Hackathon", "time": "2 days · teams of 2–4",
+        "id": "m6", "num": "08", "title": "Hackathon", "time": "2 days · teams of 2–4",
         "summary": "Apply everything to RNA-seq, lipidomics and dendritic cell biology, and evaluate it honestly.",
-        "dir": "module_07_hackathon_and_projects",
+        "dir": "module_08_hackathon_and_projects",
         "exercise_files": [],
         "materials": [
             ("Track A · Multi-omics synthesis", "track_a_multiomics_synthesis/README.md"),
@@ -184,17 +191,17 @@ RESOURCES = [
     ("timeline", "Timeline", "course/timeline.md", "The history behind the course in one line, from 1948 to today, with a source for every event."),
 ]
 
-# The "Limits & workarounds" page is the table from Module 3, part 4, so it's maintained in one place.
-LIMITS_SOURCE = "module_03_prompting_and_context/README.md"
+# The "Limits & workarounds" page is the table from Module 4, part 2, so it's maintained in one place.
+LIMITS_SOURCE = "module_04_making_it_reliable/README.md"
 LIMITS_INTRO = """# Limits & workarounds
 
-Every AI tool has the same handful of weak spots, and almost every one has a simple way around it. This is the cheat sheet; the story behind it is in Module 3, part 4 (*Working around the limits*), where the three that need a full prompt are worked out: thirty papers without losing the middle, calculating in code, and code for an older package version.
+Every AI tool has the same handful of weak spots, and almost every one has a simple way around it. This is the cheat sheet; the story behind it is in Module 4, part 2 (*Working around the limits*), where the three that need a full prompt are worked out: thirty papers without losing the middle, calculating in code, and code for an older package version.
 
 """
 
 
 def limits_page() -> dict:
-    """The limitations table from Module 3, as its own page."""
+    """The limitations table from Module 4, as its own page."""
     lines = read(LIMITS_SOURCE).splitlines()
     start = lines.index("#### Working around the limits")
     table = [l for l in lines[start + 1:next(i for i in range(start + 1, len(lines)) if lines[i].startswith("#### "))]

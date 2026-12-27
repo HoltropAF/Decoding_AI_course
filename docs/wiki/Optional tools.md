@@ -22,11 +22,11 @@ Two things to know before you trust a local model with anything.
 
 ## Try the examples in a coding tool
 
-Modules 4 to 6 teach by reading example files: five skills, a sample connection file, and two agents. You can also try them, in [Claude Code](https://code.claude.com) or a similar tool. Each module's exercise ends with a short **Going further** paragraph that says where the files go.
+Modules 5 to 7 teach by reading example files: five skills, a sample connection file, and two agents. You can also try them, in [Claude Code](https://code.claude.com) or a similar tool. Each module's exercise ends with a short **Going further** paragraph that says where the files go.
 
-- **Module 4:** copy a skill folder from `module_04_skills_and_standards/skills/` into `~/.claude/skills/`, or use the `CLAUDE.md` template in a scratch project.
-- **Module 5:** `module_05_mcp_and_data/mcp_servers/` holds the sample configuration and a small look-up server written for version 2 of the MCP Python software.
-- **Module 6:** copy `themis.md` or `argus.md` from `module_06_agents_and_subagents/agents/` into `~/.claude/agents/`, and start one as its own session with `claude --agent themis`.
+- **Module 5:** copy a skill folder from `module_05_skills_and_standards/skills/` into `~/.claude/skills/`, or use the `CLAUDE.md` template in a scratch project.
+- **Module 6:** `module_06_mcp_and_data/mcp_servers/` holds the sample configuration and a small look-up server written for version 2 of the MCP Python software.
+- **Module 7:** copy `themis.md` or `argus.md` from `module_07_agents_and_subagents/agents/` into `~/.claude/agents/`, and start one as its own session with `claude --agent themis`.
 
 Use a scratch project with public or made-up data. A coding tool sends every file it reads to its provider, so a copy of a real project is still a real project. Module 2's data rules apply.
 

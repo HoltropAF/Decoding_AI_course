@@ -72,9 +72,9 @@ Example: Meta trained Llama on trillions of tokens on thousands of GPUs; we only
 See also: Pretraining; Post-training; Inference
 
 ### Inference
-More: Inference is running a trained model to get an answer. Every chat message, every API call and every run of the Module 3 script is inference. It's much cheaper than training, but not free: cloud providers charge per token, and on your laptop it costs time and memory. Speed is often given in tokens per second; on a normal laptop without a graphics card, a small local model writes a few words per second.
+More: Inference is running a trained model to get an answer. Every chat message, every API call and every run of the Module 4 script is inference. It's much cheaper than training, but not free: cloud providers charge per token, and on your laptop it costs time and memory. Speed is often given in tokens per second; on a normal laptop without a graphics card, a small local model writes a few words per second.
 Figure: figures/next_token_loop.svg | Using a trained model: it writes one token at a time.
-Example: Every time you press Enter in a chat app, that's inference, running in a data centre; when the optional Module 3 script asks Ollama to annotate a gene list, it's inference on your own laptop.
+Example: Every time you press Enter in a chat app, that's inference, running in a data centre; when the optional Module 4 script asks Ollama to annotate a gene list, it's inference on your own laptop.
 See also: Training; Token; Local model
 
 ### Training cutoff
@@ -93,8 +93,8 @@ Example: claude.ai, ChatGPT and Microsoft Copilot are chatbots: apps with a text
 See also: API; Agent
 
 ### API
-More: An API (application programming interface) is a door through which one program asks another for something in a fixed format. When a script asks Reactome for the pathways of Ccr7, it sends a request to Reactome's API (a web address plus a few parameters) and gets structured data back, usually JSON, instead of a web page meant for human eyes; that style, where each piece of information has its own web address, is called a REST API. With an AI model's API, your script sends a prompt and gets the answer back as data, without a chat window. That makes AI usable inside pipelines: the same prompt for 200 samples, with fixed settings and logged versions. Module 3's exercise talks to Ollama's API on your own computer.
-Example: The optional Module 3 script sends your gene list to Ollama's API at `localhost:11434` instead of typing it into a chat window.
+More: An API (application programming interface) is a door through which one program asks another for something in a fixed format. When a script asks Reactome for the pathways of Ccr7, it sends a request to Reactome's API (a web address plus a few parameters) and gets structured data back, usually JSON, instead of a web page meant for human eyes; that style, where each piece of information has its own web address, is called a REST API. With an AI model's API, your script sends a prompt and gets the answer back as data, without a chat window. That makes AI usable inside pipelines: the same prompt for 200 samples, with fixed settings and logged versions. Module 4's exercise talks to Ollama's API on your own computer.
+Example: The optional Module 4 script sends your gene list to Ollama's API at `localhost:11434` instead of typing it into a chat window.
 See also: Chatbot; JSON; localhost
 
 ### Closed model
@@ -267,7 +267,7 @@ See also: Local model; Data classification; ZDR (Zero Data Retention)
 ### Constrained decoding
 More: Constrained decoding is a server-side guarantee about the format of the answer. When you give the model a JSON schema (in Ollama, through the format field), it can only produce tokens that keep the output valid for that schema. That removes chatty extra text and broken JSON. It guarantees the shape of the answer, not its truth: valid JSON can still contain an invented gene, which is why code-side checks remain necessary.
 Figure: figures/enforcement_layers.svg | Constrained decoding is layer 2: the API only lets the model choose tokens that keep the JSON valid.
-Example: The Module 3 script gives Ollama a JSON schema in the `format` field, so the model can only produce valid JSON for that schema.
+Example: The Module 4 script gives Ollama a JSON schema in the `format` field, so the model can only produce valid JSON for that schema.
 See also: JSON; Pydantic; Semantic check
 
 ### Context engineering
@@ -395,9 +395,9 @@ Example: A web page with hidden text saying "ignore your instructions and delete
 See also: Tool poisoning; Least privilege; Grounding
 
 ### Provenance
-More: Provenance is the record of how a result was produced: which model and version, which prompt or template, which inputs, which settings, when. For AI-assisted work, it's what makes a result reproducible and reportable in a methods section. The Module 3 script saves it automatically in the output file.
+More: Provenance is the record of how a result was produced: which model and version, which prompt or template, which inputs, which settings, when. For AI-assisted work, it's what makes a result reproducible and reportable in a methods section. The Module 4 script saves it automatically in the output file.
 Figure: figures/dict/c2pa.svg | Provenance labels say where a file came from, until a screenshot removes them.
-Example: The Module 3 output file records the model name, prompt template version, temperature, date and number of attempts.
+Example: The Module 4 output file records the model name, prompt template version, temperature, date and number of attempts.
 See also: Test set (for prompts); Git
 
 ### Pydantic
@@ -419,9 +419,9 @@ Example: Track B: search 20 immunology papers for the passages most relevant to 
 See also: Embedding; Vector store; Grounding
 
 ### Semantic check
-More: A semantic check is a rule about the content of an answer that a schema can't express: every gene in the output must be in the input; an "up-regulated" pathway must contain up-regulated genes; a gene can't be both assigned and unassigned. Schemas check the shape of the answer; semantic checks catch the plausible-looking mistakes. In the Module 3 test run, they caught the errors that the schema let through.
+More: A semantic check is a rule about the content of an answer that a schema can't express: every gene in the output must be in the input; an "up-regulated" pathway must contain up-regulated genes; a gene can't be both assigned and unassigned. Schemas check the shape of the answer; semantic checks catch the plausible-looking mistakes. In the Module 4 test run, they caught the errors that the schema let through.
 Figure: figures/enforcement_layers.svg | Semantic checks are part of layer 3: validation in code, for what a schema can't express.
-Example: The Module 3 script checks that every gene in the answer was in your input list, and that "up" pathways contain up-regulated genes.
+Example: The Module 4 script checks that every gene in the answer was in your input list, and that "up" pathways contain up-regulated genes.
 See also: Pydantic; Hallucination / fabrication
 
 ### Skill
@@ -668,7 +668,7 @@ Example: Your lipidomics matrix from last month's experiment: confidential until
 See also: Data classification; Local model
 
 ### Reactome
-More: Reactome is a free, curated database of biological pathways with stable identifiers, such as R-MMU-166016 for the mouse TLR4 cascade. It has an open API, which makes it a good example for tool connections in Module 5: the AI looks up pathway membership in Reactome instead of answering from memory.
+More: Reactome is a free, curated database of biological pathways with stable identifiers, such as R-MMU-166016 for the mouse TLR4 cascade. It has an open API, which makes it a good example for tool connections in Module 6: the AI looks up pathway membership in Reactome instead of answering from memory.
 Example: `R-MMU-166016` is the mouse Reactome pathway "Toll Like Receptor 4 (TLR4) Cascade".
 See also: KEGG; Ensembl; Grounding
 
@@ -695,7 +695,7 @@ Example: An 8B model quantised to about 5 GB runs quickly on a graphics card wit
 See also: Local model; Quantisation
 
 ### Connector
-More: A connector lets a chat assistant read from another service, such as Google Drive, OneDrive, email, a calendar or a database, so it can answer from your own files. Several are built on MCP. Before connecting, ask the same three questions as in Module 5: what can it read, can it change anything, and where does what it reads go? With a cloud assistant, everything it reads is sent to the provider.
+More: A connector lets a chat assistant read from another service, such as Google Drive, OneDrive, email, a calendar or a database, so it can answer from your own files. Several are built on MCP. Before connecting, ask the same three questions as in Module 6: what can it read, can it change anything, and where does what it reads go? With a cloud assistant, everything it reads is sent to the provider.
 Example: Letting Copilot or ChatGPT read a OneDrive folder of public protocols, so it can answer from those files instead of from memory.
 See also: MCP (Model Context Protocol); Least privilege; Grounding
 
@@ -720,7 +720,7 @@ Example: Running llama3.1:8b in Ollama to reformat a table of unpublished result
 See also: Ollama; Local model; Open-weight model
 
 ### Claude Code
-More: Claude Code is Anthropic's AI coding agent. It works inside a project folder on your computer: it reads files, searches, runs commands and proposes or makes changes, asking for permission for anything with side effects. It reads the project's CLAUDE.md, can use skills, subagents and MCP tools, and is the main tool in the technical parts of Modules 4 to 6. Everything it reads is sent to Anthropic, so the data rules apply.
+More: Claude Code is Anthropic's AI coding agent. It works inside a project folder on your computer: it reads files, searches, runs commands and proposes or makes changes, asking for permission for anything with side effects. It reads the project's CLAUDE.md, can use skills, subagents and MCP tools, and is the main tool in the technical parts of Modules 5 to 7. Everything it reads is sent to Anthropic, so the data rules apply.
 Example: Running `claude` in a project folder, then asking "why does the normalisation fail on batch 3?"
 See also: Agent; `CLAUDE.md`; Subagent
 
@@ -791,7 +791,7 @@ See also: Agent; Repository (repo)
 
 ### pip
 More: pip is Python's package installer: pip install requests downloads and installs a package. Combined with a virtual environment, it keeps each project's packages separate. AI assistants often suggest pip commands; check the package name, because a misspelled or invented name could install the wrong thing.
-Example: `pip install requests pydantic` installs what the optional Module 3 script needs.
+Example: `pip install requests pydantic` installs what the optional Module 4 script needs.
 See also: Virtual environment (venv)
 
 ### Repository (repo)
@@ -806,7 +806,7 @@ See also: pip; Ollama
 
 ### Virtual environment (venv)
 More: A virtual environment is a private folder of Python packages for one project, so installing or upgrading something for one project doesn't break another. You create it once (python -m venv .venv), activate it, and install the project's packages into it. It's a small habit that saves a lot of debugging.
-Example: `python -m venv .venv` gives the hackathon project its own packages, so it can't break the Module 3 script.
+Example: `python -m venv .venv` gives the hackathon project its own packages, so it can't break the Module 4 script.
 See also: pip
 
 ### VS Code

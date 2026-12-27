@@ -656,7 +656,7 @@ doesn't come naturally unless it was specifically trained.
 
 What helps is giving the model the evidence instead of asking it to
 remember. Paste the source text (Module 3), or let it look things up with a
-tool (Module 5). The general version of this is called **RAG**
+tool (Module 6). The general version of this is called **RAG**
 (retrieval-augmented generation): first *find* the relevant passages in
 documents you trust, using embeddings, then let the model answer only from
 those, with references to where it found them. Module 3 looks at how that
@@ -813,13 +813,13 @@ tool more (or less) than you should.
    models, performance dropped as the input grew, even on very simple
    tasks ([Chroma 2025](https://research.trychroma.com/context-rot)). Give
    it less and more focused material: one paper at a time works better
-   than all of them at once (Module 3, part 4).
+   than all of them at once (Module 4, part 2).
 7. **"The longer the chat, the better it knows me."** It's the other way
    round. A long chat fills up with old attempts, dropped ideas and
    corrections, and all of that keeps steering the answers; at some point
    the app also starts summarising quietly, and details from the start get
    lost. For a new topic, start a new chat with a three-line summary, and
-   keep what it should always know in standing instructions (Module 4).
+   keep what it should always know in standing instructions (Module 5).
 
 > **In short**
 > - Text is cut into tokens, and the model writes one token at a time, picking each from a probability distribution.

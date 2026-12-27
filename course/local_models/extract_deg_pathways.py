@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Force structured, schema-validated JSON from an LLM for an RNA-seq DEG list.
 
-Optional extra for Module 3 (see course/local_models_further.md). Demonstrates the three enforcement layers:
+Optional extra for Module 4 (see course/local_models_further.md). Demonstrates the three enforcement layers:
     1. Ask for JSON (five-part prompt from templates/structured_bio_prompt.json)
     2. Constrain decoding with a JSON schema (Ollama `format` field)
     3. Validate in code (Pydantic + semantic checks), retrying with the error

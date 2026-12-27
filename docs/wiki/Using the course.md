@@ -91,4 +91,4 @@ One thing to know about voices: those marked *online* send the text to Microsoft
 
 ## When you've finished
 
-After Module 6 the hackathon is next; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.
+After Module 7 the hackathon is next; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.

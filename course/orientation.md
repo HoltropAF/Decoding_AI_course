@@ -11,18 +11,18 @@ gut feeling, and get better at asking them for what we actually need.
 
 The route is simple. **Module 1** explains what AI is and how it works. **Module 2** is about using it safely: which
 tools there are, which of our data may go where, what you can use it for,
-and the big debates around it. **Module 3** is about prompting: how to ask
-so you get reliable, checkable answers. **Modules 4 to 6** show how to get
+and the big debates around it. **Modules 3 and 4** are about prompting: how to ask
+so you get reliable, checkable answers. **Modules 5 to 7** show how to get
 more out of the tools: making them follow your rules, letting them look
 things up, and letting them do small jobs for you. They have technical parts
-that you're welcome to skim. **Module 7** is a two-day hackathon in small
+that you're welcome to skim. **Module 8** is a two-day hackathon in small
 teams, where we put it all together, with a track that needs no programming
 at all. A comfortable pace is one module every week or two, alone or in a
 small group session; groups are more fun, because you can both compare your
 results and discuss any uncertainties on the spot. A module takes between
 one and two hours: 30 to 70 minutes of reading, depending on the chapter,
 and about half an hour for the exercise and the self-check together. All
-of it together, before the hackathon, comes to roughly ten hours.
+of it together, before the hackathon, comes to roughly eleven hours.
 
 Every module works the same way. You start with the **chapter**, which reads
 like a chapter of a friendly textbook: an opening story, parts that each

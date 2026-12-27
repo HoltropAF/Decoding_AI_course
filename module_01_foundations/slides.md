@@ -97,7 +97,7 @@ sidebar of the dashboard. Context window and temperature come in Module 3.
 ![Generation loop: tokens in, probabilities out, pick, append, repeat h:300](../figures/next_token_loop.svg)
 
 - Knowledge = patterns in weights, frozen at a training cutoff
-- No lookup unless you give it a **tool** (Module 5) or the **text** (Module 3)
+- No lookup unless you give it a **tool** (Module 6) or the **text** (Module 3)
 
 <!--
 The figure shows the whole loop: predict, pick, append, repeat.
@@ -166,7 +166,7 @@ are at tens of thousands of tokens before the question.
 - Practical rules:
   - new topic → new chat, with a three-line summary
   - one paper at a time, not thirty
-  - standing instructions belong in a file (Module 4)
+  - standing instructions belong in a file (Module 5)
 
 <!--
 Myths 6 and 7 in the chapter. The mechanism (context window, why the model

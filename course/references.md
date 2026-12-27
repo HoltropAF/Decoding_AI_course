@@ -247,7 +247,7 @@ comparison site.
 - [Waimakers: Mistral AI and GDPR](https://www.waimakers.com/en/resources/gdpr-compliance/mistral-ai)
 - [FreeAcademy: What NotebookLM is and why it is different](https://freeacademy.ai/lessons/what-is-notebooklm)
 
-## Module 3 · Prompting and structured output
+## Modules 3 and 4 · Prompting and structured output
 
 - ★ **Schulhoff S, et al. (2024).** The Prompt Report: a systematic survey of
   prompt engineering techniques.
@@ -336,7 +336,7 @@ comparison site.
 - [Zack Proser: Wispr Flow pricing guide 2026](https://zackproser.com/blog/wisprflow-pricing-guide-2026) (secondary)
 - [Voibe: Wispr Flow pricing 2026](https://www.getvoibe.com/resources/wispr-flow-pricing/) (secondary; written by a competitor)
 
-## Modules 4 and 6 · Reproducibility and research software
+## Modules 5 and 7 · Reproducibility and research software
 
 - ★ **van Kampen AHC, et al. (2024).** ENCORE: a practical implementation
   to improve reproducibility and transparency of computational research.
@@ -353,7 +353,7 @@ comparison site.
   scientific data management and stewardship. *Scientific Data* 3:160018.
   [doi:10.1038/sdata.2016.18](https://doi.org/10.1038/sdata.2016.18)
 
-## Modules 5 and 6 · Tools, retrieval and agents
+## Modules 6 and 7 · Tools, retrieval and agents
 
 - ★ **Lewis P, et al. (2020).** Retrieval-augmented generation for
   knowledge-intensive NLP tasks. *NeurIPS.*
@@ -411,7 +411,7 @@ comparison site.
   domain tools for improved access to biomedical information.
   *Bioinformatics* 40(2):btae075.
   [doi:10.1093/bioinformatics/btae075](https://doi.org/10.1093/bioinformatics/btae075)
-  LLMs calling NCBI APIs; tool use vs memory (Module 5 experiment).
+  LLMs calling NCBI APIs; tool use vs memory (Module 6 experiment).
 - **Hou W, Ji Z (2024).** Assessing GPT-4 for cell type annotation in
   single-cell RNA-seq analysis. *Nature Methods* 21(8):1462–1465.
   [doi:10.1038/s41592-024-02235-4](https://doi.org/10.1038/s41592-024-02235-4)

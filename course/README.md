@@ -30,18 +30,18 @@ and a chat assistant are all you need. Nothing has to be installed.
 ```
 Orientation ─► M1 Foundations ─► M2 Using AI safely ─► M3 Prompting & Context
                                                                           │
-               M6 Agents & Subagents ◄─ M5 MCP & Data ◄─ M4 Skills & Standards
-                          │
-                          └─► M7 Hackathon (teams)
+     M6 MCP & Data ◄─ M5 Skills & Standards ◄─ M4 Making it reliable ◄────┘
+          │
+          └─► M7 Agents & Subagents ─► M8 Hackathon (teams)
 ```
 
-- **Modules 1–6** can be done alone (between one and two hours each) or in
+- **Modules 1–7** can be done alone (between one and two hours each) or in
   group sessions of ~2 hours after reading the chapter at
   home. Group sessions are recommended: the experiments and critical
   questions work better with pooled results and discussion.
-- **Module 7** is a team event (2–4 people per team) after everyone has
-  finished Modules 1–6.
-- Suggested pace: one module every one to two weeks; roughly ten hours in
+- **Module 8** is a team event (2–4 people per team) after everyone has
+  finished Modules 1–7.
+- Suggested pace: one module every one to two weeks; roughly eleven hours in
   total before the hackathon.
 - **What you need:** a browser, the dashboard, and a chat assistant your
   work account allows (ChatGPT, Claude, Gemini or Microsoft Copilot). No
@@ -61,7 +61,7 @@ end. The recipe is in [`chapter_recipe.md`](chapter_recipe.md).
 | Part, in this order | File | Time |
 |------|------|------|
 | Chapter (read this first) | `README.md` | 30–70 min reading |
-| Extra reading (called *Examples* in Modules 4 and 6) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
+| Extra reading (called *Examples* in Modules 5 and 7) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
 | Exercise: a short practice in a chat assistant or on paper, nothing to install | the *Exercise* section at the end of the README | 10–20 min |
 | Self-check: objectives, knowledge check, mini-experiment, critical questions | `self_check.md` | 10–30 min |
 | Wrap-up: the "done when" list and your notes | in the dashboard | a few minutes |

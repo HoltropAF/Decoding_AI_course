@@ -5,7 +5,9 @@ for the orientation, shared templates, and background reading.
 
 **The goal of the course:** colleagues know roughly how AI works, the
 current debates and the limitations, how to use it in their daily work, and
-how to prompt it well. It's about using AI, not building it.
+how to prompt it well. It's about using AI, not building it, and about
+understanding and questioning it more than about operating tools: a browser
+and a chat assistant are all you need. Nothing has to be installed.
 
 | File | What it is for |
 |------|----------------|
@@ -13,8 +15,12 @@ how to prompt it well. It's about using AI, not building it.
 | `dashboard_template.html`, `build_dashboard.py` | Layout of the dashboard and the script that packs all course files into it |
 | `orientation.md` | The Welcome page of the Orientation in the dashboard: what the course is for, how it works, the ground rule, getting ready |
 | `slides_00_orientation.md` | 30-minute opening session: why, the route, the scientific stance, privacy ground rules |
-| `facilitator_guide.md` | How to run a 2-hour group session; per-module preparation and pitfalls |
-| `glossary.md` | Definitions of all terms used in the course |
+| `about.md` | The About page: what the course is, how to use it, and where its limits are |
+| `facilitator_guide.md` | How to run a 2-hour group session centred on discussion; per-module notes and pitfalls |
+| `chapter_recipe.md` | How a chapter and its exercise are built; follow it when editing or adding a module |
+| `glossary.md`, `glossary_details.md` | Definitions of all terms used in the course, and the longer explanation, example and "see also" for each (the Dictionary) |
+| `timeline.md` | The history stories from all modules in one line, each with a source |
+| `inside_the_model.md`, `ai_built_for_biology.md`, `ai_in_papers_and_grants.md`, `local_models_further.md` | Extra reading pages: optional, for those who want to go deeper |
 | `references.md` | All papers, policies and sources behind the course (the References page in the dashboard) |
 | `templates/ai_use_log.md` | Record AI use in your own projects; includes a draft disclosure statement |
 | `templates/ai_output_verification_checklist.md` | Check AI output before treating it as a result |
@@ -22,18 +28,27 @@ how to prompt it well. It's about using AI, not building it.
 ## The route
 
 ```
-Orientation ─► M1 Foundations ─► M2 Prompting & Context ─► M3 Skills & Standards
-                                                                              │
-          M6 Hackathon (teams) ◄─ M5 Agents & Subagents ◄─ M4 MCP & Data ◄────┘
+Orientation ─► M1 Foundations ─► M2 Using AI safely ─► M3 Prompting & Context
+                                                                          │
+               M6 Agents & Subagents ◄─ M5 MCP & Data ◄─ M4 Skills & Standards
+                          │
+                          └─► M7 Hackathon (teams)
 ```
 
-- **Modules 1–5** can be done alone or in group sessions of ~2 hours.
-  Group sessions are recommended: the experiments and critical questions
-  work better with pooled results and discussion.
-- **Module 6** is a team event (2–4 people per team) after everyone has
-  finished Modules 1–5.
-- Suggested pace: one module every one to two weeks; about 12–15 hours in
+- **Modules 1–6** can be done alone (between one and two hours each) or in
+  group sessions of ~2 hours after reading the chapter at
+  home. Group sessions are recommended: the experiments and critical
+  questions work better with pooled results and discussion.
+- **Module 7** is a team event (2–4 people per team) after everyone has
+  finished Modules 1–6.
+- Suggested pace: one module every one to two weeks; roughly ten hours in
   total before the hackathon.
+- **What you need:** a browser, the dashboard, and a chat assistant your
+  work account allows (ChatGPT, Claude, Gemini or Microsoft Copilot). No
+  installation and no programming. Running a model on your own laptop, a
+  coding agent and the course scripts are optional extras, described in
+  each exercise's "Going further" and on the Extra reading page
+  [*Local models, one step further*](local_models_further.md).
 
 ## Each module reads like a chapter
 
@@ -45,11 +60,16 @@ end. The recipe is in [`chapter_recipe.md`](chapter_recipe.md).
 
 | Part, in this order | File | Time |
 |------|------|------|
-| Chapter (read this first) | `README.md` | 30–45 min reading |
-| Extra reading | `docs/`, `templates/` | optional |
-| Exercise | the *Exercise* section at the end of the README, plus `exercises/` | ~45 min |
-| Self-check: objectives, knowledge check, mini-experiment, critical questions | `self_check.md` | ~30 min |
-| Slides with speaker notes (optional recap, or for a group session) | `slides.md` | ~30 min |
+| Chapter (read this first) | `README.md` | 30–70 min reading |
+| Extra reading (called *Examples* in Modules 4 and 6) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
+| Exercise: a short practice in a chat assistant or on paper, nothing to install | the *Exercise* section at the end of the README | 10–20 min |
+| Self-check: objectives, knowledge check, mini-experiment, critical questions | `self_check.md` | 10–30 min |
+| Wrap-up: the "done when" list and your notes | in the dashboard | a few minutes |
+| Slides with speaker notes (optional recap, or for a group session) | `slides.md` | ~25 min |
+
+Some exercises end with an optional "Going further" that uses a terminal,
+a coding tool or a local model; the files for it are in the module's
+`exercises/` and similar folders. It is not part of the main route.
 
 Module 1 opens with the plain-language foundations (parts 1 and 2 of its
 chapter) for anyone new to all of it; later modules add the basics they need
@@ -64,10 +84,10 @@ Double-click `course/dashboard.html`; it opens in your browser. Everything
 is inside: pick a module in the sidebar and follow its steps.
 
 - **Learn:** the chapter, then extra reading
-- **Practice (optional):** exercise, self-check with mini-experiment
+- **Practice (optional):** a short exercise, self-check with mini-experiment
 - **Extra:** the slides, as a recap
-- **Wrap up:** tick off the "done when" items, read back your saved notes,
-  and add new ones
+- **Reflect:** the Wrap-up step, where you tick off the "done when" items,
+  read back your saved notes, and add new ones
 
 Progress, notes and ratings are saved in your browser only; they are not
 shared. Everything the dashboard needs is inside the file: it works
@@ -111,8 +131,8 @@ live in git next to the content they summarise.
 - **Export to PowerPoint or PDF:**
 
   ```bash
-  npx @marp-team/marp-cli@4.5.1 --allow-local-files module_01_foundations_and_privacy/slides.md --pptx
-  npx @marp-team/marp-cli@4.5.1 --allow-local-files module_01_foundations_and_privacy/slides.md --pdf
+  npx @marp-team/marp-cli@4.5.1 --allow-local-files module_01_foundations/slides.md --pptx
+  npx @marp-team/marp-cli@4.5.1 --allow-local-files module_01_foundations/slides.md --pdf
   ```
 
   By default the PowerPoint export renders slides as images (not editable

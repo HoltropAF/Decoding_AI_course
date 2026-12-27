@@ -9,25 +9,34 @@ together. Not to turn anyone into an AI developer, but so that all of us can
 they're good and bad at, join the conversations about them with more than a
 gut feeling, and get better at asking them for what we actually need.
 
-The route is simple. **Module 1** explains what AI is and how it works, which
+The route is simple. **Module 1** explains what AI is and how it works. **Module 2** is about using it safely: which
 tools there are, which of our data may go where, what you can use it for,
-and the big debates around it. **Module 2** is about prompting: how to ask
-so you get reliable, checkable answers. **Modules 3 to 5** show how to get
+and the big debates around it. **Module 3** is about prompting: how to ask
+so you get reliable, checkable answers. **Modules 4 to 6** show how to get
 more out of the tools: making them follow your rules, letting them look
 things up, and letting them do small jobs for you. They have technical parts
-that you're welcome to skim. **Module 6** is a two-day hackathon in small
+that you're welcome to skim. **Module 7** is a two-day hackathon in small
 teams, where we put it all together, with a track that needs no programming
 at all. A comfortable pace is one module every week or two, alone or in a
 small group session; groups are more fun, because you can both compare your
-results and discuss any uncertainties ont he spot.
+results and discuss any uncertainties on the spot. A module takes between
+one and two hours: 30 to 70 minutes of reading, depending on the chapter,
+and about half an hour for the exercise and the self-check together. All
+of it together, before the hackathon, comes to roughly ten hours.
 
 Every module works the same way. You start with the **chapter**, which reads
 like a chapter of a friendly textbook: an opening story, parts that each
 end with a short recap, little "pause and think" questions with the answer
-hidden until you click, and a summary at the end. After that come an
-optional **exercise** (always with a no-code version), a **self-check** with
-a small experiment, and, linked at the end of each chapter, **slides** if
-you'd like a quick recap. Under
+hidden until you click, and a summary at the end. Some modules add a page
+or two of **extra reading**. After that come a short **exercise**, a
+**self-check** with a small experiment, and, linked at the end of each
+chapter, **slides** if you'd like a quick recap. The exercise is a practice
+moment of ten to twenty minutes, done in a chat assistant or on paper,
+with nothing to install; the course is about understanding these tools and
+questioning what they tell you, more than about operating them. Where an
+exercise can be taken further with a terminal or a coding tool, a short
+"Going further" at its end says how, and you can skip it without missing
+anything. Under
 **Wrap-up** you tick off what you've done and read back and add to your
 notes. Stuck on a word? Hover over anything with a dotted underline, or open
 the **Dictionary**. Prefer listening? Press **Read aloud**.
@@ -38,23 +47,25 @@ goes to the company that runs it. Published papers and public datasets are
 fine; unpublished results, drafts and anything from patients or donors are
 not, unless your institution has approved a tool for that. All course
 exercises use public or made-up data, so you never have to take that risk
-here. Module 1 explains the details. And please check the privacy settings
+here. Module 2 explains the details. And please check the privacy settings
 of any AI account you already use this week: whether your chats may be used
 for training, and how long they are kept.
 
 To get ready, you need very little: a browser, this dashboard, and access
 to a chat assistant such as ChatGPT, Claude, Gemini or Microsoft Copilot
-(check with IT which ones your work account may use). For the exercises
-that run a model on your own computer, install **Ollama** from
-[ollama.com](https://ollama.com) and download a model with
-`ollama pull llama3.1:8b`, ideally before the first session, because it's
-about 5 GB. If you'd like to run the course scripts too, you'll need Python;
-the setup steps are in the course's README on GitHub, and someone in the
-group is always happy to help. If you encounter problems, ask your AI to 
-explain to you what is going on and how you can work around your problems.
+(check with IT which ones your work account may use). That's all. There is
+nothing to install and nothing to download, and you don't need to be able
+to program. If you get curious about running a model on your own laptop,
+the Extra reading page *Local models, one step further* shows how, and
+someone in the group is always happy to help. If something goes wrong
+there, you can ask your AI what an error message means; an error message
+is fine to paste, as long as you take out user names, folder names and
+anything else that is yours.
 
-Finally: this course was written with a lot of help from AI and mostly checked 
-by people, which means it can still contain mistakes. If something looks off,
+Finally: this course was written largely with AI and reviewed by the course
+organisers. Facts and references were checked against sources, but the
+text has not yet been checked by a domain expert, which means it can still
+contain mistakes. If something looks off,
 use **Report a problem** in the menu. There are no exams and no grades, and
-there are no stupid questions. Grab a coffee (and a snack), and start with 
+there are no stupid questions. Grab a coffee (and a snack), and start with
 Module 1.

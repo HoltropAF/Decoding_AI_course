@@ -7,9 +7,9 @@ Finished items move to `CHANGELOG.md`; the reasons behind choices go in
 ## Now
 
 - [x] Add the "In practice" box type and the first use case (plan before
-      you build, Module 2).
-- [x] Add the running-start use case (Module 3), the `wrap-up` example
-      skill, and this repository as a worked example (Module 5).
+      you build, Module 3).
+- [x] Add the running-start use case (Module 4), the `wrap-up` example
+      skill, and this repository as a worked example (Module 6).
 - [ ] Set up the project hook that blocks commits on `main`
       (`.claude/settings.json` and `.claude/hooks/protect_main.py`) and
       the project copy of the `wrap-up` skill (`.claude/skills/wrap-up/`).
@@ -24,4 +24,4 @@ Finished items move to `CHANGELOG.md`; the reasons behind choices go in
 
 - [ ] A chapter-reviewer subagent that checks a new chapter against
       `course/chapter_recipe.md`, once chapters are written more often.
-      If it's added, it also goes into Module 5's Examples.
+      If it's added, it also goes into Module 6's Examples.

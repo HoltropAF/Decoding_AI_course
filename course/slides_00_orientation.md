@@ -61,10 +61,10 @@ This course is about **using** AI well, not building it. By the end you can:
 4. **Use it** in your daily work: which tool, which data, which task
 5. **Prompt** so you get reliable, checkable answers
 
-No programming needed: every exercise has a no-code version.
+No programming and no installing: every exercise works in a chat assistant or on paper.
 
 <!--
-This is the promise of the course. Modules 1 and 2 are the heart; Modules 3
+This is the promise of the course. Modules 1 and 3 are the heart; Modules 3
 to 5 show how to get more out of the tools, with technical parts people can
 skim. Ask the room which of the five they care about most.
 -->
@@ -75,38 +75,45 @@ skim. Ask the room which of the five they care about most.
 
 | # | Module | You leave with |
 |---|--------|----------------|
-| 1 | Foundations | A local model running; a data-classification habit |
-| 2 | Prompting & Context | Schema-validated JSON from a DEG list |
-| 3 | Skills & Standards | A lab `CLAUDE.md` in your own project |
-| 4 | MCP & Data | A read-only tool connection |
-| 5 | Agents & Subagents | Themis + your own read-only subagent |
-| 6 | Hackathon | A team project with an honest evaluation |
+| 1 | Foundations | A picture of how an LLM works, and why it makes things up |
+| 2 | Using AI safely | A data-classification habit; a view on the debates |
+| 3 | Prompting & Context | A prompt you can explain, test and reuse |
+| 4 | Skills & Standards | Standing instructions for your own work |
+| 5 | MCP & Data | Knowing what a connected tool can reach |
+| 6 | Agents & Subagents | Being able to review what an agent may do, and did |
+| 7 | Hackathon | A team project with an honest evaluation |
 
-Modules 1–5: self-paced or in group sessions (~2 h each). Module 6: teams of 2–4.
+Modules 1–6: 1–2 h each on your own, or read the chapter at home and
+meet for a 2-hour group session. Module 7: teams of 2–4.
 
 <!--
 Emphasise that every module builds on the previous one. Modules can be done
 alone, but the discussion questions work much better in a group. Suggest a
-rhythm: one module every one to two weeks, hackathon after module 5.
+rhythm: one module every one to two weeks, hackathon after module 6. In
+total about ten hours before the hackathon. The longest chapters take about
+70 minutes to read; tell people in advance which ones those are.
 -->
 
 ---
 
 ## How each module works
 
-1. **Chapter**: read it like a textbook chapter, ~30–45 min
-2. **Extra reading**: deep dives, if you want more
-3. **Exercise**: hands-on, with a "done when" list
-4. **Self-check**: questions, a mini-experiment, critical questions
-5. **Slides** (like these): an optional recap
-6. **Wrap-up**: your checklist and notes, in the dashboard
+1. **Chapter**: read it like a textbook chapter, 30–70 min
+2. **Extra reading** (or **Examples**): optional, in the modules that have them
+3. **Exercise**: 10–20 min of practice, in a chat assistant or on paper
+4. **Self-check**: questions, a mini-experiment, critical questions (10–30 min)
+5. **Wrap-up**: your checklist and notes, in the dashboard
 
+Slides like these are an optional recap, linked at the end of each chapter.
 Nothing is graded. The self-checks are for *you*.
 
 <!--
-Show the folder structure briefly and open course/dashboard.html in a
-browser. Point out the little "Pause and think" questions in each chapter,
-and that progress is stored only in their own browser.
+Open course/dashboard.html in a browser and click through one module.
+Point out the little "Pause and think" questions in each chapter, and that
+progress is stored only in their own browser. Say it out loud: the course
+is about understanding these tools and questioning what they tell you.
+Nothing has to be installed; where an exercise can be taken further with a
+terminal or a coding tool, an optional "Going further" at its end says how.
 -->
 
 ---
@@ -139,32 +146,36 @@ QC samples and documented settings. Same here.
 | Data class | Example | Cloud LLM? |
 |------------|---------|-----------|
 | Public | GEO dataset, published paper | Yes |
-| Internal | Analysis code, protocols | With training opt-out |
-| Confidential | Unpublished DEGs, lipid matrices, drafts | Only approved contracts, else **local** |
+| Internal | Protocols, code without data, grant drafts | Approved account, no training use |
+| Confidential | Unpublished DEGs, lipid matrices, manuscript drafts | Only approved contracts, else **local** |
 | Restricted | Patient/donor data, DUA data | **Never** |
 
 All course exercises use **public or synthetic data**.
 
 <!--
 Non-negotiable. Ask everyone to check their AI account privacy settings
-this week (Module 1's *Where does my data go?* has the checklist).
+this week (Module 2's *Where does my data go?* has the checklist).
 -->
 
 ---
 
 ## What you need
 
-- Laptop with Python ≥ 3.10 and Git
-- [Ollama](https://ollama.com) + `ollama pull llama3.1:8b` (~5 GB)
-- ≥ 16 GB RAM recommended for local models
-- Optional: Claude Code (Modules 3–5), Node.js 18+ (Module 4)
-- A GitHub account with access to the course repository
+- A browser, and the course dashboard (`course/dashboard.html`)
+- A chat assistant: ChatGPT, Claude, Gemini or Microsoft Copilot,
+  whichever your work account allows
+- Pen and paper for some of the exercises
 
-Setup instructions: root `README.md` → *Getting started*.
+That's all. **Nothing to install, no programming.**
+
+Curious to go further (a model on your own laptop, a coding agent)? Each
+exercise ends with an optional "Going further", and the Extra reading page
+*Local models, one step further* has the how-to.
 
 <!--
-Hardware check: people with 8 GB RAM can use smaller models (llama3.2:3b,
-qwen2.5:3b). Make sure someone can help with installs before Module 1.
+Ask people to check with IT which chat assistant their work account may
+use, and to bring a laptop or tablet. If someone asks about Ollama, Python
+or Claude Code: all optional, none of it is needed to follow the course.
 -->
 
 ---
@@ -205,7 +216,7 @@ comfortable and careful with these tools.
 
 ## New to all of this? Start with the basics
 
-Module 1 opens with **the foundations, in plain language**:
+Modules 1 and 2 open with **the foundations, in plain language**:
 
 - What AI, machine learning, generative AI and LLMs are (and aren't)
 - How an LLM is made, and why it sometimes makes things up
@@ -226,10 +237,10 @@ step of Module 1 in the dashboard.
 # Next: Module 1
 ## Foundations
 
-Before the session: install Ollama and run
-`python module_01_foundations_and_privacy/exercises/test_ollama_local.py`
+Before the session: read the Module 1 chapter, and check the privacy
+settings of the AI accounts you already use
 
 <!--
-Close with logistics: date of Module 1, who to contact for install
-problems, where to ask questions.
+Close with logistics: date of Module 1, how far to read before it, where
+to ask questions.
 -->

@@ -1,8 +1,14 @@
 # Facilitator Guide
 
 For whoever runs a group session. Anyone who has completed the module can
-facilitate it; you do not need to be an AI expert, only to have done the
-exercise yourself the week before.
+facilitate it; you do not need to be an AI expert, only to have read the
+chapter and done its exercise and self-check yourself the week before.
+
+A session is for talking. Everyone can read the chapter at home; what a
+group adds is the comparison of results and the argument about what they
+mean. So the plan below gives most of its time to the practice in pairs
+and to the critical questions, and none of it to installing software: the
+course needs a browser and a chat assistant, nothing else.
 
 ---
 
@@ -11,93 +17,135 @@ exercise yourself the week before.
 | Time | Block | Notes |
 |------|-------|-------|
 | 0:00 | Recap & check-in (10 min) | What did people try since last time? Any surprises or failures? |
-| 0:10 | Slides (30–35 min) | `module_XX/slides.md`; speaker notes contain the talking points |
-| 0:45 | Live demo (10–15 min) | Run the exercise yourself, on screen, including at least one failure |
-| 1:00 | Hands-on (35–40 min) | Exercise first, then the mini-experiment in pairs |
-| 1:40 | Results & critical questions (20 min) | Collect experiment numbers on a shared table; discuss 2 critical questions |
-| 2:00 | Close | Confidence re-rating in the dashboard; next session date |
+| 0:10 | Slides (25 min) | `module_XX/slides.md` as a shared recap; speaker notes contain the talking points |
+| 0:35 | Worked example (15 min) | Do the exercise yourself, on screen, in a chat assistant, including at least one failure. Ask the room to predict the answer first |
+| 0:50 | Practice in pairs (25 min) | The exercise (10–20 min), then the mini-experiment. Chat assistant or paper; nothing to install |
+| 1:15 | Results side by side (10 min) | Collect the experiment numbers in a shared table. Where do pairs disagree? |
+| 1:25 | Critical questions (30 min) | Two or three questions from the self-check, discussed properly. This is the heart of the session |
+| 1:55 | Close (5 min) | Confidence re-rating in the dashboard; next session date and what to read |
 
-Self-paced learners read the chapter (README) first, then do the exercise
-and self-check; the slides are an optional recap. In a group session the
-slides work well as the shared summary, because everyone has read the
-chapter beforehand.
+The two hours assume that everyone has read the chapter beforehand (30 to
+70 minutes, depending on the module; the chapter's opening box gives its
+time). Say so in the invitation. Self-paced learners read the chapter
+first, then do the exercise and self-check, between one and two hours per
+module in all; the slides are an optional recap. In a group session the slides work well as the shared
+summary.
+
+If time runs short, cut the slides, not the discussion.
 
 ## Preparation checklist (one week before)
 
-- [ ] Do the exercise and mini-experiment yourself on a clean machine
-- [ ] Check that links, model tags and package versions still work
-      (models and APIs change quickly; update the module if needed)
+- [ ] Read the chapter and do the exercise and mini-experiment yourself, in
+      the chat assistant you will show on screen
+- [ ] Check that the links in the module still work and that the facts in
+      its *AI-researched* boxes are still right (models and policies change
+      quickly; update the module if needed)
 - [ ] Prepare a shared results table (whiteboard or spreadsheet) for the
       mini-experiment
-- [ ] Send install instructions to participants (see per-module notes)
-- [ ] Choose which two critical questions to discuss
-- [ ] Export the slides: `npx @marp-team/marp-cli@latest module_XX/slides.md --pptx`
-      (or `--pdf`)
+- [ ] Tell participants what to read, and to bring a laptop or tablet with
+      a chat assistant their work account allows. Nothing to install
+- [ ] Choose which two or three critical questions to discuss, and think of
+      one example from the lab's own work for each
+- [ ] If you'd like the slides as a file, export them:
+      `npx @marp-team/marp-cli@4.5.1 --allow-local-files module_XX/slides.md --pptx`
+      (or `--pdf`), run from the repository root. Showing them from the
+      dashboard works just as well
 
 ## Per-module notes
 
+Each module's exercise ends with an optional "Going further" for people
+who want to try the same thing with a terminal, a coding tool or a model
+on their own laptop. Leave that for after the session, or for a separate
+evening with the people who are interested. Don't spend group time on
+installs.
+
 ### Orientation (`course/slides_00_orientation.md`, 30 min)
 
-Can be combined with Module 1 in a single 2.5-hour session. Ask everyone to
-check their AI account privacy settings before Module 1.
+Can be combined with the first Module 1 session in a single 2.5-hour
+meeting. Ask everyone to check their AI account privacy settings before
+Module 1.
 
 ### Module 1 – Foundations
 
-- **Pre-install:** Ollama and `llama3.1:8b` (~5 GB). People with 8 GB RAM:
-  `llama3.2:3b`. Large downloads on conference Wi-Fi fail; install
-  beforehand.
-- **Demo that lands:** disconnect Wi-Fi and run the local model.
+- **Worked example that lands:** ask a chat assistant, without search, for
+  five references on a public topic, then look each one up live.
 - **Pitfall:** the discussion drifts into "which model is best". Steer back
   to "how would we measure that?"
 - **Experiment pooling:** combine everyone's citation counts into one
-  table; the pooled n makes the confidence-interval point concrete.
+  table; the pooled n makes the point about small samples concrete.
 
-### Module 2 – Prompting & Context
+### Module 2 – Using AI safely
 
-- **Pre-install:** `pip install requests pydantic`.
-- **Demo:** `--dry-run` first so people see the assembled five-part prompt.
-- **Pitfall:** slow local models make 15 runs take long. Let pairs split
-  conditions and pool results.
-- **Discussion starter:** run the same gene list with the context changed to
-  "hepatocytes, fasting" and compare pathways.
+- **Practice that gets people talking:** classifying example data into the
+  four classes. The value is in the cases where pairs disagree.
+- **Discussion:** what did people find in their own account settings, and
+  what would they no longer paste?
+- **Pitfall:** treating the four classes as official policy. They are
+  sensible defaults; the data steward has the last word.
+- **Optional demo:** if you happen to have a local model on your own
+  laptop, switching off Wi-Fi and showing that it still answers takes one
+  minute and makes "cloud versus local" stick. Nobody else needs to install
+  it.
 
-### Module 3 – Skills & Standards
+### Module 3 – Prompting & Context
 
-- **Needs:** Claude Code (or another agent that reads instruction files).
-- **Demo:** fresh session, ask "what rules will you follow?", with and
-  without the file.
-- **Pitfall:** people paste huge style guides. Enforce the < 200 line rule.
-- **Output to collect:** rules people added; candidates for the lab master
+- **Worked example:** the same question about the made-up gene list as a
+  bare prompt and as a full briefing, in two fresh chats, side by side.
+- **Discussion starter:** change the context to "hepatocytes, fasting" and
+  compare the pathways. What changed, and should it have?
+- **Experiment pooling:** let pairs take one condition each and repeat it a
+  few times, then pool. Disagreement between runs is the result, not a
+  nuisance.
+- **Pitfall:** hunting for a magic phrase. Steer back to "what did the
+  model not know, and how would we test this prompt?"
+
+### Module 4 – Skills & Standards
+
+- **Worked example:** ask the same small task in a fresh chat with and
+  without a short set of standing instructions, and compare what comes
+  back.
+- **Pitfall:** people paste huge style guides. Keep to the chapter's rule
+  of thumb (well under 200 lines; ten good lines beat two hundred vague
+  ones).
+- **Discussion:** which of our lab's habits are worth writing down, and
+  which rule would we need a check for because a model may ignore it?
+- **Output to collect:** rules people wrote; candidates for a lab master
   template.
 
-### Module 4 – MCP & Data
+### Module 5 – MCP & Data
 
-- **Needs:** Node.js 18+ or Docker for the filesystem server; `pip install
-  "mcp[cli]"` for the custom server.
-- **Demo:** `/mcp` listing tools, then a failed write attempt.
-- **Pitfall:** Docker not available on managed laptops. Fall back to the
-  `npx` filesystem server with client deny rules, and explain that this is
-  weaker.
-- **Security emphasis:** "read-only" ≠ "private" with a cloud model.
+- **Worked example:** read `mcp_servers/sample_mcp_config.json` together,
+  line by line, and say what each server could reach and what it couldn't.
+- **Security emphasis:** "read-only" ≠ "private" with a cloud model. What
+  the tool may read, the provider receives.
+- **Discussion:** which of our own data sources would we connect, which
+  never, and who decides?
+- **Pitfall:** getting lost in how the protocol works. The question for
+  this audience is what a connection can reach, not how to build one.
 
-### Module 5 – Agents & Subagents
+### Module 6 – Agents & Subagents
 
-- **Needs:** Claude Code; a scratch ENCORE project with git initialised.
-- **Prepare:** a seeded project with the 10 planted problems from the
-  self-check, so the experiment starts immediately.
-- **Demo:** ask Themis to fix something and show `git status` afterwards.
+- **Worked example:** read an agent file together
+  (`module_06_agents_and_subagents/agents/themis.md`): what may this agent
+  do, what can it not do, and what is only a request in its instructions?
+- **Practice:** take a report an agent produced and check three of its
+  findings by hand. Were any wrong, and how would you have known?
 - **Pitfall:** over-enthusiasm for autonomy. Keep returning to "how would
   you know it is right?"
+- **Discussion:** which job in our lab would we hand to an agent, and what
+  would we want to see before trusting the result?
 
-### Module 6 – Hackathon
+### Module 7 – Hackathon
 
-- See `module_06_hackathon_and_projects/README.md` for timing, rules and
+- See `module_07_hackathon_and_projects/README.md` for timing, rules and
   judging.
-- **Mentors:** at least one per 3 teams. Mentors approve `plan.md` only if
-  it contains an evaluation plan (outcome, ground truth, baseline,
-  threshold).
+- **Mentors:** at least one per 3 teams. At the plan review, approve a
+  team's plan only once its evaluation plan is filled in (outcome, ground
+  truth, baseline, threshold).
 - **Prepare:** public datasets per track, tested to load; a failure zoo
-  starter for Track C; a small PDF set for Track B.
+  starter for Track C; a small PDF set for Track B. The no-code track needs
+  only a chat assistant. The other tracks do need software, so teams that
+  choose them sort out their installs the week before, not on the day.
 
 ## Handling common questions
 
@@ -106,15 +154,16 @@ check their AI account privacy settings before Module 1.
 | "Can I use my real data?" | Only if its classification allows the tool you use. In this course: public or synthetic only. |
 | "Which model should I use?" | The one that passes your evaluation for your task at acceptable cost and privacy. Measure it. |
 | "Isn't this replacing analysts?" | It shifts work from writing to specifying and verifying. The verification skills in this course are the point. |
-| "The model gave a different answer than yesterday." | Expected. Record versions; measure consistency (Module 2). |
+| "The model gave a different answer than yesterday." | Expected. Record versions; measure consistency (Module 3). |
 | "Is this allowed by the journal?" | Check the journal's policy; disclose use; humans remain responsible. See the References page. |
 
 ## Keeping the course current
 
 AI tools change monthly. After each run of a module:
 
-- Update model tags, commands and screenshots that broke
-- Record what confused people in a short note at the bottom of the
-  module README
+- Update the facts, links and screenshots that went out of date, and the
+  date on the *AI-researched* box you rechecked
+- Record what confused people: use **Report a problem** in the dashboard,
+  or open an issue on the course repository
 - Bump the version line in `CLAUDE.md`/templates if they changed
 - Submit changes via pull request

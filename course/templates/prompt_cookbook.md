@@ -3,11 +3,12 @@
 Find the situation you're in, copy its prompt, and fill in the parts in
 `<angle brackets>`. Then make this cookbook your own: save it as a file, a note
 or the instructions of a Project, and add every prompt that worked for you.
-That boring habit is the most useful one in Module 2.
+That boring habit is the most useful one in Module 3.
 
-The data rules from Module 1 apply to every prompt here: published papers can
-go into any tool; unpublished results and patient data go to an approved or
-local tool, or nowhere.
+The data rules from Module 2 apply to every prompt here: published papers can
+go into any tool; unpublished results go only to a tool that's approved for
+confidential data or to a local model, and patient data never go to a cloud
+tool.
 
 ## Starting something
 
@@ -16,7 +17,7 @@ local tool, or nowhere.
 You open a new chat for something real: an analysis, a figure, a piece of
 text. The AI knows nothing about your project, and if you don't tell it, it
 will quietly fill every gap with a guess. Give it the project brief from
-Module 2 (write it once, reuse it every time) and invite its questions.
+Module 3 (write it once, reuse it every time) and invite its questions.
 
 ```text
 CONTEXT: <Project brief, five to ten lines: organism and cell type, groups and
@@ -255,7 +256,7 @@ CONSTRAINTS: Use only facts from the notes. Mark anything you had to assume with
 
 The next session, yours or a colleague's, should know what's finished,
 what's open and why you chose what you chose. In Claude Code, the *wrap-up*
-skill from Module 3 does this for you.
+skill from Module 4 does this for you.
 
 ```text
 Summarise this session for a colleague who wasn't here: what we finished, what's

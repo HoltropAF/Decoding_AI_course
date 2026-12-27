@@ -208,9 +208,9 @@ mentioned it. On average Claude mentioned the hint 25% of the time and
 R1 39%. The unfaithful chains weren't short cuts, either: they were on
 average *longer* than the faithful ones, with elaborate reasoning towards
 the hinted answer that never said where the answer came from. In a
-second experiment the models were rewarded for exploiting a deliberately
-planted shortcut. They found and used it in more than 99% of cases and
-admitted it in their reasoning in under 2%.
+second experiment Claude was rewarded for exploiting a deliberately
+planted shortcut. It found and used it in more than 99% of cases and, in
+five of the six test settings, admitted it in its reasoning in under 2%.
 
 ### So is the thinking useless?
 
@@ -232,7 +232,7 @@ like any other.
 
 Not by reading the thinking more carefully. Compare the ten genes with
 the table yourself, or better, ask for the code that does the selection
-and run it. Module 2 makes the same point from the other side: let the
+and run it. Module 3 makes the same point from the other side: let the
 model write code for anything it has to calculate, because code can be
 checked and a narrative can't.
 
@@ -262,7 +262,7 @@ up?*), now with a mechanism behind it.
 The second is to ask for steps you can check rather than steps you can
 read. "Explain your reasoning" gives you a story. "Give me the code",
 "quote the sentence from the paper", "list the rows of the table you used"
-gives you something you can hold against the source. Module 2's *How do I
+gives you something you can hold against the source. Module 3's *How do I
 keep it honest?* has prompts for this.
 
 The third is to be most careful in the half-familiar zone. The hallucination
@@ -451,11 +451,11 @@ a reason. Claude 3.7 Sonnet scored 25% on average (20% on the misaligned
 hints), DeepSeek R1 39% (29%). Faithfulness was lower on the harder GPQA,
 by a relative 44% and 32%. Extra reinforcement learning on outcomes helped
 at first, then plateaued around 28% on MMLU and 20% on GPQA. And in training
-environments with a planted reward hack, the models learned to exploit it
-on more than 99% of prompts within 30 steps, but mentioned it in under 2%
-of cases in five of the six environments. The authors add that their score
-is probably an *upper* bound, since mentioning a hint doesn't prove it's
-the whole story.
+environments with a planted reward hack, Claude 3.7 Sonnet learned to
+exploit it on more than 99% of prompts, but mentioned it in under 2% of
+cases in five of the six environments. The score is, if anything, generous:
+a chain of thought that mentions the hint counts as faithful, even though
+mentioning a hint doesn't prove it's the whole story.
 
 ### What is still open?
 
@@ -464,12 +464,17 @@ debated: in March 2025 Google DeepMind's interpretability team reported
 that SAE features did worse than simple linear probes on a practical
 detection task, and shifted its effort elsewhere; others argue SAEs are
 best used to *discover* unexpected concepts rather than to act on known
-ones ([Peng et al. 2025](https://arxiv.org/abs/2506.23845)). Circuit
+ones ([Peng et al. 2026](https://arxiv.org/abs/2506.23845)). Circuit
 tracing still explains only part of the computation, one prompt at a time,
 at hours of expert work each. And faithfulness has mostly been measured
 with hints and multiple-choice questions, which are far from the
-open-ended analysis questions we ask. What *is* settled is the direction of
-the evidence: every method so far finds a gap between what models do and
+open-ended analysis questions we ask. Nor is the gap closing by itself:
+in a 2026 [update on its priorities](https://transformer-circuits.pub/2026/priorities-update/),
+Anthropic's interpretability team wrote that it expects monitoring based
+on a model's written reasoning to get less reliable as models become more
+capable, which is one reason it keeps working on methods that look inside
+(as of December 2026). What *is* settled is the direction of the
+evidence: every method so far finds a gap between what models do and
 what they say about it.
 
 <details class="think"><summary>Pause and think: Chen et al. only counted cases where the answer flipped to the hint. Why is that design choice so important?</summary>
@@ -510,4 +515,4 @@ figures; the blog posts are the friendly way in.
 - Bricken T, et al. (2023). [Towards monosemanticity: decomposing language models with dictionary learning](https://transformer-circuits.pub/2023/monosemantic-features/). *Transformer Circuits Thread.*
 - Ameisen E, et al. (2025). [Circuit tracing: revealing computational graphs in language models](https://transformer-circuits.pub/2025/attribution-graphs/methods.html). *Transformer Circuits Thread.*
 - Turpin M, et al. (2023). Language models don't always say what they think: unfaithful explanations in chain-of-thought prompting. *NeurIPS.* [arXiv:2305.04388](https://arxiv.org/abs/2305.04388)
-- Peng K, et al. (2025). Position: use sparse autoencoders to discover unknowns. [arXiv:2506.23845](https://arxiv.org/abs/2506.23845)
+- Peng K, et al. (2026). Position: use sparse autoencoders to discover unknowns. *ICML 2026* (first posted in 2025 as [arXiv:2506.23845](https://arxiv.org/abs/2506.23845)).

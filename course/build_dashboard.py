@@ -44,7 +44,7 @@ STEP_CONTRACT = json.loads((ROOT / "course" / "dashboard_step_kinds.json").read_
 
 # --------------------------------------------------------------------------- #
 # Introductions shown at the top of each module's Extra reading step.
-M2_INTRO = """This page holds the prompt template from part 2, *What goes into a good prompt?*, as a JSON file that a script can fill in: the five-part briefing with placeholders in `{curly braces}`, example values for our LPS experiment, and the schema the answer has to follow. The Module 2 exercise uses it. Read it once from top to bottom and find the five parts; then copy it and fill in the example values for an experiment of your own. If you don't write code, it works just as well as a checklist to copy into a chat.
+M2_INTRO = """This page holds the prompt template from part 2, *What goes into a good prompt?*, as a JSON file that a script can fill in: the five-part briefing with placeholders in `{curly braces}`, example values for our LPS experiment, and the schema the answer has to follow. Read it once from top to bottom and find the five parts; then copy it and fill in the example values for an experiment of your own. If you don't write code, it works just as well as a checklist to copy into a chat.
 
 While you read, think about why some lines are there. Why is there an `untrusted_content_warning` (part 3, *Prompt injection: it's not a bug, it's a feature*)? Why is there a place for `unassigned_genes` (the honest exit)? And what would you write in the changelog if you changed it and made it version 1.1.0?"""
 
@@ -54,15 +54,15 @@ Each part below explains what the skill makes the assistant do, and ends with th
 
 How skills work, and how they differ from `CLAUDE.md` and subagents, is in the chapter (part 2). The lab's `CLAUDE.md` template is in the Exercise step, where you turn it into your project's own."""
 
-M4_INTRO = """This is an example configuration file for connecting AI tools to data through MCP, with the four servers described in part 2, *How do I configure a server?*: a read-only filesystem server in a sealed container, the small Reactome lookup server, a lab-internal service reached with a read-only token, and a fetch server for public web pages. It's meant for reading and adapting, not for installing as it is; the paths and names are examples.
+M4_INTRO = """This is an example configuration file for connecting AI tools to data through MCP, with the four servers described in part 2, *How do I configure a server?*: a read-only filesystem server in a sealed container, the small Reactome lookup server, a lab-internal service reached with a read-only token, and a fetch server for public web pages. It's meant for reading and adapting, not for installing as it is; the paths and names are examples. The second page is the small look-up server itself, for the curious; you don't need to run it.
 
 Read the comments, and for each server work out three things: what it can read, whether it could change anything, and where what it reads ends up. Then hold it against the security checklist in part 3. Which server would you leave out for your own project, and why? Notice that `Data/` appears nowhere, and that keys come from environment variables (`${VAR}`), never from the file itself."""
 
 M5_INTRO = r"""These are two subagents to copy, read and pass along. Both are built exactly the way the chapter describes: one clear job, a fresh context, fixed instructions in a single file, and only the tools that job needs. Themis checks whether a project follows the ENCORE structure and is properly documented, the boring audit nobody has time for before submission. Argus reads research code the way a careful colleague would, looking for bugs that change results, duplicated code and anything that makes an analysis hard to reproduce. Both only read and report: neither has a tool that could change a file.
 
-Each part below explains what the agent checks, what it reports and what it leaves alone, and ends with the complete agent file. Starting one takes a minute. Copy that file and save it as `<name>.md` (for example `argus.md`) in `~/.claude/agents/` (on Windows `C:\Users\<you>\.claude\agents\`) for all your projects, or in `.claude/agents/` inside a project to share it with that project. Then ask Claude Code for it by name, for example *"Use argus to review scripts/02_deseq2.R"*, after restarting Claude Code once if it was already open. No Claude Code? Paste the text below the `---` header into a Project in Claude, ChatGPT or Copilot.
+Each part below explains what the agent checks, what it reports and what it leaves alone, and ends with the complete agent file. Starting one takes a minute. Copy that file and save it as `<name>.md` (for example `argus.md`) in `~/.claude/agents/` (on Windows `C:\Users\<you>\.claude\agents\`) for all your projects, or in `.claude/agents/` inside a project to share it with that project. Then ask Claude Code for it by name, for example *"Use argus to review scripts/02_deseq2.R"*. No Claude Code? Paste the text below the `---` header into a Project in Claude, ChatGPT or Copilot.
 
-The last part shows the same idea without any cloud service, in about fifty lines of Python. How agents work in general, and why they are built this way, is in the chapter (*What is a subagent?* and *Anatomy of an agent file*)."""
+The last part is optional: the same idea without any cloud service, as a short Python script for those who run a model on their own laptop. How agents work in general, and why they are built this way, is in the chapter (*What is a subagent?* and *Anatomy of an agent file*)."""
 
 M6_INTRO = """Five tracks to choose from, each with its own briefing: objective, background, inputs, required features, a suggested architecture, milestones, success criteria and stretch goals. Track E needs no coding at all. Read all five quickly with your team before you choose; pick the one that matches your curiosity and your team's mix of skills, then read that one properly.
 
@@ -81,7 +81,6 @@ MODULES = [
             {"id": "m0-0", "text": "Welcome page read (or the orientation session attended)"},
             {"id": "m0-1", "text": "Privacy settings of my AI accounts checked"},
             {"id": "m0-2", "text": "I know which chat assistant I may use for work"},
-            {"id": "m0-3", "text": "Optional: Ollama installed and llama3.1:8b downloaded"},
         ],
         "steps": [
             {"key": "guide", "label": "Welcome", "kind": "doc", "phase": "learn", "path": "course/orientation.md"},
@@ -90,25 +89,33 @@ MODULES = [
         ],
     },
     {
-        "id": "m1", "num": "01", "title": "Foundations", "time": "~3 h",
-        "summary": "How AI works, which tools there are, what data may go where, what to use it for, and the big debates and limitations.",
-        "dir": "module_01_foundations_and_privacy",
-        "exercise_files": ["exercises/test_ollama_local.py"],
+        "id": "m1", "num": "01", "title": "Foundations", "time": "~1.5 h",
+        "summary": "What AI is, how a language model writes and learns, and why that makes it brilliant at some things and unreliable at others.",
+        "dir": "module_01_foundations",
+        "exercise_files": [],
     },
     {
-        "id": "m2", "num": "02", "title": "Prompting & Context", "time": "~2 h",
+        # Split off from Module 1 in v2.0.0. The id is not "m2" on purpose: ids are
+        # storage keys for progress and notes, so the later modules keep theirs.
+        "id": "m1b", "num": "02", "title": "Using AI safely", "time": "~1.5 h",
+        "summary": "Where your data goes, which data may go where, which tool to pick, and the debates around AI, from watermarks to authorship.",
+        "dir": "module_02_using_ai_safely",
+        "exercise_files": [],
+    },
+    {
+        "id": "m2", "num": "03", "title": "Prompting & Context", "time": "~1.5–2 h",
         "summary": "Prompt engineering: how to ask so you get reliable, checkable answers, and how to test your prompts.",
-        "dir": "module_02_prompting_and_context",
-        "exercise_files": ["exercises/extract_deg_pathways.py"],
+        "dir": "module_03_prompting_and_context",
+        "exercise_files": [],
         "materials": [
             ("Prompt template (JSON)", "templates/structured_bio_prompt.json"),
         ],
         "materials_intro": M2_INTRO,
     },
     {
-        "id": "m3", "num": "03", "title": "Skills & Standards", "time": "~2 h",
+        "id": "m3", "num": "04", "title": "Skills & Standards", "time": "~1–1.5 h",
         "summary": "Write your instructions once, so every AI session (and every colleague) starts from the same rules.",
-        "dir": "module_03_skills_and_standards",
+        "dir": "module_04_skills_and_standards",
         "exercise_files": ["templates/CLAUDE.md"],
         "materials": [
             ("Omics analysis", "docs/skill-omics-analysis.md", {"append": "skills/omics-analysis/SKILL.md", "as": "The skill file"}),
@@ -122,33 +129,34 @@ MODULES = [
         "materials_intro": M3_INTRO,
     },
     {
-        "id": "m4", "num": "04", "title": "MCP & Data", "time": "~2 h",
+        "id": "m4", "num": "05", "title": "MCP & Data", "time": "~1–1.5 h",
         "summary": "How AI tools look things up in your files and databases, and how to keep that safe: read-only, least privilege.",
-        "dir": "module_04_mcp_and_data",
-        "exercise_files": [],
+        "dir": "module_05_mcp_and_data",
+        "exercise_files": ["mcp_servers/sample_mcp_config.json"],
         "materials": [
             ("Sample MCP configuration", "mcp_servers/sample_mcp_config.json"),
+            ("The pathway look-up server (optional)", "mcp_servers/pathway_server.py"),
         ],
         "materials_intro": M4_INTRO,
     },
     {
-        "id": "m5", "num": "05", "title": "Agents & Subagents", "time": "~2.5 h",
+        "id": "m5", "num": "06", "title": "Agents & Subagents", "time": "~1.5 h",
         "summary": "AI that does small jobs for you: research modes, agents and subagents, how to choose, and how to check their work.",
-        "dir": "module_05_agents_and_subagents",
+        "dir": "module_06_agents_and_subagents",
         "exercise_files": ["exercises/build_custom_subagent.md"],
         "materials": [
                         ("Themis: the ENCORE auditor", "docs/themis-in-detail.md", {"append": "agents/themis.md", "as": "The agent file"}),
             ("Argus: the code reviewer", "docs/argus.md", {"append": "agents/argus.md", "as": "The agent file"}),
-            ("Running an agent with a local model", "docs/agents-local-model.md"),
+            ("Running an agent with a local model (optional)", "docs/agents-local-model.md", {"append": "exercises/local_agent.py", "as": "The script"}),
         ],
         "materials_label": "Examples",
         "materials_toggles": True,
         "materials_intro": M5_INTRO,
     },
     {
-        "id": "m6", "num": "06", "title": "Hackathon", "time": "2 days · teams of 2–4",
+        "id": "m6", "num": "07", "title": "Hackathon", "time": "2 days · teams of 2–4",
         "summary": "Apply everything to RNA-seq, lipidomics and dendritic cell biology, and evaluate it honestly.",
-        "dir": "module_06_hackathon_and_projects",
+        "dir": "module_07_hackathon_and_projects",
         "exercise_files": [],
         "materials": [
             ("Track A · Multi-omics synthesis", "track_a_multiomics_synthesis/README.md"),
@@ -176,17 +184,17 @@ RESOURCES = [
     ("timeline", "Timeline", "course/timeline.md", "The history behind the course in one line, from 1948 to today, with a source for every event."),
 ]
 
-# The "Limits & workarounds" page is the table from Module 2, part 4, so it's maintained in one place.
-LIMITS_SOURCE = "module_02_prompting_and_context/README.md"
+# The "Limits & workarounds" page is the table from Module 3, part 4, so it's maintained in one place.
+LIMITS_SOURCE = "module_03_prompting_and_context/README.md"
 LIMITS_INTRO = """# Limits & workarounds
 
-Every AI tool has the same handful of weak spots, and almost every one has a simple way around it. This is the cheat sheet; the story behind it is in Module 2, part 4 (*Working around the limits*), where the three that need a full prompt are worked out: thirty papers without losing the middle, calculating in code, and code for an older package version.
+Every AI tool has the same handful of weak spots, and almost every one has a simple way around it. This is the cheat sheet; the story behind it is in Module 3, part 4 (*Working around the limits*), where the three that need a full prompt are worked out: thirty papers without losing the middle, calculating in code, and code for an older package version.
 
 """
 
 
 def limits_page() -> dict:
-    """The limitations table from Module 2, as its own page."""
+    """The limitations table from Module 3, as its own page."""
     lines = read(LIMITS_SOURCE).splitlines()
     start = lines.index("#### Working around the limits")
     table = [l for l in lines[start + 1:next(i for i in range(start + 1, len(lines)) if lines[i].startswith("#### "))]
@@ -354,12 +362,27 @@ def material(d: str, m: tuple) -> dict:
     return out
 
 
+def rebase_links(md: str, source: str, target: str) -> str:
+    """Rewrite relative links written for one file so they still resolve from another."""
+    src_dir, dst_dir = posixpath.dirname(source), posixpath.dirname(target)
+
+    def repl(m: re.Match) -> str:
+        href = m.group(2)
+        if re.match(r"(?:[a-z][a-z0-9+.-]*:|#|/)", href, re.I):
+            return m.group(0)
+        path, sep, anchor = href.partition("#")
+        moved = posixpath.relpath(posixpath.normpath(posixpath.join(src_dir, path)), dst_dir)
+        return f"{m.group(1)}({moved}{sep}{anchor}{m.group(3) or ''})"
+    return re.sub(r"(\[[^\]]*\])\(([^)\s]+)(\s+\"[^\"]*\")?\)", repl, md)
+
+
 def examples_page(d: str, cfg: dict) -> dict:
     """One chapter-like page: the introduction, then every example as a numbered, foldable part."""
     parts = [f"# {cfg.get('materials_label', 'Examples')}\n\n" + cfg.get("materials_intro", "").strip()]
     for n, m in enumerate(cfg["materials"], 1):
         opt = m[2] if len(m) > 2 and isinstance(m[2], dict) else {}
         body = embed_figures(read(f"{d}/{m[1]}"), f"{d}/{m[1]}")
+        body = rebase_links(body, f"{d}/{m[1]}", f"{d}/README.md")
         body = re.sub(r"(?s)^# [^\n]*\n+", "", body)                               # its own title
         body = re.sub(r"(?s)^.*?(?=^## |\Z)", "", body, count=1, flags=re.M) if re.search(r"(?m)^## ", body) else body
         body = re.sub(r"(?m)^## \d+\. What does[^\n]*\n+", "", body)                 # "1. What does X do?"

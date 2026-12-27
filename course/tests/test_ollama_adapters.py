@@ -12,7 +12,7 @@ import unittest
 class OllamaAdapterContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from module_01_foundations_and_privacy.exercises import test_ollama_local
+        from course.local_models import test_ollama_local
         cls.exercise = test_ollama_local
 
     def run_case(self, backend, response, *, stream=False, status=200):

@@ -1,4 +1,4 @@
-# Decoding AI · v1.0.0
+# Decoding AI · v2.0.0
 
 <p align="center">
   <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">
@@ -25,17 +25,17 @@
 
 1. Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the repository.
 2. Double-click `course/dashboard.html` to open it in your browser.
-3. Choose **Begin with the orientation**, then work through Modules 1–5. Module 6 is the team hackathon.
+3. Choose **Begin with the orientation**, then work through Modules 1–6. Module 7 is the team hackathon.
 
 The dashboard works offline and saves progress in your browser. Each exercise has a no-code route. The [Setup guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Setup-guide) covers Ollama, Claude Code and Marp if you want to try them.
 
-> **Privacy first.** Treat pre-publication omics data, patient-derived material and unpublished manuscripts as confidential. Read Part 3 of [Module 1](module_01_foundations_and_privacy/README.md) before using cloud models with lab data and Part 3 of [Module 5](module_05_agents_and_subagents/README.md) before deploying autonomous agents.
+> **Privacy first.** Treat pre-publication omics data, patient-derived material and unpublished manuscripts as confidential. Read Part 3 of [Module 1](module_01_foundations/README.md) before using cloud models with lab data and Part 3 of [Module 6](module_06_agents_and_subagents/README.md) before deploying autonomous agents.
 
 <p align="center">
   <img src="docs/img/readme-mobile-home.png" alt="The mobile dashboard’s module cards, starting with Orientation and Foundations" width="165">
   <img src="docs/img/readme-mobile-chapter.png" alt="A diagram in Module 1 showing how a model scores and appends the next token" width="165">
   <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary’s Attention entry, with arcs showing which words the model attends to" width="165">
-  <img src="docs/img/readme-mobile-practice.png" alt="The expanded Plan before you build example in Module 2" width="165">
+  <img src="docs/img/readme-mobile-practice.png" alt="The expanded Plan before you build example in Module 3" width="165">
 </p>
 
 ## Learn more

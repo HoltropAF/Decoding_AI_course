@@ -14,8 +14,8 @@ Each module in the dashboard follows the same route:
 | Step | What it is | Where it lives |
 |------|-----------|----------------|
 | 1. **Chapter** | The story: background, ideas, examples. Read this first. | `module_XX/README.md` |
-| 2. **Extra reading** *(only if needed)* | Templates and reference files. Information everyone needs belongs in the chapter itself, not here | `module_XX/docs/`, `templates/`, … |
-| 3. **Exercise** | Hands-on work, always on public or synthetic data | The `## Exercise` section of the README, plus `exercises/` |
+| 2. **Extra reading** *(only if needed; called* Examples *in Modules 4 and 6)* | Optional pages that go deeper, templates and reference files, example skills and agents. Information everyone needs belongs in the chapter itself, not here | `module_XX/docs/`, `templates/`, `course/*.md` pages, … |
+| 3. **Exercise** | A short practice: 10–20 minutes in a chat assistant or on paper, nothing to install, always on public or synthetic data | The `## Exercise` section of the README |
 | 4. **Self-check** | Questions with hidden answers, a mini-experiment, critical questions | `module_XX/self_check.md` |
 | *(Slides, optional)* | The same ideas in slide form. Not a step in the bar: linked from "Looking ahead" | `module_XX/slides.md` |
 | 5. **Wrap-up** | The done-when checklist, your saved notes, and new notes | Saved in your browser |
@@ -28,6 +28,11 @@ The dashboard takes the `## Exercise…` section out of the chapter and shows it
 in the Exercise step, so reading and doing stay separate. On GitHub you still
 see the whole README.
 
+The course is about information and questioning it, not about operating
+tools. A reader with a browser and a chat assistant must be able to follow
+every step of every module. So when you're unsure whether to add a task or
+a question, add the question.
+
 ---
 
 ## The shape of a chapter
@@ -37,6 +42,10 @@ see the whole README.
    that this chapter is about. No bullet points yet.
 3. **"In this chapter" box**: a blockquote starting with `**In this chapter**`:
    what you'll learn (3–5 points), how long it takes, and what you need.
+   "What you need" is a browser and a chat assistant, plus earlier modules
+   where that matters; never an installation. Give honest times: count the
+   words for the reading (about 150 a minute for this kind of text), and
+   time the exercise by doing it.
 4. **Parts and subsections.** A few main parts (`## 1. What is AI?`,
    `## 2. How does it work?`, …) are the toggles in the dashboard and the
    entries in the sidebar. Inside each part, subsections (`### …`) carry
@@ -61,10 +70,62 @@ see the whole README.
    next module builds on this one, and a link to the slides: "Prefer a quick
    recap first? There are [slides for this module](slides.md)."
 6. **Exercise**: `## Exercise: …`, at the very end, like the exercises at the
-   end of a textbook chapter.
+   end of a textbook chapter. See *The exercise*, below.
 
 Aim for 3,000–6,000 words per chapter. That's 20–40 minutes of reading.
 Long is fine, as long as it reads like a story and not like a list of facts.
+When a chapter grows well past that, split it into two modules instead of
+asking for a longer sitting.
+
+---
+
+## The exercise
+
+The exercise is a small practice moment, not a lab practical. It takes 10
+to 20 minutes, needs nothing installed, and is done in whatever chat
+assistant the reader may use for work, or on paper. Its job is to let the
+reader see one idea from the chapter happen, or to practise one judgement
+the chapter taught.
+
+Good exercises ask the reader to look critically at something: critique a
+prompt and improve it, read a sample configuration file and say what it
+could reach, review an agent's instructions and its report, sort ten
+examples into the data classes, find the invented citation among five. Ask
+for a prediction before each step ("write down what you expect"), because
+a prediction made in advance teaches more than an answer read afterwards.
+
+Write it like this:
+
+- Open with a sentence or two that says what the reader will do, how long
+  it takes, and that nothing has to be installed.
+- Give a handful of numbered steps. Include the exact text to type, and
+  the material to work on (a gene list, a config file, a sample report) in
+  the exercise itself or in a file the dashboard shows, so nothing has to
+  be downloaded or run.
+- Use public or made-up data only, and say so.
+- Offer a way to do it without any assistant (*On paper*), for readers who
+  have no approved tool at hand.
+- End with what to look for, or one or two questions to take to the group.
+
+Anything that needs a terminal, Python, Node.js, Docker, a coding agent
+such as Claude Code, an MCP server or a model on the reader's own computer
+does not belong in the steps. If it is worth offering, put it in one short
+paragraph at the very end, under the bold words **Going further**, and
+make clear that it is optional. Keep it to what to try and where the files
+are; point to the Extra reading page *Local models, one step further*
+(`course/local_models_further.md`) for running a model locally, and don't
+repeat install instructions in the module. Check every command in it
+against the vendor's current documentation and date it, because this is
+the part of a module that goes out of date first. At most one such pointer
+per module.
+
+The self-check follows the same rule. Its `## Done when` items, its
+learning objectives and its mini-experiment must all be reachable with a
+browser and a chat assistant: no item may depend on an installation. The
+mini-experiment keeps its shape (a question, a hypothesis written down
+first, a small number of runs, a table, and what the numbers can and
+can't show), but the runs are prompts in a chat assistant, counted by
+hand.
 
 ---
 
@@ -133,8 +194,9 @@ Escape `<` and `&` in labels (`&lt;`, `&amp;`), or the figure won't load.
 - Be honest about uncertainty: "the evidence is mixed", "we don't know yet".
 - Cite papers with a link when a claim matters ([Author et al. year](link)),
   and add them to `course/references.md`.
-- Check facts that change quickly (prices, model names, policies) and mark
-  them with the AI-researched box and a date.
+- Check facts that change quickly (prices, model names, policies) against
+  the company's own page, and mark them with the AI-researched box and a
+  date. If you can't confirm one, say so, or leave the specific out.
 - No real data, secrets or internal hostnames in examples.
 
 ---

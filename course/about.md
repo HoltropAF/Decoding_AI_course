@@ -24,16 +24,19 @@ By the end, you should be able to:
    (Module 1, parts 1 and 2).
 2. **Join the current conversations**: privacy, watermarks and the EU rules,
    bias, copyright, energy use, authorship and what journals expect
-   (Module 1).
+   (Module 2).
 3. **Know the limitations**: when AI invents things, agrees with you too
-   easily, or is simply out of date, and how to check (Modules 1 and 2).
+   easily, or is simply out of date, and how to check (Modules 1 and 3).
 4. **Use it in your daily work**: which tool for which job, and what data
-   may go where (Module 1), plus how to make tools follow your rules, look
-   things up and do small jobs for you (Modules 3 to 5).
-5. **Prompt well**: get what you want out of AI, reliably (Module 2).
+   may go where (Module 2), plus how to make tools follow your rules, look
+   things up and do small jobs for you (Modules 4 to 6).
+5. **Prompt well**: get what you want out of AI, reliably (Module 3).
 
-You don't need to be able to program. Where a module goes technical, it says
-so, and every exercise has a version you can do in a normal chat app.
+You don't need to be able to program, and you don't need to install
+anything: a browser and a chat assistant are enough. The course is about
+understanding these tools and questioning what they tell you, more than
+about operating them. Where a module goes technical, it says so, and every
+exercise is a short practice you can do in a normal chat app or on paper.
 
 ### Why I made it
 
@@ -81,7 +84,7 @@ it the first exercise: we are practising what we preach about disclosing AI
 use (see the AI log in part 2).
 
 > **In short**
-> - A free, self-paced course about using AI well in our lab, done together; no programming needed.
+> - A free, self-paced course about using AI well in our lab, done together; no programming and no installation needed.
 > - Made largely with AI and checked against sources, so check what matters and report what looks off.
 
 ---
@@ -90,14 +93,18 @@ use (see the AI log in part 2).
 
 ### The route
 
-Start with the Orientation, then do Modules 1 to 5 in order. Modules 1 and
-2 are the heart of the course; Modules 3 to 5 show how to get more out of
+Start with the Orientation, then do Modules 1 to 6 in order. Modules 1 to
+3 are the heart of the course; Modules 4 to 6 show how to get more out of
 the tools, with technical parts you can skim. Brand new to AI? Module 1
 opens with the foundations, all the words in plain language. Do the
 modules alone or in group sessions of about two hours (more fun, and you
 can compare results); one module every week or two is a comfortable pace.
-Module 6, the hackathon, brings it all together: in teams of two to four,
-after Modules 1 to 5, you combine everything in one research project.
+On your own, a module takes between one and two hours: 30 to 70 minutes of
+reading, depending on the chapter, and about half an hour for the exercise
+and the self-check together. That adds up to roughly ten hours before the
+hackathon.
+Module 7, the hackathon, brings it all together: in teams of two to four,
+after Modules 1 to 6, you combine everything in one research project.
 
 ### Inside a module
 
@@ -106,12 +113,17 @@ Every module takes you through the same steps, in this order:
 | Step | What it is |
 |------|-----------|
 | **Chapter** | The story of the topic. Read this first. |
-| **Extra reading** | Templates and reference files, in the modules that have them. |
-| **Exercise** | Hands-on work, always on public or synthetic data. Optional, but that's where it clicks. |
+| **Extra reading** | Optional pages that go deeper, plus templates and reference files, in the modules that have them. In Modules 4 and 6 this step is called *Examples*: ready-made skills and agents to read. |
+| **Exercise** | Ten to twenty minutes of practice in a chat assistant or on paper, always on public or made-up data. Nothing to install. Optional, but that's where it clicks. |
 | **Self-check** | Questions with hidden answers, a mini-experiment, and critical questions. |
 | **Wrap-up** | Tick off what you did, read back your saved notes, add new ones. |
 
-<!-- speak: A table of the steps in every module. The chapter tells the story; read it first. Extra reading has templates and reference files. The exercise is hands-on, on public or synthetic data. The self-check has questions with hidden answers and a mini-experiment. And the wrap-up is where you tick things off and read back and add to your notes. -->
+<!-- speak: A table of the steps in every module. The chapter tells the story; read it first. Extra reading has optional pages that go deeper, and templates and reference files. The exercise is ten to twenty minutes of practice in a chat assistant or on paper, on public or made-up data, with nothing to install. The self-check has questions with hidden answers and a mini-experiment. And the wrap-up is where you tick things off and read back and add to your notes. -->
+
+Some exercises end with a short "Going further" for those who'd like to
+try the same thing with a terminal, a coding tool or a model on their own
+laptop. It is there for the curious, and you can skip it without missing
+anything.
 
 The *Next* button at the bottom of each step takes you through them in
 order, and each chapter's *Looking ahead* links to optional slides with the
@@ -159,10 +171,12 @@ The full checklist is in `course/templates/ai_output_verification_checklist.md`.
 
 Anyone who has done a module can run it for others. A two-hour session
 works well like this: a short check-in (10 min), the slides as a shared
-recap (30 min, everyone has read the chapter beforehand), a live demo
-including at least one failure (15 min), hands-on work in pairs (40 min),
-and the critical questions together (20 min). More tips per module are in
-`course/facilitator_guide.md`.
+recap (25 min, everyone has read the chapter beforehand), a worked example
+on screen that includes at least one failure (15 min), practice in pairs
+(25 min), putting the results side by side (10 min), and then the critical
+questions together (30 min), which is what the session is really for. The
+last five minutes are for wrapping up. Nobody has to install anything.
+More tips per module are in `course/facilitator_guide.md`.
 
 ### Your progress, feedback and problems
 
@@ -185,7 +199,7 @@ dashboard is generated from it; it is meant for training within our lab
 and among friends.
 
 > **In short**
-> - Orientation, Modules 1 to 5 in order, then the hackathon; each module goes chapter, extra reading, exercise, self-check, progress.
+> - Orientation, Modules 1 to 6 in order, then the hackathon; each module goes chapter, extra reading, exercise, self-check, wrap-up.
 > - Start two habits now: a one-line AI log, and five questions before you trust an output.
 > - Your progress stays in this browser; report problems from the menu.
 
@@ -199,9 +213,10 @@ about its own limits. Here they are.
 ### What may be out of date
 
 AI changes monthly. Model names, prices, software commands and especially
-the watermarking and EU-rules part describe October 2026; the boxes marked
+the watermarking and EU-rules part describe the autumn of 2026 (each
+carries its own date); the boxes marked
 *AI-researched* are the most time-sensitive. The course also leans towards
-one vendor: the technical parts of Modules 3 to 5 are built around Claude
+one vendor: the technical parts of Modules 4 to 6 are built around Claude
 Code. The ideas transfer to other tools, but try those too.
 
 The parts below change fastest. Each has a "last checked" date; whoever
@@ -211,16 +226,18 @@ text and the date, and notes the change on the
 
 | What | Where | Last checked | Recheck |
 |------|-------|--------------|---------|
-| The tools: what each is good at, account types, privacy terms | Module 1, *Which tool should I use?* | 8 October 2026 | Every 6 months |
-| Account types, retention and zero data retention | Module 1, *Where does my data go?* | 8 October 2026 | Every 6 months |
-| Watermarks, provenance labels and the EU AI Act | Module 1, *Can you tell what AI made?* | 8 October 2026 | Every 6 months, and after new EU guidance |
-| Model names, sizes and Ollama commands | Module 1 exercise, Module 2 | 8 October 2026 | Every 6 months |
-| Claude Code features, settings and commands | Modules 3–5 | 8 October 2026 | Every 6 months |
-| MCP setup and the list of adopters | Module 4 | 10 October 2026 | Yearly |
+| The tools: what each is good at, account types, privacy terms | Module 2, *Which tool should I use?* | 8 October 2026 | Every 6 months |
+| Account types, retention and zero data retention | Module 2, *Where does my data go?* | 8 October 2026 | Every 6 months |
+| Watermarks, provenance labels and the EU AI Act | Module 2, *Can you tell what AI made?* | 27 December 2026 | Every 6 months, and after new EU guidance |
+| The dates of the EU AI Act (including the 2026 "AI Omnibus" amendment) | Module 2, Timeline, Dictionary, References | 27 December 2026 | After any new EU amendment or guidance |
+| Model names, sizes and Ollama commands | Extra reading, *Local models, one step further* | 27 December 2026 | Every 6 months |
+| Claude Code features, settings and commands | Modules 4–6 | 27 December 2026 | Every 6 months |
+| MCP setup and the list of adopters | Module 5 | 27 December 2026 | Yearly |
+| Journal and funder rules on AI | Extra reading, *AI in papers, grants and review* | 27 December 2026 | Every 6 months (five of them changed in 2026) |
 | History facts (dates, names) | All modules | 10 October 2026 | Only when a source changes |
-| Links on the References page | References | 8 October 2026 | Yearly (check for dead links) |
+| Links on the References page | References | 8 October 2026 (the papers again on 27 December 2026) | Yearly (check for dead links) |
 
-<!-- speak: A table of the parts that change fastest, with the date they were last checked and how often to recheck them. The tools and their account types and privacy terms, the watermark and EU rules, model names and commands, and Claude Code features are rechecked every six months. MCP setup and the reference links once a year. History facts only when a source changes. -->
+<!-- speak: A table of the parts that change fastest, with the date they were last checked and how often to recheck them. The tools and their account types and privacy terms, the watermark and EU rules, model names and commands, and Claude Code features are rechecked every six months. The dates of the EU AI Act after any new amendment. MCP setup and the reference links once a year. History facts only when a source changes. -->
 
 Who looks after it is still to be named (see *Still to be arranged*,
 below). Until then, use **Report a problem** to flag anything outdated.
@@ -240,10 +257,12 @@ fine for this course, not for your own unpublished documents.
 
 ### Still to be arranged
 
-- Software installs on work laptops may need IT approval.
-- The full exercises in Modules 3 to 5 use Claude Code, which needs a paid
-  account; who provides it is still open. Each of those modules also has a
-  no-code version that works in a normal chat app.
+- Which chat assistants a work account may use is for IT to say; ask
+  before the first session.
+- The course itself needs no software. The optional "Going further" parts
+  do: those in Modules 4 to 6 use Claude Code, which needs a paid account
+  (who provides it is still open), and installing anything on a work laptop
+  may need IT approval.
 - Hackathon dates, mentors and schedule are placeholders.
 - Someone to look after the course and recheck the time-sensitive parts
   (see *What may be out of date*).

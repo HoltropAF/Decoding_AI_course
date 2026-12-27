@@ -20,10 +20,10 @@ not included in a fresh checkout. See [ROADMAP.md](ROADMAP.md).
 writing style needs judgment, and the recipe already holds it, so there's
 no separate writing skill.
 
-## 2026-10-13 · Plan mode is taught in Module 2
+## 2026-10-13 · Plan mode is taught in Module 3
 
 The "plan before you build" use case sits right after chain-of-thought;
-Modules 4 and 5 point back to it.
+Modules 5 and 6 point back to it.
 **Why:** it's chain-of-thought for a whole task, and the chat version
 ("ask me questions, then give me a plan") works for everyone from week 2,
 without coding tools.

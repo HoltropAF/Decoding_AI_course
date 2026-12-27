@@ -129,8 +129,10 @@ reached similar conclusions, sometimes with titles that say it all: one
 was subtitled *"one PCA still rules them all"*.
 
 None of this means the idea is dead. Models and datasets keep improving,
-and fine-tuned models do help on some tasks. But it is the clearest
-example in our field of something the hackathon (Module 6) asks of every
+and fine-tuned models do help on some tasks. It's also a fast-moving area:
+this was still the state of play when the page was checked in December
+2026, but look for a newer benchmark before you quote it. But it is the clearest
+example in our field of something the hackathon (Module 7) asks of every
 team: before you believe a clever method, compare it with the simplest
 thing that could possibly work.
 
@@ -185,7 +187,7 @@ identification. Better maths sometimes beats a bigger model.
 Here AI has been at work for longer than the word "foundation model" has
 existed. Predicting which peptides a given MHC molecule will present, the
 question at the heart of what a dendritic cell shows to a T cell, has been
-done with neural networks for twenty years. The current versions, such as
+done with neural networks for more than twenty years. The current versions, such as
 NetMHCpan-4.1 and NetMHCIIpan-4.0
 ([Reynisson et al. 2020](https://doi.org/10.1093/nar/gkaa379)), are trained
 on binding data and on peptides actually eluted from MHC molecules and
@@ -208,7 +210,7 @@ accuracy there is lower than for single proteins.
 
 A new model in a high-profile journal, with impressive figures and a
 memorable name, is now a weekly event. A handful of questions, most of
-them familiar from Module 6's evaluation plan, sort the strong claims from
+them familiar from Module 7's evaluation plan, sort the strong claims from
 the weak ones.
 
 Start with the baseline. What did the authors compare against, and was it
@@ -348,11 +350,13 @@ On separating known cell types, scored with the standard combination of
 silhouette width, NMI and ARI, both models did worse than HVG, scVI and
 Harmony; scGPT won only on one PBMC dataset. Simply taking the most
 variable genes beat both models on every metric. On batch correction,
-Geneformer came last everywhere, and its embeddings actually contained
-*more* batch-driven variation than the raw data. scGPT beat scVI and
-Harmony only on the immune atlas and Tabula Sapiens, which turned out to
-have been part of its pretraining data, so that win may be memory rather
-than understanding.
+Geneformer ranked last on every measure, and its embeddings actually
+contained *more* batch-driven variation than the raw data. scGPT did
+better than Harmony on Tabula Sapiens and better than scVI on the immune
+atlas, but both datasets turned out to have been part of its pretraining
+data, so those wins may be memory rather than understanding. The best
+batch scores of all, on every dataset, came from simply selecting the most
+variable genes.
 
 The most revealing analysis tested the models on the very task they were
 trained for. scGPT, asked to predict masked expression without its cell
@@ -437,13 +441,13 @@ null model already explains before you credit the fancy one.
 ## Further reading
 
 - Lin Z, et al. (2023). Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science* 379:1123–1130. [doi:10.1126/science.ade2574](https://doi.org/10.1126/science.ade2574)
-- Hayes T, et al. (2025). Simulating 500 million years of evolution with a language model. *Science.* [doi:10.1126/science.ads0018](https://doi.org/10.1126/science.ads0018)
+- Hayes T, et al. (2025). Simulating 500 million years of evolution with a language model. *Science* 387:850–858. [doi:10.1126/science.ads0018](https://doi.org/10.1126/science.ads0018)
 - Theodoris CV, et al. (2023). Transfer learning enables predictions in network biology. *Nature* 618:616–624. [doi:10.1038/s41586-023-06139-9](https://doi.org/10.1038/s41586-023-06139-9)
-- Cui H, et al. (2024). scGPT: toward building a foundation model for single-cell multi-omics using generative AI. *Nature Methods.* [doi:10.1038/s41592-024-02201-0](https://doi.org/10.1038/s41592-024-02201-0)
+- Cui H, et al. (2024). scGPT: toward building a foundation model for single-cell multi-omics using generative AI. *Nature Methods* 21:1470–1480. [doi:10.1038/s41592-024-02201-0](https://doi.org/10.1038/s41592-024-02201-0)
 - Kedzierska KZ, et al. (2025). Zero-shot evaluation reveals limitations of single-cell foundation models. *Genome Biology* 26:101. [doi:10.1186/s13059-025-03574-x](https://doi.org/10.1186/s13059-025-03574-x)
 - Ahlmann-Eltze C, Huber W, Anders S (2025). Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines. *Nature Methods* 22:1657–1661. [doi:10.1038/s41592-025-02772-6](https://doi.org/10.1038/s41592-025-02772-6)
-- Huber F, et al. (2021). Spec2Vec: improved mass spectral similarity scoring through learning of structural relationships. *PLOS Comput Biol.* [doi:10.1371/journal.pcbi.1008724](https://doi.org/10.1371/journal.pcbi.1008724)
-- Huber F, et al. (2021). MS2DeepScore: a novel deep learning similarity measure to compare tandem mass spectra. *J Cheminform.* [doi:10.1186/s13321-021-00558-4](https://doi.org/10.1186/s13321-021-00558-4)
-- Dührkop K, et al. (2019). SIRIUS 4: a rapid tool for turning tandem mass spectra into metabolite structure information. *Nature Methods.* [doi:10.1038/s41592-019-0344-8](https://doi.org/10.1038/s41592-019-0344-8)
-- Li Y, et al. (2021). Spectral entropy outperforms MS/MS dot product similarity for small-molecule compound identification. *Nature Methods.* [doi:10.1038/s41592-021-01331-z](https://doi.org/10.1038/s41592-021-01331-z)
-- Reynisson B, et al. (2020). NetMHCpan-4.1 and NetMHCIIpan-4.0. *Nucleic Acids Research.* [doi:10.1093/nar/gkaa379](https://doi.org/10.1093/nar/gkaa379)
+- Huber F, et al. (2021). Spec2Vec: improved mass spectral similarity scoring through learning of structural relationships. *PLOS Comput Biol* 17:e1008724. [doi:10.1371/journal.pcbi.1008724](https://doi.org/10.1371/journal.pcbi.1008724)
+- Huber F, et al. (2021). MS2DeepScore: a novel deep learning similarity measure to compare tandem mass spectra. *J Cheminform* 13:84. [doi:10.1186/s13321-021-00558-4](https://doi.org/10.1186/s13321-021-00558-4)
+- Dührkop K, et al. (2019). SIRIUS 4: a rapid tool for turning tandem mass spectra into metabolite structure information. *Nature Methods* 16:299–302. [doi:10.1038/s41592-019-0344-8](https://doi.org/10.1038/s41592-019-0344-8)
+- Li Y, et al. (2021). Spectral entropy outperforms MS/MS dot product similarity for small-molecule compound identification. *Nature Methods* 18:1524–1531. [doi:10.1038/s41592-021-01331-z](https://doi.org/10.1038/s41592-021-01331-z)
+- Reynisson B, et al. (2020). NetMHCpan-4.1 and NetMHCIIpan-4.0. *Nucleic Acids Research* 48:W449–W454. [doi:10.1093/nar/gkaa379](https://doi.org/10.1093/nar/gkaa379)

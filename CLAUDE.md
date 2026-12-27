@@ -2,7 +2,7 @@
 
 A course that teaches colleagues in a lipidomics and immunology lab to *use*
 AI well: how it roughly works, its limits and debates, daily use and good
-prompting. Six modules plus an orientation, built into one HTML dashboard.
+prompting. Seven modules (six chapters and a team hackathon) plus an orientation, built into one HTML dashboard.
 
 ## Rules
 

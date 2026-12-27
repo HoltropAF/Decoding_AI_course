@@ -180,7 +180,8 @@ so quality slowly drops as a chat grows, which is sometimes called context
 rot. Local models have an extra catch: Ollama, by default, gives a model only
 a small working memory (often 4,096 tokens on a normal laptop) and quietly
 drops whatever doesn't fit, without an error; the course scripts raise that
-limit for you. And the "memory" features in chat apps are simply the app
+limit for you (how to do it yourself, and what it costs in memory, is in
+[Local models, one step further](../course/local_models_further.md)). And the "memory" features in chat apps are simply the app
 saving notes about you and quietly adding them to future prompts. In
 practice this shows up in a very familiar way: two hours and forty messages
 into debugging an R script, the answers get vaguer, the model "forgets" a
@@ -319,6 +320,37 @@ instructions (custom instructions or a Project in Claude, ChatGPT or
 Copilot, or a `CLAUDE.md` file) or in a skill. Module 3 is about exactly
 that.
 
+However carefully you fill in the five parts, a prompt never holds
+everything that's in your head. Back to our new student: a good one doesn't
+just start, they first ask a few questions. Which samples? Should the
+outlier stay in? Do you want a figure or a table? A model won't do that
+unless you invite it, because it's trained to be helpful *now*, so it
+quietly fills every gap with a reasonable-sounding guess. For anything
+beyond a quick question, end your prompt with one extra sentence: *"Before
+you start, ask me any questions you need to do this well. Don't assume."*
+The questions that come back are often the most useful part of the
+exchange, because each one points at a decision you hadn't realised you
+were making. Answer them, and the answer you get afterwards is built on
+your choices instead of on its guesses.
+
+You can take this one step further and let the model run the whole
+conversation. Some of what you know is hard to put into a prompt because
+it isn't written down anywhere: how you actually do the lipid extraction,
+why the outlier was removed in the 2024 batch, what a new student needs to
+know before touching the pipeline. Instead of trying to write it all out,
+ask to be interviewed: *"Interview me so you can write our SOP for the
+lipid extraction. Ask one question at a time and wait for my answer. When
+you have enough, show me the draft."* Software researchers who catalogued
+prompting habits call this the **flipped interaction**: the model asks,
+you answer, and it decides what it still needs to know
+([White et al. 2023](https://arxiv.org/abs/2302.11382)). It works because
+answering a concrete question is much easier than remembering everything
+unprompted, and because the model is good at spotting what's missing
+from a description. One question at a time matters: a list of twelve
+questions at once gets you twelve rushed answers. And when the draft
+comes, read it for anything you never said, because a model that's
+writing fluently will happily fill a gap you left.
+
 #### Bad versus good
 
 Here's the same request written two ways. The difference isn't politeness;
@@ -362,6 +394,21 @@ going down rather than up. The second gets you a structured answer,
 restricted to your genes, with the model's uncertainty made explicit, in a
 format your script can read. Nothing about the model changed; only the
 briefing did.
+
+> **Coffee note:** so does politeness matter at all? Researchers have
+> tested it, and the answer is a shrug. A 2024 study in English, Chinese
+> and Japanese found that rude prompts made answers worse, but that extra
+> politeness didn't make them better
+> ([Yin et al. 2024](https://arxiv.org/abs/2402.14531)). Then a 2025 study
+> of ChatGPT-4o found the opposite: on 50 multiple-choice questions, "very
+> rude" prompts scored 84.8% and "very polite" ones 80.8%
+> ([Dobariya & Kumar 2025](https://arxiv.org/abs/2510.04950)). One model,
+> fifty questions, a four-point difference: not a reason to start
+> insulting your chatbot. What both studies agree on is that the content
+> of the briefing matters far more than its manners. So be clear first.
+> And if "please" and "thanks" come naturally, keep them: they cost
+> nothing, and it's a good habit for the colleagues you talk to after
+> lunch.
 
 The template in `templates/structured_bio_prompt.json` encodes this
 structure so a script can fill it in. You'll use it in the exercise.
@@ -466,7 +513,28 @@ its final structured output.
 > **Watch out:** a step-by-step explanation is not proof that the model
 > actually reasoned that way. The written reasoning can be a plausible story
 > that doesn't reflect what drove the answer. Treat it as something to
-> check, not as evidence.
+> check, not as evidence. In one study, reasoning models used a planted
+> hint and mentioned it in only a quarter to a third of their reasoning;
+> see [Inside the model](../course/inside_the_model.md).
+
+> **In practice: plan before you build.** Say you want to set up
+> something you haven't done before, like a script that reads a data
+> format that's new to you. The tempting prompt is "make it" or "fix it",
+> but then the AI makes a dozen decisions for you, silently. Split the work
+> instead. First let it ask its questions, with the sentence from "What goes
+> into a good prompt?" earlier in this chapter. Then ask for a plan, and
+> only after that for the result. In a chat tool, one line does it:
+> *"Before you write anything, ask me what you need to know, then give me a
+> step-by-step plan and wait for my OK."* Coding tools have a mode built
+> for this. In Claude Code it's *plan mode* (press Shift+Tab until it says
+> "plan mode"): the AI can read your files but not change them, it often
+> asks its questions by itself, and it comes back with a plan you can edit
+> or simply accept. This is chain-of-thought for a whole task: the
+> reasoning is written out where you can see it, before anything happens.
+> Before you accept, check three things. Did it understand the goal? Which
+> files or data will it touch? And how will you know it worked? For a
+> bigger job, you can even build in a fresh session, with only the plan to
+> go on: see *plan in one session, build in another* in part 4.
 
 #### Self-consistency: ask several times, take the majority
 
@@ -638,6 +706,7 @@ prompt chain: locate and quote, then answer from the quote.
 
 > **In short**
 > - A good prompt is a briefing with five parts: role, context, instruction, inputs, constraints. Context and constraints carry correctness.
+> - For bigger tasks, let the AI ask its questions first and make a plan before it acts (plan mode in coding tools), so it doesn't silently fill the gaps.
 > - Start zero-shot; add examples for format, step-by-step reasoning for logic, repeated runs or a debate to measure agreement, and chains for big jobs.
 > - Delimit and ground your inputs, keep the context focused, and put key instructions at the start and end.
 
@@ -678,7 +747,10 @@ model version produced it. Module 3 builds on this.
 
 > **Coffee note:** the most useful habit in this whole chapter is probably
 > the most boring one: keeping a text file of prompts that worked, with a
-> line about what each one is for. Future-you will be grateful.
+> line about what each one is for. Future-you will be grateful. To give
+> you a head start, the *Prompt cookbook* in the menu collects the prompts
+> from this course you'll reach for again and again, from a session
+> starter to a wrap-up. Copy it into your own file and keep adding to it.
 
 ### How do I get answers my code can read?
 
@@ -756,9 +828,10 @@ the problems, and it took three attempts to get a run that passed them.
 
 ### How do I keep it honest?
 
-Two things can still go wrong with a well-built prompt: the model can
-invent things, and the text you feed it can contain instructions of its own.
-Neither can be fully prevented, but both can be made rare and visible.
+Three things can still go wrong with a well-built prompt: the model can
+invent things, it can agree with you when it shouldn't, and the text you
+feed it can contain instructions of its own. None of them can be fully
+prevented, but all three can be made rare and visible.
 
 #### Error 404: hallucination not found
 
@@ -781,6 +854,33 @@ answer always feels more helpful than "I don't know". If your schema has no
 place to put "I couldn't assign this gene", the model will assign it
 *somewhere*. Giving it an honest exit (`unassigned_genes`) is one of the
 cheapest improvements there is.
+
+#### The yes-man reflex
+
+Module 1 explained where this comes from: assistants are trained on
+answers that people rate highly, and people tend to rate agreement highly.
+The result is **sycophancy**, a model that tells you what you seem to want
+to hear. In the study that put the name on the map, assistants regularly
+changed a correct answer once the user pushed back, and praised arguments
+more when the user said they had written them themselves
+([Sharma et al. 2023](https://arxiv.org/abs/2310.13548)). For research
+that's exactly the wrong way round. You go to a colleague to have your
+idea tested, not confirmed.
+
+Most of the remedy lies in how you ask. Leave your own opinion out of the
+question: "Evaluate this analysis plan" gets a more honest answer than
+"I think this plan is solid, right?", because the second one tells the
+model which answer you're hoping for. Ask for the weak points first and
+the praise later, or not at all: "What are the three most serious problems
+with this design, most important first?" When the model changes its mind
+the moment you object, don't take that as a win. Ask it to argue for its
+first answer before it gives it up, and see which version holds. And for a
+decision that matters, do the flip test. Open a fresh chat and present the
+same plan as if you doubted it. If the verdict turns around with your
+tone, the model wasn't judging the plan; it was reading you. The
+*research review* skill in Module 3's Examples builds these habits into a
+standing instruction, and the *panel of readers* in part 4 turns them into
+something useful for your drafts.
 
 #### Prompt injection: it's not a bug, it's a feature
 
@@ -814,6 +914,7 @@ schema, because injected instructions rarely survive strict validation.
 > - Treat prompt changes like protocol changes: a test set, a definition of "better", one change at a time, a version in git.
 > - Enforce structure in layers: ask, constrain at the API, validate in code, and look yourself. Valid JSON can still be wrong.
 > - Give the model an honest way to say "I don't know", and treat any text you didn't write as untrusted.
+> - Ask neutrally and for weak points first: a model that agrees with you isn't testing your idea.
 
 ---
 
@@ -884,6 +985,89 @@ CONSTRAINTS: Use only facts from the notes. Mark anything you had to assume with
 [CHECK]. Keep all software versions exactly as given.
 ```
 
+#### Ask a panel of readers
+
+Say your abstract, poster or figure legend is finished, at least in your
+eyes. The trouble is that you can't read it like someone who wasn't there
+for the experiments. So let the AI read it as three different people, and
+pick the readers you'll really have: the grant committee with one
+specialist among generalists, the journal's reviewers, the students at the
+journal club.
+
+```text
+Read this abstract three times: as a statistician, as an immunologist from
+outside our field, and as a first-year PhD student. For each reader, tell me
+what they'd find unclear, the first question they'd ask, and the one thing
+they'd remember. Be critical; don't summarise the abstract.
+```
+
+This is the role from part 2 put to its best use. A role doesn't make the
+model more *accurate*, but accuracy isn't what you're after here. You want
+different *perspectives*, and that's exactly what a role changes.
+Researchers use the same trick for feedback on their writing
+([The Transmitter](https://www.thetransmitter.org/from-bench-to-bot/boost-your-writing-with-ai-personas/)).
+
+Before you act on the feedback, check whether the readers actually
+differed, or whether you got the same remarks three times in different
+words. Ask yourself if a point that sounds critical is really about your
+text, or generic advice that would fit any abstract. And mind the yes-man
+reflex from part 3: if all three love it, ask again for the weakest
+sentence. A persona is still a guess about people, so use it to find your
+blind spots, not as a verdict. An unpublished manuscript is confidential,
+so use a tool your organisation approved (Module 1).
+
+#### Think out loud, then let the AI sort it
+
+Some thinking doesn't happen at a desk. Say you're planning the next
+experiment, or trying to decide how to tell the story of a paper, and the
+blank document isn't helping. Put your headphones on, go for a walk, open
+the AI app on your phone and tap the microphone, then just talk for ten
+minutes. Don't organise anything: say the half-ideas, the doubts and the
+"oh, and also…" as they come. Most people speak several times faster than
+they type, and they edit themselves far less while they do it, so more of
+what's in your head ends up on the page.
+
+Plain dictation, which only transcribes, works better for this than a
+voice conversation where the AI answers back and interrupts your train of
+thought. The microphone built into the AI app is a fine place to start; a
+dedicated dictation tool hears the structure of what you say better (see
+the note below). Back at your desk, give the transcript one instruction:
+
+```text
+Below is a transcript of me thinking out loud. Organise it by topic and keep
+my wording where it matters. Then list separately: the decisions I seem to
+have made, the open questions, the to-dos, and anything I contradicted myself
+on. Don't add ideas of your own.
+```
+
+What comes back is often clearer than what you'd have typed, and it can go
+straight on: as the start of a plan, as a briefing for another AI (next
+section), or through the *prompt builder* skill in Module 3's Examples,
+which turns a voice note into a clean prompt.
+
+Before you build on it, check that the transcription got the technical
+words right. Gene names and lipid species are where it slips, and "CCR7"
+can come out as something no one has ever cloned. Make sure everything you
+said is still there, especially the asides, and that nothing was added you
+never said. And mind the data rules from Module 1: a recording goes to the
+provider just like typed text, so keep patient details and unpublished
+numbers out of a consumer app, and out of earshot on a busy street.
+
+> **AI-researched · current information (checked 13 October 2026)**
+> Which tool to talk to? The apps of Claude, ChatGPT and Copilot all have a
+> microphone button that turns speech into text, and it's good. The apps
+> themselves are free, though some voice features need a subscription. The
+> dictation built into your phone's keyboard or into Windows (Windows key +
+> H) costs nothing, but it writes down your words and little else. A
+> dedicated dictation tool such as **Wispr Flow** goes a step further: it
+> works in any app, removes the "uhm"s, and is notably good at hearing
+> structure, so that "first… second…" becomes a numbered list and a pause
+> becomes a new paragraph. It's a paid service with a limited free tier
+> (about 2,000 words a week on a computer) and a free trial of the full
+> version. Like the AI apps, it sends your audio to its servers to process
+> it, so the same data rules apply. Prices and limits change often; check
+> the current ones on the [References](../course/references.md) page.
+
 #### Let one AI write the prompt for another
 
 Thinking out loud and building work best in separate places. Brainstorm in
@@ -906,6 +1090,27 @@ separately at the end. Describe the data (columns, types, size), never paste it.
 Read the prompt before you pass it on: it's your briefing now, and the data
 rules from Module 1 apply to both chats.
 
+> **In practice: plan in one session, build in another.** Say you want a
+> script that merges the lipidomics exports of three batches into one
+> table. Start in plan mode, or in a chat with the line from *plan before
+> you build*, and let the AI ask its questions: which columns identify a
+> lipid, what happens to a species that's missing in one batch, where the
+> output goes. That conversation gets long and full of ideas you dropped
+> along the way, and none of that should steer the code. So when the plan
+> is right, end with *"Write the final plan to PLAN.md: the goal, the
+> decisions we made, the steps, and how to test the result. Leave out
+> everything we rejected."* Then open a fresh session, in the same tool or
+> a different one, and give it a single line: *"Read PLAN.md and
+> implement step 1. Stop after that step and show me the result."* The
+> builder starts with a clean context and only your decisions in it. And
+> because the plan is a file, you can read it, edit it, keep it with the
+> code, or hand it to a colleague. Before you start the build, check that
+> `PLAN.md` makes sense to someone who wasn't in the first chat, and that
+> each step says how you'll know it worked. If the builder starts asking
+> questions the plan should have answered, the plan isn't finished yet.
+> Module 5 takes this one step further, with one AI to plan and a coding
+> agent to review the plan and build it.
+
 Notice what they have in common: a clear task, data inside tags, an honest
 exit ("say so", "none", `[CHECK]`), and a format that makes the answer easy
 to check. That combination works for almost anything.
@@ -914,8 +1119,121 @@ to check. That combination works for almost anything.
 > published paper can go into any tool; unpublished results or patient data
 > go to a local model or nowhere.
 
+#### Working around the limits
+
+Module 1 ended its tour of how a language model works with a list of where
+it trips: it can't really calculate, it knows nothing after its cutoff, it
+invents references, it agrees too easily. That list isn't a reason to stop
+using it. Almost every limitation has a simple way around it, and most of
+those come down to the same few moves: give it less at a time, let code do
+the exact work, hand it your own sources, and start fresh when a chat goes
+stale. Here they are in one table, with where the course explains the why.
+The three that need a full prompt follow below it.
+
+| Limitation | How you notice it | What to do | More in |
+|---|---|---|---|
+| Long chats get worse | After forty messages the answers turn vague and rules from the start slip | One topic per chat; start fresh with a three-line summary; think in one chat, build in another | Module 1, myth 7; Module 2, parts 1 and 4 |
+| It reads the middle of a long input poorly | A summary of thirty papers mostly covers the first and the last few | One document at a time with the same template, then compare the summaries | Module 1, myth 6; *Thirty papers without losing the middle* |
+| It can't calculate or count | A dilution, molarity or fold change with plausible but wrong digits | Let it write code that does the sum, and run that | Module 1, *What is it good and bad at?*; *Let it calculate, in code* |
+| It invents references | A tidy DOI that leads nowhere | Give it the papers yourself, or use a search mode, and check every DOI. Demanding more references doesn't help: in one study, stricter citation demands gave more invalid ones ([Davis & Mahmoud 2026](https://proceedings.mlr.press/v318/davis26a.html)) | Module 1, *Why does it make things up?* |
+| It knows an older world | Code that uses functions your package version no longer has | Give it your versions and the current documentation | *When it knows an older version* |
+| It answers differently each time | The same question gives a different list tomorrow | For analyses, let it write code and keep that; keep the prompt in git; use a low temperature in scripts | Module 2, parts 1 and 3 |
+| It can't take in big data, and shouldn't | A pasted table is cut off or quietly "summarised" | Give it the column names, a few rows and summary statistics, and run its code on the full data yourself | Module 1, data rules |
+| It gets lazy on long output | "…the rest of the code stays the same…" | Ask for one section at a time, or only for the changes | |
+| It reads figures poorly | Values read off a plot or a gel are confidently wrong | Give it the numbers behind the figure; ask how the figure comes across, not what it shows | |
+| It sounds sure either way | "Certainly!" whether it's right or not | Ask how sure it is of each claim, and which three claims you should check first | Module 2, part 3 |
+| It agrees too easily | Your plan is excellent until you sound doubtful | Ask neutrally, ask for weak points first, and do the flip test | Module 2, part 3, *The yes-man reflex* |
+| It forgets rules in long sessions | The thresholds you set this morning are gone by the afternoon | Put standing rules in a file, not in the chat | Module 3 |
+| Your typing is the bottleneck | A three-line prompt for a three-page plan | Talk instead of type | Module 2, part 4 |
+
+<!-- speak: A table of thirteen limitations and what to do about each. Long chats get worse: one topic per chat, and start fresh with a short summary. It reads the middle of a long input poorly: one document at a time, then compare the summaries. It can't calculate: let it write code and run that. It invents references: give it the papers yourself or use a search mode, and check every DOI. It knows an older world: give it your package versions and the current documentation. It answers differently each time: keep code rather than answers, and keep the prompt in git. It can't take in big data: give it column names, a few rows and summary statistics, and run its code yourself. It gets lazy on long output: ask for one section at a time. It reads figures poorly: give it the numbers behind the figure. It sounds sure either way: ask how sure it is and what to check first. It agrees too easily: ask neutrally and for weak points first. It forgets rules in long sessions: put standing rules in a file. And when typing is the bottleneck: talk instead. -->
+
+#### Thirty papers without losing the middle
+
+Say you're writing the background of a review and you have thirty papers on
+dendritic cell migration and lipid remodelling. The obvious move is to load
+them all and ask for a synthesis. What you get back will read well, but it
+will lean on the first and the last papers, because models pick up the
+start and the end of a long input best (part 1, *The model has no memory of
+you*). And in a 2025 test of eighteen current models, performance dropped
+as the input grew even on deliberately simple tasks: the context rot from
+part 1, measured ([Chroma 2025](https://research.trychroma.com/context-rot)).
+
+So split the job in two, the way you'd do it yourself with a stack of
+printouts. First summarise every paper on its own, with exactly the same
+template each time, one paper per prompt:
+
+```text
+INSTRUCTION: Summarise the paper inside <paper> using exactly these fields:
+question, model system, key methods, main finding, main limitation, and one
+quote from the paper that supports the main finding.
+CONSTRAINTS: Use only the paper. If a field isn't in the paper, write
+"not reported". Keep each field to two sentences at most.
+```
+
+Collect the summaries in one document, and only then, in a fresh chat, ask
+the question you actually had: *"Compare the summaries inside <summaries>.
+Where do the papers agree, where do they disagree, and which disagreements
+could come from differences in the model system?"* Computer scientists call
+this pattern map and reduce: the same small job many times, then one job
+over the results. It costs a little more effort, but each summary is short
+enough to check, the quote lets you find the claim in the paper in seconds,
+and the comparison sees every paper with the same weight.
+
+#### Let it calculate, in code
+
+Module 1 explained why a language model can't be trusted with a sum: it
+predicts digits as text, so the answer looks right whether or not it is.
+That matters in the lab more than anywhere. "Make 6 mL of 2 µM from a 10 mM
+stock, then a 1:3 dilution series over eight wells" is exactly the kind of
+question where a plausible wrong number ruins an experiment. The fix is
+one sentence: ask for code instead of an answer.
+
+```text
+INSTRUCTION: Write a short Python script that calculates the volumes for the
+dilution below and prints them as a table, then run it.
+INPUTS: Stock 10 mM. First well: 6 mL at 2 µM. Then a 1:3 serial dilution over
+8 wells, 6 mL final volume per well.
+CONSTRAINTS: Show the formula you use, and keep the units in every column name.
+```
+
+Many chat apps can run the code they write and show you both, and
+otherwise you can run it yourself. Either way you get something you can
+check: read the formula (is it really C1V1 = C2V2?), work out one row by
+hand, and keep the script for next time. The same goes for every number in
+an analysis. A fold change, a p-value or a mean the model worked out "in its
+head" is a guess; the same number from code it wrote and you ran is a
+result.
+
+#### When it knows an older version
+
+A model knows the world up to its training cutoff, and in bioinformatics
+the world moves fast. Packages get new versions, functions are renamed,
+arguments disappear. Seurat 5, for example, reorganised how data is stored
+inside an object, so code written the Seurat 4 way can fail with an error
+or, worse, run but read the wrong thing. The model doesn't know which version
+you have unless you tell it, and its training data are full of code for the
+older one.
+
+So tell it, and give it the current documentation to work from:
+
+```text
+CONTEXT: My R session is below (output of sessionInfo()). The relevant part
+of the current package documentation is inside <docs>.
+INSTRUCTION: Write the code for these exact versions.
+CONSTRAINTS: Use only functions and arguments that appear in <docs> or that you
+are sure exist in these versions. If you're unsure, say so instead of guessing.
+```
+
+When code fails with an "unused argument" or "could not find function"
+error, that's usually this problem. Paste the error back together with the
+relevant page of the documentation or the package's changelog (the `NEWS`
+file), rather than just "it doesn't work". And for anything that will end up
+in an analysis, check it on a small example first.
+
 > **In short**
 > - The same pattern works everywhere: a clear task, tagged data, an honest exit and a checkable format.
+> - Most limits have a simple workaround: give it less at a time, let code do the exact work, hand it your own sources and versions, and start fresh when a chat goes stale.
 > - Keep your own cookbook of prompts that worked.
 
 ---

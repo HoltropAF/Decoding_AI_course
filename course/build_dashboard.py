@@ -17,18 +17,30 @@ so the dashboard works offline and contacts no other websites.
 
 from __future__ import annotations
 
+import argparse
 import base64
+import hashlib
 import json
 import posixpath
 import re
-from datetime import date
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "course" / "dashboard_template.html"
 OUTPUT = ROOT / "course" / "dashboard.html"
+SOURCE_PIN = ROOT / "course" / "dashboard_source.json"
 PLACEHOLDER = "__COURSE_DATA__"
+INLINE_SCRIPTS = {
+    "__PROGRESS_STORE__": "course/dashboard_progress.js",
+    "__DOWNLOAD_ADAPTER__": "course/dashboard_downloads.js",
+    "__DICTIONARY_VIEW__": "course/dashboard_dictionary.js",
+    "__WRAP_UP_VIEW__": "course/dashboard_wrapup.js",
+    "__CHAPTER_VIEW__": "course/dashboard_chapter.js",
+    "__MARKDOWN_VIEW__": "course/dashboard_markdown.js",
+}
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+STEP_CONTRACT = json.loads((ROOT / "course" / "dashboard_step_kinds.json").read_text(encoding="utf-8"))
 
 # --------------------------------------------------------------------------- #
 # Introductions shown at the top of each module's Extra reading step.
@@ -36,7 +48,7 @@ M2_INTRO = """This page holds the prompt template from part 2, *What goes into a
 
 While you read, think about why some lines are there. Why is there an `untrusted_content_warning` (part 3, *Prompt injection: it's not a bug, it's a feature*)? Why is there a place for `unassigned_genes` (the honest exit)? And what would you write in the changelog if you changed it and made it version 1.1.0?"""
 
-M3_INTRO = r"""These are four skills to copy and adapt. A skill is a recipe the assistant only pulls out when a task calls for it, so you can keep several without cluttering every conversation. Omics analysis makes the assistant work like an experienced computational bioinformatician: design first, quality control second, statistics that fit the experiment. Research review does the opposite of agreeing with you: it questions your plan before you build it. Clean commits keeps your git history readable, which matters even more once an agent edits your code. And the prompt builder turns a rambling brief or voice note into a clean prompt for another AI.
+M3_INTRO = r"""These are five skills to copy and adapt. A skill is a recipe the assistant only pulls out when a task calls for it, so you can keep several without cluttering every conversation. Omics analysis makes the assistant work like an experienced computational bioinformatician: design first, quality control second, statistics that fit the experiment. Research review does the opposite of agreeing with you: it questions your plan before you build it. Clean commits keeps your git history readable, which matters even more once an agent edits your code. The prompt builder turns a rambling brief or voice note into a clean prompt for another AI. And wrap-up ends a work session by updating the project's roadmap, decisions and changelog, so the next session doesn't start from zero.
 
 Each part below explains what the skill makes the assistant do, and ends with the complete skill file. Starting one takes a minute. Make a folder with the skill's name, save the file in it as `SKILL.md` (for example `omics-analysis/SKILL.md`), and put that folder in `~/.claude/skills/` (on Windows `C:\Users\<you>\.claude\skills\`) for all your projects, or in `.claude/skills/` inside a project. Claude Code then uses it by itself when a task matches; type `/omics-analysis` to be sure. No Claude Code? Paste the text below the `---` header into a Project in Claude, ChatGPT or Copilot.
 
@@ -66,14 +78,14 @@ MODULES = [
         "summary": "What the course is for, how it works, the one ground rule, and what you need to get started.",
         "objectives": [],
         "done": [
-            "Welcome page read (or the orientation session attended)",
-            "Privacy settings of my AI accounts checked",
-            "I know which chat assistant I may use for work",
-            "Optional: Ollama installed and llama3.1:8b downloaded",
+            {"id": "m0-0", "text": "Welcome page read (or the orientation session attended)"},
+            {"id": "m0-1", "text": "Privacy settings of my AI accounts checked"},
+            {"id": "m0-2", "text": "I know which chat assistant I may use for work"},
+            {"id": "m0-3", "text": "Optional: Ollama installed and llama3.1:8b downloaded"},
         ],
         "steps": [
             {"key": "guide", "label": "Welcome", "kind": "doc", "phase": "learn", "path": "course/orientation.md"},
-            {"key": "slides", "label": "Slides", "kind": "slides", "phase": "extra", "path": "course/slides_00_orientation.md"},
+            {"key": "slides", "label": "Slides", "kind": "slides", "phase": "extra", "path": "course/slides_00_orientation.md", "recap": True},
             {"key": "progress", "label": "Wrap-up", "kind": "progress", "phase": "reflect"},
         ],
     },
@@ -103,6 +115,7 @@ MODULES = [
             ("Research review", "docs/skill-research-review.md", {"append": "skills/research-review/SKILL.md", "as": "The skill file"}),
             ("Clean commits", "docs/skill-clean-commits.md", {"append": "skills/clean-commits/SKILL.md", "as": "The skill file"}),
             ("Prompt builder", "docs/skill-prompt-builder.md", {"append": "skills/prompt-builder/SKILL.md", "as": "The skill file"}),
+            ("Wrap-up", "docs/skill-wrap-up.md", {"append": "skills/wrap-up/SKILL.md", "as": "The skill file"}),
         ],
         "materials_label": "Examples",
         "materials_toggles": True,
@@ -144,7 +157,7 @@ MODULES = [
             ("Track D · DC hypothesis engine", "track_d_dendritic_cell_hypothesis/README.md"),
             ("Track E · Lab AI playbook (no coding)", "track_e_lab_ai_playbook/README.md"),
         ],
-        "materials_label": "Tracks",
+        "materials_label": "Tracks", "hackathon": True,
         "materials_intro": M6_INTRO,
         "experiment": "Your project is the experiment: what are your primary outcome, ground truth, baseline and success threshold?",
         "selfcheck_label": "Evaluation plan",
@@ -155,8 +168,33 @@ MODULES = [
 RESOURCES = [
     ("about", "About this course", "course/about.md", "What the course is and who made it, how to use it, and where its limits are."),
     ("references", "References", "course/references.md", "All papers, policies and sources behind the course, searchable."),
+    ("cookbook", "Prompt cookbook", "course/templates/prompt_cookbook.md", "The prompts from the course you'll use again and again, ready to copy into your own file."),
+    ("inside", "Inside the model", "course/inside_the_model.md", "What researchers find when they look inside a model, and why its explanations of its own reasoning aren't a readout."),
+    ("biology", "AI built for biology", "course/ai_built_for_biology.md", "Protein and single-cell language models, AI for spectra and antigens, and how to read the next \"foundation model\" paper."),
+    ("local", "Local models, one step further", "course/local_models_further.md", "Choosing a quantisation, why long texts get silently cut off, licences, and testing a model on your own task."),
+    ("publishing", "AI in papers, grants and review", "course/ai_in_papers_and_grants.md", "What journals and funders allow when you write, apply or review with AI, and the habits that keep you on the right side."),
     ("timeline", "Timeline", "course/timeline.md", "The history behind the course in one line, from 1948 to today, with a source for every event."),
 ]
+
+# The "Limits & workarounds" page is the table from Module 2, part 4, so it's maintained in one place.
+LIMITS_SOURCE = "module_02_prompting_and_context/README.md"
+LIMITS_INTRO = """# Limits & workarounds
+
+Every AI tool has the same handful of weak spots, and almost every one has a simple way around it. This is the cheat sheet; the story behind it is in Module 2, part 4 (*Working around the limits*), where the three that need a full prompt are worked out: thirty papers without losing the middle, calculating in code, and code for an older package version.
+
+"""
+
+
+def limits_page() -> dict:
+    """The limitations table from Module 2, as its own page."""
+    lines = read(LIMITS_SOURCE).splitlines()
+    start = lines.index("#### Working around the limits")
+    table = [l for l in lines[start + 1:next(i for i in range(start + 1, len(lines)) if lines[i].startswith("#### "))]
+             if l.startswith("|")]
+    return {"id": "limits", "title": "Limits & workarounds",
+            "summary": "The weak spots every AI tool shares, how you notice them, and what to do instead.",
+            "doc": doc("course/limits.md", "Limits & workarounds", text=LIMITS_INTRO + "\n".join(table) + "\n")}
+
 
 # Where exported problem reports should go. Leave empty to only offer copy/download.
 CONTACT_EMAIL = ""
@@ -178,11 +216,11 @@ def as_code(rel: str, text: str) -> str:
 def section(text: str, pattern: str) -> str:
     """Return a '## ' section whose heading matches pattern, without trailing rule."""
     lines = text.splitlines()
-    start = next((i for i, l in enumerate(lines)
-                  if l.startswith("## ") and re.search(pattern, l, re.I)), None)
-    if start is None:
+    span = next(((start, end) for start, end in h2_spans(lines)
+                 if re.search(pattern, lines[start], re.I)), None)
+    if span is None:
         return ""
-    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    start, end = span
     body = "\n".join(lines[start:end]).rstrip()
     return re.sub(r"\n-{3,}\s*$", "", body).rstrip() + "\n"
 
@@ -191,7 +229,7 @@ def strip_md(s: str) -> str:
     return re.sub(r"\*+|`", "", s).strip()
 
 
-def parse_self_check(text: str) -> dict:
+def parse_self_check(text: str, module_id: str) -> dict:
     objectives = []
     obj = section(text, r"^## Learning objectives")
     for block in re.split(r"\n(?=\d+\. )", obj):
@@ -199,8 +237,15 @@ def parse_self_check(text: str) -> dict:
         if m:
             objectives.append(strip_md(" ".join(m.group(1).split())))
 
-    done = [strip_md(m.group(1)) for m in re.finditer(r"^- \[ \] (.+(?:\n {6}.+)*)", section(text, r"^## Done when"), re.M)]
-    done = [" ".join(d.split()) for d in done]
+    items = [strip_md(m.group(1)) for m in re.finditer(r"^- \[ \] (.+(?:\n {6}.+)*)", section(text, r"^## Done when"), re.M)]
+    done, used_ids = [], set()
+    for i, item in enumerate(items):
+        marker = re.search(r" <!-- checklist:([a-z0-9-]+) -->", item)
+        if not marker or not marker[1].startswith(module_id + "-") or marker[1] in used_ids:
+            raise SystemExit(f"{module_id}: add a unique checklist ID to Done when item {i + 1}")
+        used_ids.add(marker[1])
+        label = " ".join((item[:marker.start()] + item[marker.end():]).split())
+        done.append({"id": marker[1], "text": label})
 
     experiment = ""
     exp = section(text, r"^## Mini-experiment")
@@ -248,10 +293,9 @@ def add_glossary_details(entries: list[dict], rel: str = "course/glossary_detail
             current["more"] = line[len("More:"):].strip()
         elif current is not None and line.startswith("Figure:"):
             path, _, cap = line[len("Figure:"):].partition("|")
-            if not (ROOT / path.strip()).exists():
-                print(f"  warning: dictionary figure not found: {path.strip()} (under {current['term']})")
-            else:
-                current["fig"], current["figcap"] = path.strip(), cap.strip()
+            if not (ROOT / path.strip()).is_file():
+                raise SystemExit(f"Dictionary figure not found: {path.strip()} (under {current['term']})")
+            current["fig"], current["figcap"] = path.strip(), cap.strip()
         elif current is not None and line.startswith("Example:"):
             current["ex"] = line[len("Example:"):].strip()
         elif current is not None and line.startswith("See also:"):
@@ -270,12 +314,10 @@ def embed_figures(md: str, rel: str) -> str:
     def repl(m: re.Match) -> str:
         alt, src = m.group(1), m.group(2)
         path = ((ROOT / rel).parent / src).resolve()
-        if not path.exists():
-            print(f"  warning: figure not found: {src} (in {rel})")
-            return m.group(0)
+        if not path.is_file():
+            raise SystemExit(f"Figure not found: {src} (in {rel})")
         alt = re.sub(r"\s*\b(?:w|h|width|height):\S+", "", alt).strip()
-        # Normalise line endings so a build on Windows and on Linux/macOS is identical.
-        data = base64.b64encode(path.read_bytes().replace(b"\r\n", b"\n")).decode("ascii")
+        data = base64.b64encode(path.read_text(encoding="utf-8").encode("utf-8")).decode("ascii")
         title = m.group(3) or ""
         return f"![{alt}](data:image/svg+xml;base64,{data}{title})"
     return re.sub(r"!\[([^\]]*)\]\(([^)\s]+\.svg)(\s+\"[^\"]*\")?\)", repl, md)
@@ -335,9 +377,11 @@ def build_module(cfg: dict) -> dict:
     if "steps" in cfg:  # orientation: fully configured
         steps = []
         for s in cfg["steps"]:
-            if s["kind"] == "slides":
+            renderer = STEP_CONTRACT["kinds"].get(s["kind"])
+            fields = STEP_CONTRACT["renderers"].get(renderer, {}).get("required", {})
+            if "md" in fields and "path" in fields:
                 steps.append({**s, "md": embed_figures(read(s["path"]), s["path"])})
-            elif s["kind"] == "doc":
+            elif fields.get("doc") == "document":
                 text = read(s["path"])
                 if "section" in s:
                     text = section(text, s["section"])
@@ -348,8 +392,8 @@ def build_module(cfg: dict) -> dict:
 
     d = cfg["dir"]
     readme = read(f"{d}/README.md")
-    sc = parse_self_check(read(f"{d}/self_check.md"))
-    hackathon = cfg.get("materials_label") == "Tracks"
+    sc = parse_self_check(read(f"{d}/self_check.md"), cfg["id"])
+    hackathon = cfg.get("hackathon", False)
     # Learn first (information), then practise (optional exercises/trials), then reflect.
     steps = []
     if cfg.get("intro"):
@@ -376,33 +420,77 @@ def build_module(cfg: dict) -> dict:
                   "doc": doc(f"{d}/self_check.md", cfg.get("selfcheck_label", "Self-check"))})
     # Slides come last, as an optional recap of the chapter.
     steps.append({"key": "slides", "label": "Kick-off slides" if hackathon else "Slides", "kind": "slides",
-                  "phase": "extra", "path": f"{d}/slides.md", "md": embed_figures(read(f"{d}/slides.md"), f"{d}/slides.md")})
+                  "phase": "extra", "recap": not hackathon, "path": f"{d}/slides.md", "md": embed_figures(read(f"{d}/slides.md"), f"{d}/slides.md")})
     steps.append({"key": "progress", "label": "Wrap-up", "kind": "progress", "phase": "reflect"})
 
     out = {k: v for k, v in cfg.items() if k not in ("materials", "exercise_files", "materials_label", "materials_intro", "materials_toggles", "intro",
-                                                     "selfcheck_label", "no_exercise", "guide_label")}
+                                                     "selfcheck_label", "no_exercise", "guide_label", "hackathon")}
     merged = out | sc | {"steps": steps}
     if not merged["experiment"] and cfg.get("experiment"):
         merged["experiment"] = cfg["experiment"]
     return merged
 
 
-def h2_sections(md: str) -> list[tuple[str, str]]:
-    """(heading, text) for every '## ' section, ignoring headings inside code fences."""
-    out, cur_h, cur, fence = [], None, [], False
-    for line in md.splitlines():
-        if line.lstrip().startswith(("```", "~~~")):
-            fence = not fence
-        if not fence and line.startswith("## "):
-            if cur_h is not None:
-                out.append((cur_h, "\n".join(cur)))
-            cur_h, cur = line[3:].strip(), []
-        elif cur_h is not None:
-            cur.append(line)
-    if cur_h is not None:
-        out.append((cur_h, "\n".join(cur)))
-    return out
+def validate_steps(modules: list[dict], contract: dict) -> None:
+    def document(value):
+        return isinstance(value, dict) and all(isinstance(value.get(field), str) for field in ("title", "path", "md"))
 
+    valid = {
+        "string": lambda value: isinstance(value, str),
+        "boolean": lambda value: isinstance(value, bool),
+        "document": document,
+        "documents": lambda value: isinstance(value, list) and bool(value) and all(map(document, value)),
+    }
+    for module in modules:
+        keys = set()
+        for index, step in enumerate(module["steps"]):
+            key = step.get("key")
+            label = f"{module['id']} step {index + 1} ({key})"
+            if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in keys:
+                raise SystemExit(f"{label}: step key must be unique and URL-safe")
+            keys.add(key)
+            kind = step.get("kind")
+            renderer = contract["kinds"].get(kind) if isinstance(kind, str) else None
+            if renderer is None:
+                raise SystemExit(f"{label}: unknown step kind {kind!r}")
+            spec = contract["renderers"].get(renderer)
+            if spec is None:
+                raise SystemExit(f"{label}: unknown renderer {renderer!r} for step kind {kind!r}")
+            if not isinstance(step.get("label"), str) or not step["label"].strip():
+                raise SystemExit(f"{label}: step needs a label")
+            phase = step.get("phase")
+            if not isinstance(phase, str) or phase not in contract["phases"]:
+                raise SystemExit(f"{label}: unknown step phase {phase!r}")
+            fields = spec["required"] | {field: value for field, value in spec.get("optional", {}).items() if field in step}
+            for field, value in fields.items():
+                if not valid[value](step.get(field)):
+                    raise SystemExit(f"{label}: {field} must be {value}")
+
+
+def h2_spans(lines: list[str]) -> list[tuple[int, int]]:
+    """Find level-two headings outside a backtick or tilde fence."""
+    starts = []
+    fence = None
+    for i, line in enumerate(lines):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if marker:
+            token, rest = marker.groups()
+            if fence:
+                if token[0] == fence[0] and len(token) >= len(fence) and not rest.strip():
+                    fence = None
+            elif token[0] == "~" or "`" not in rest:
+                fence = token
+            continue
+        if not fence and line.startswith("## "):
+            starts.append(i)
+    return list(zip(starts, starts[1:] + [len(lines)]))
+
+
+def h2_sections(md: str) -> list[tuple[str, str]]:
+    """(heading, text) for every level-two section outside code fences."""
+    lines = md.splitlines()
+    return [(lines[start][3:].strip(), "\n".join(lines[start + 1:end]))
+            for start, end in h2_spans(lines)]
 
 def term_keys(term: str) -> list[str]:
     """Search keys for a term: the full name, the part before brackets, the abbreviation, each '/' alternative."""
@@ -429,7 +517,7 @@ def add_course_links(modules: list[dict], dictionary: list[dict]) -> None:
         if m["id"] == "m0":
             continue
         for st in m["steps"]:
-            if st["kind"] == "doc" and st["key"] in ("guide", "basics"):
+            if "doc" in st and st["key"] in ("guide", "basics"):
                 label = st["label"]
                 for i, (h, body) in enumerate(h2_sections(st["doc"]["md"])):
                     if re.match(r"^(Chapter summary|Summary|Looking ahead|After the hackathon|Key takeaways|\d+\. Quick check)", h):
@@ -468,27 +556,73 @@ def add_course_links(modules: list[dict], dictionary: list[dict]) -> None:
                       for sc, _, i, m, st, label, h in scored[:3]]
 
 
+def dashboard_source(fingerprint: str, pin_source: bool) -> str:
+    """Use a recorded revision only when it matches the effective build inputs."""
+    if pin_source:
+        try:
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode("ascii").strip()
+            committed = subprocess.check_output(["git", "show", "HEAD:course/dashboard.html"], cwd=ROOT).decode("utf-8")
+            payload = committed.split('id="course-data">', 1)[1].split("</script>", 1)[0]
+            matches = json.loads(payload).get("build_fingerprint") == fingerprint
+        except (OSError, subprocess.CalledProcessError, IndexError, ValueError):
+            matches = False
+        if not matches:
+            raise SystemExit("Commit a dashboard built from these inputs before running --pin-source.")
+        pin = {"fingerprint": fingerprint, "revision": revision}
+        SOURCE_PIN.write_bytes((json.dumps(pin, indent=2) + "\n").encode("utf-8"))
+
+    if not SOURCE_PIN.is_file():
+        return ""
+    pin = json.loads(SOURCE_PIN.read_text(encoding="utf-8"))
+    if not re.fullmatch(r"[a-f0-9]{64}", pin["fingerprint"]) or not re.fullmatch(r"[a-f0-9]{40}", pin["revision"]):
+        raise SystemExit("Invalid dashboard source pin.")
+    return pin["revision"] if pin["fingerprint"] == fingerprint else ""
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="check the existing dashboard without writing it")
+    mode.add_argument("--pin-source", action="store_true", help="pin hosted source links to the matching committed build at HEAD")
+    args = parser.parse_args()
+
     modules = [build_module(m) for m in MODULES]
+    validate_steps(modules, STEP_CONTRACT)
     resources = [{"id": r[0], "title": r[1], "summary": r[3], "doc": doc(r[2], r[1])} for r in RESOURCES]
+    resources.append(limits_page())
     dictionary = parse_glossary()
     add_course_links(modules, dictionary)
     # dictionary figures: embedded once, shared by every word that uses them
-    dict_figs = {e["fig"]: "data:image/svg+xml;base64," + base64.b64encode((ROOT / e["fig"]).read_bytes().replace(b"\r\n", b"\n")).decode("ascii")
+    dict_figs = {e["fig"]: "data:image/svg+xml;base64," + base64.b64encode(read(e["fig"]).encode("utf-8")).decode("ascii")
                  for e in dictionary if e.get("fig")}
-    data = {"version": VERSION, "built": date.today().isoformat(), "modules": modules, "resources": resources,
+    data = {"version": VERSION, "modules": modules, "resources": resources, "step_contract": STEP_CONTRACT,
             "dictionary": dictionary, "dictionary_path": "course/glossary.md", "dict_figs": dict_figs,
-            "contact": CONTACT_EMAIL}
+            "contact": CONTACT_EMAIL, "legacy_ticks": json.loads(read("course/legacy_checklist_ticks.json"))}
 
-    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = TEMPLATE.read_text(encoding="utf-8")
-    if PLACEHOLDER not in template:
-        raise SystemExit(f"Placeholder {PLACEHOLDER} not found in {TEMPLATE}")
+    for placeholder in (PLACEHOLDER, *INLINE_SCRIPTS):
+        if template.count(placeholder) != 1:
+            raise SystemExit(f"Expected one {placeholder} placeholder in {TEMPLATE}")
+    scripts = {marker: read(path).rstrip() for marker, path in INLINE_SCRIPTS.items()}
     marked = (ROOT / "course" / "vendor" / "marked.min.js").read_text(encoding="utf-8").replace("</script", r"<\/script")
+    # Fingerprint the effective inputs, before adding the fingerprint to the bundle.
+    builder = Path(__file__).read_text(encoding="utf-8")
+    inputs = json.dumps([builder, template, marked, scripts, data], ensure_ascii=False, separators=(",", ":"))
+    data["build_fingerprint"] = hashlib.sha256(inputs.encode("utf-8")).hexdigest()
+    data["source_revision"] = dashboard_source(data["build_fingerprint"], args.pin_source)
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    for marker, script in scripts.items():
+        template = template.replace(marker, script)
     html = template.replace(PLACEHOLDER, payload).replace("__MARKED__", marked).replace("__VERSION__", VERSION)
-    OUTPUT.write_text(html, encoding="utf-8")
+    output = html.encode("utf-8")
+    if args.check:
+        if not OUTPUT.is_file() or OUTPUT.read_bytes() != output:
+            raise SystemExit("course/dashboard.html is missing or stale. Run python course/build_dashboard.py.")
+        print(f"Dashboard is current (SHA-256 {data['build_fingerprint']}).")
+        return
+    OUTPUT.write_bytes(output)
 
-    n_docs = sum(len(s.get("docs", [])) + ("doc" in s) + (s["kind"] == "slides") for m in modules for s in m["steps"])
+    n_docs = sum(len(s.get("docs", [])) + ("doc" in s) + ("md" in s) for m in modules for s in m["steps"])
     print(f"Wrote {OUTPUT.relative_to(ROOT)} (v{VERSION}): {len(modules)} modules, {n_docs} module documents, "
           f"{len(resources)} resources, {len(dictionary)} dictionary terms, {OUTPUT.stat().st_size / 1024:.0f} KB")
     for m in modules:

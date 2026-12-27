@@ -85,13 +85,17 @@ python course/build_dashboard.py
 
 The script uses only the Python standard library. Objectives, "done when"
 items, the experiment question and the first critical question are read
-from each module's `self_check.md`. Keep the order of "done when" items
-stable, or participants' ticks will shift to different items.
+from each module's `self_check.md`. Keep the `<!-- checklist:mN-id -->`
+marker with its item when moving or editing it. For a new item, add a
+unique ID prefixed by the module ID, for example `m1-check-settings`.
+Ordinary Markdown checklist entries keep their ticks when reordered
+within a document. Changing an ordinary item's wording makes it a new
+item for progress tracking.
 
 The version number lives in the `VERSION` file in the repository root.
 The build puts it in the dashboard title, the menu, the footer and every
-exported summary or problem report. When you release a new version, change
-it there, update the title line of the main `README.md`, and rebuild.
+exported summary or problem report. To release a new version, follow the
+steps in [CONTRIBUTING.md](../CONTRIBUTING.md#releasing).
 
 The Dictionary is built from `glossary.md` (term, definition, module) and
 `glossary_details.md` (an example and "see also" links per term). The build
@@ -107,8 +111,8 @@ live in git next to the content they summarise.
 - **Export to PowerPoint or PDF:**
 
   ```bash
-  npx @marp-team/marp-cli@latest module_01_foundations_and_privacy/slides.md --pptx
-  npx @marp-team/marp-cli@latest module_01_foundations_and_privacy/slides.md --pdf
+  npx @marp-team/marp-cli@4.5.1 --allow-local-files module_01_foundations_and_privacy/slides.md --pptx
+  npx @marp-team/marp-cli@4.5.1 --allow-local-files module_01_foundations_and_privacy/slides.md --pdf
   ```
 
   By default the PowerPoint export renders slides as images (not editable
@@ -116,8 +120,11 @@ live in git next to the content they summarise.
 - Speaker notes are the HTML comments (`<!-- ... -->`) under each slide and
   appear as presenter notes in the export.
 
+See the [reproducibility guide](../docs/reproducibility.md) for the tested
+browser, runtime and optional tool versions.
+
 ## Background notes
 
-The `reference/` folder at the repository root holds the original course
+The [background notes](../docs/background/) folder holds the original course
 planning notes and a summary of practitioner sources on context engineering.
 They are optional reading; nothing in the modules depends on them.

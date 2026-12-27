@@ -1,41 +1,51 @@
-# Decoding AI · v1.0
-*The AI whisperer's guide to intelligence.*
+# Decoding AI · v1.0.0
 
-Welcome to **Decoding AI**, a modular AI information source and practical workflow toolkit tailored for bioinformatics researchers working across lipidomics, metabolomics, RNA-seq, and systems immunology (focusing on practical examples such as dendritic cell dynamics in lymph nodes). 
+<p align="center">
+  <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">
+</p>
 
-This course is built to help colleagues **use AI effectively in daily research**, focusing on practical application, current debates, limitations, and prompting strategies rather than technical model architecture. Designed like a textbook, each module combines readable chapters with hands-on exercises (including no-code alternatives) and concludes with a team hackathon.
+<p align="center">
+  <a href="#start-the-course"><img src="https://img.shields.io/badge/start_the-course-0f5b6b?style=for-the-badge&amp;labelColor=123b46" alt="Start the course"></a>
+  <a href="https://github.com/HoltropAF/Decoding_AI_course/wiki"><img src="https://img.shields.io/badge/read_the-wiki-0f5b6b?style=for-the-badge&amp;labelColor=123b46" alt="Read the wiki"></a>
+</p>
 
-> **Privacy First:** Pre-publication omics data, patient-derived material, and unpublished manuscripts must be treated as strictly confidential. Please review Part 3 of Module 1 (`module_01_foundations_and_privacy/README.md`)—and Part 3 of Module 5 before deploying autonomous agents—prior to processing any lab data with cloud models.
+<p align="center">
+  A course we do together about using AI well in research.<br>
+  From what a token is to what an agent can do, with a team hackathon at the end.
+</p>
 
-*Note on AI assistance:* This course was crafted with the assistance of AI, synthesising online sources alongside two years of personal domain experience. While thoroughly reviewed, subtle errors may exist—feel free to flag any inaccuracies or submit corrections!
+## What you'll do
 
-## Quickstart
+- **Learn the basics.** See where AI can help in research and where it tends to get things wrong.
+- **Give it a better brief.** Add context, ask for clarifying questions, and try planning before building.
+- **Check the answers.** Use the self-checks and mini-experiments to spot problems like invented citations.
+- **Build with your team.** Try skills, data tools and agents, then put them to work in the hackathon.
 
-To begin, clone the repository using `git clone https://github.com/HoltropAF/Decoding_AI_course.git` (or download and extract the ZIP archive from GitHub).
+## Start the course
 
-Your central hub for the course is `course/dashboard.html`. Opening this file in your browser provides an interactive map tracking your progress through every module without requiring any servers or local installations. While files can be read in any editor, the dashboard offers the optimal visual experience.
+1. Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the repository.
+2. Double-click `course/dashboard.html` to open it in your browser.
+3. Choose **Begin with the orientation**, then work through Modules 1–5. Module 6 is the team hackathon.
 
-For the best environment when working through markdown and presentation files, open the project folder in **VS Code** with the **Marp for VS Code** extension installed:
-* **View Slide Presentations (`slides.md`):** Press `Ctrl+K` then `V` (`Cmd+K` then `V` on macOS) to open a side-by-side preview.
-* **View Document Files (`.md`):** Press `Ctrl+Shift+V` (`Cmd+Shift+V` on macOS) for enhanced markdown rendering.
-* **Exporting Presentations:** Press `Ctrl+Shift+P` and select *Marp: Export Slide Deck* to output to PDF, PowerPoint, or HTML.
+The dashboard works offline and saves progress in your browser. Each exercise has a no-code route. The [Setup guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Setup-guide) covers Ollama, Claude Code and Marp if you want to try them.
 
-Work through the course sequentially following the dashboard roadmap: **Orientation → Modules 1–5 → Module 6 (Team Hackathon)**. Each module contains a main chapter, supplementary readings, a practical exercise, and a self-check.
+> **Privacy first.** Treat pre-publication omics data, patient-derived material and unpublished manuscripts as confidential. Read Part 3 of [Module 1](module_01_foundations_and_privacy/README.md) before using cloud models with lab data and Part 3 of [Module 5](module_05_agents_and_subagents/README.md) before deploying autonomous agents.
 
-## Technical Setup
+<p align="center">
+  <img src="docs/img/readme-mobile-home.png" alt="The mobile dashboard’s module cards, starting with Orientation and Foundations" width="165">
+  <img src="docs/img/readme-mobile-chapter.png" alt="A diagram in Module 1 showing how a model scores and appends the next token" width="165">
+  <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary’s Attention entry, with arcs showing which words the model attends to" width="165">
+  <img src="docs/img/readme-mobile-practice.png" alt="The expanded Plan before you build example in Module 2" width="165">
+</p>
 
-### Prerequisites
-Running local experiments requires **Python 3.10+**, **Git**, and [Ollama](https://ollama.com) (for local model inference in Modules 1, 2, and Track B). Optional tools include [Claude Code](https://code.claude.com) (Modules 3–5) and **Node.js 18+** (required for Model Context Protocol servers in Module 4).
+## Learn more
 
-### Environment & Verification
-Run the following commands in your terminal to set up your virtual environment, download the local Llama model, and verify your installation:
+The [wiki](https://github.com/HoltropAF/Decoding_AI_course/wiki) has a [dashboard walkthrough and troubleshooting](https://github.com/HoltropAF/Decoding_AI_course/wiki/Using-the-course), an [optional setup guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Setup-guide), and a [developer guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Developer-guide) for rebuilding the dashboard. Running a group? Start with the [facilitator guide](course/facilitator_guide.md).
 
-```bash
-git clone https://github.com/HoltropAF/Decoding_AI_course.git
-cd Decoding_AI_course
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install requests ollama pydantic
-ollama pull llama3.1:8b
-python module_01_foundations_and_privacy/exercises/test_ollama_local.py
-```
+Found a mistake or a broken example? [Open an issue](https://github.com/HoltropAF/Decoding_AI_course/issues) with the module, section and what you saw. Use synthetic data in anything you share.
+
+## Credit and sources
+
+I put Decoding AI together with AI assistance, drawing on published sources and practical experience. Feel free to work through the course, share the link, or use it to guide a group session. If you do, please credit **Decoding AI, compiled by HoltropAF** and link back to the [course repository](https://github.com/HoltropAF/Decoding_AI_course).
+
+When you use material from a [cited source](course/references.md), credit the source directly and follow its reuse terms. The course was reviewed and may still contain errors.

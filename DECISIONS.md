@@ -3,6 +3,32 @@
 Why the course is the way it is. Newest first; one entry per choice, with
 the reason.
 
+## 2026-12-27 · Module ids are not module numbers
+
+Module 1 was split, so the course has seven modules. In
+`course/build_dashboard.py` the new module has the id `m1b` and number 02;
+the later modules kept their ids (`m2` to `m6`) and got new numbers.
+**Why:** the id is the key a reader's ticks and notes are saved under. If
+the ids had moved with the numbers, everyone's Module 2 notes would have
+shown up under a different chapter. Readers only ever see the number.
+
+## 2026-12-27 · Information and questions first; nothing to install
+
+Exercises are short practice in a chat assistant or on paper. Local models
+and coding tools appear as ideas in the chapters and as one optional
+*Going further* per exercise; the how-to for local models lives on one
+Extra reading page.
+**Why:** hardly anyone did the installs, and they weren't being checked.
+The goal of the course is judgement, and a prediction written down before
+asking a chat assistant trains that better than getting Ollama to run.
+The hackathon stays hands-on, because that is what it is for.
+
+## 2026-12-27 · The wiki's source lives in the repository
+
+`docs/wiki/` holds the wiki pages and their pictures; the wiki is a copy.
+**Why:** the wiki had drifted from the course. In the repository it changes
+in the same commit as the thing it describes.
+
 ## 2026-10-13 · Status files instead of a prompt log
 
 A roadmap (with the to-do list as its *Now* part), a decisions log and the

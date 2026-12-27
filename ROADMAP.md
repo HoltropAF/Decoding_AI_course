@@ -13,7 +13,18 @@ Finished items move to `CHANGELOG.md`; the reasons behind choices go in
 - [ ] Set up the project hook that blocks commits on `main`
       (`.claude/settings.json` and `.claude/hooks/protect_main.py`) and
       the project copy of the `wrap-up` skill (`.claude/skills/wrap-up/`).
-- [ ] Release v1.1.0: merge `development` into `main` and tag it.
+- [x] Full check against sources (`audit/`), Module 1 split, exercises
+      made no-install, README and wiki source rewritten.
+- [ ] Review the changes of the December 2026 round, then release v2.0.0:
+      merge into `development`, then `development` into `main`, and tag.
+- [ ] After the release, copy `docs/wiki/` to the wiki and delete the five
+      old wiki pictures (`docs/img/a_home.png` to `e_in_practice.png`).
+- [ ] Run the optional pieces once on a real machine: the two scripts in
+      `course/local_models/` and `local_agent.py` against Ollama, and the
+      Module 5 look-up server against Reactome. They were tested against
+      stand-ins only.
+- [ ] Hackathon: choose and check datasets for tracks A and D, or build a
+      synthetic pair, two weeks before the event.
 
 ## Next
 

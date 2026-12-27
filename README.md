@@ -7,45 +7,84 @@
 <p align="center">
   <a href="#start-the-course"><img src="https://img.shields.io/badge/start_the-course-0f5b6b?style=for-the-badge&amp;labelColor=123b46" alt="Start the course"></a>
   <a href="https://github.com/HoltropAF/Decoding_AI_course/wiki"><img src="https://img.shields.io/badge/read_the-wiki-0f5b6b?style=for-the-badge&amp;labelColor=123b46" alt="Read the wiki"></a>
+  <a href="https://github.com/HoltropAF/Decoding_AI_course/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/HoltropAF/Decoding_AI_course/check.yml?style=for-the-badge&amp;label=checks&amp;labelColor=123b46" alt="Check status"></a>
 </p>
 
 <p align="center">
-  A course we do together about using AI well in research.<br>
-  From what a token is to what an agent can do, with a team hackathon at the end.
+  A course about using AI well in research, and about questioning what it tells you.<br>
+  From what a token is to what an agent may touch, with a team hackathon at the end.
 </p>
 
-## What you'll do
+<p align="center">
+  <img src="docs/img/readme-mobile-home.png" alt="The dashboard's module cards on a phone: Orientation, Foundations, Using AI safely, Prompting &amp; Context, Skills &amp; Standards and MCP &amp; Data" width="150">
+  <img src="docs/img/readme-mobile-chapter.png" alt="A figure in Module 1 showing how a model scores every possible next token, picks one and repeats" width="150">
+  <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary's entry for Attention: a short definition, a longer explanation and a drawing" width="150">
+  <img src="docs/img/readme-mobile-practice.png" alt="The Module 1 exercise, catch a model guessing: four small checks to run in any chat assistant" width="150">
+  <img src="docs/img/readme-mobile-selfcheck.png" alt="The Module 2 self-check: knowledge questions with hidden answers" width="150">
+</p>
 
-- **Learn the basics.** See where AI can help in research and where it tends to get things wrong.
-- **Give it a better brief.** Add context, ask for clarifying questions, and try planning before building.
-- **Check the answers.** Use the self-checks and mini-experiments to spot problems like invented citations.
-- **Build with your team.** Try skills, data tools and agents, then put them to work in the hackathon.
+## What you'll get out of it
+
+- **Know what it's doing**: what a language model does when you press Enter, and why the same mechanism writes a good summary and an invented reference
+- **Know where your data goes**: four data classes, which tool for which, and what to check in your own account
+- **Ask better**: brief it with context, let it ask you questions first, and test a prompt before you trust it
+- **Check the answers**: every chapter has *Pause and think* questions, a self-check and a small experiment you can run in a chat window
+- **Join the debates**: watermarks and the EU rules, authorship, what journals and funders allow, bias, energy
+- **Read what a tool may reach**: standing instructions, connected data and agents, taught by reading and judging real example files
+- **Look things up fast**: a Dictionary of 145 terms with drawings, a Prompt cookbook, a Timeline and a searchable list of every source
+- **Build something together**: a two-day team hackathon with five tracks, one of them without any coding
 
 ## Start the course
 
-1. Choose **Code → Download ZIP** on GitHub and extract the archive, or clone the repository.
-2. Double-click `course/dashboard.html` to open it in your browser.
-3. Choose **Begin with the orientation**, then work through Modules 1–6. Module 7 is the team hackathon.
+All you need is a browser. There is nothing to install and no account to make.
 
-The dashboard works offline and saves progress in your browser. Each exercise has a no-code route. The [Setup guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Setup-guide) covers Ollama, Claude Code and Marp if you want to try them.
+1. On GitHub, choose **Code → Download ZIP** and extract it (or clone the repository)
+2. Double-click `course/dashboard.html`
+3. Choose **Begin with the orientation**, then follow Modules 1 to 6 in order
 
-> **Privacy first.** Treat pre-publication omics data, patient-derived material and unpublished manuscripts as confidential. Read Part 3 of [Module 1](module_01_foundations/README.md) before using cloud models with lab data and Part 3 of [Module 6](module_06_agents_and_subagents/README.md) before deploying autonomous agents.
+The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. The exercises are short and run in whatever chat assistant you may use for work, or on paper.
 
-<p align="center">
-  <img src="docs/img/readme-mobile-home.png" alt="The mobile dashboard’s module cards, starting with Orientation and Foundations" width="165">
-  <img src="docs/img/readme-mobile-chapter.png" alt="A diagram in Module 1 showing how a model scores and appends the next token" width="165">
-  <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary’s Attention entry, with arcs showing which words the model attends to" width="165">
-  <img src="docs/img/readme-mobile-practice.png" alt="The expanded Plan before you build example in Module 3" width="165">
-</p>
+> **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, and read part 3 of [Module 6](module_06_agents_and_subagents/README.md) before you let an agent near your files.
+
+## The route
+
+| | Module | In one line |
+|---|---|---|
+| 0 | Orientation | What the course is for and how it works |
+| 1 | [Foundations](module_01_foundations/README.md) | What AI is, how a language model writes, why it makes things up |
+| 2 | [Using AI safely](module_02_using_ai_safely/README.md) | Where your data goes, which tool to pick, and the debates |
+| 3 | [Prompting & Context](module_03_prompting_and_context/README.md) | How to ask so you get reliable, checkable answers |
+| 4 | [Skills & Standards](module_04_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
+| 5 | [MCP & Data](module_05_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
+| 6 | [Agents & Subagents](module_06_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
+| 7 | [Hackathon](module_07_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
+
+Each module is a chapter to read (30 to 70 minutes), a short practice, a self-check and a wrap-up. Modules 1 to 6 take about ten hours together.
+
+## How far do you want to take it?
+
+1. **Read it.** Open the dashboard and work through the chapters at your own pace. This is the whole course; nothing else is required.
+2. **Do it together.** Read a chapter at home and meet for a session around its questions. The [facilitator guide](course/facilitator_guide.md) has a plan per module, and every chapter comes with slides.
+3. **Go further.** Optional and clearly marked: run a model on your own laptop, try the example skills, connections and agents in a coding tool, or change the course itself. The wiki's [Optional tools](https://github.com/HoltropAF/Decoding_AI_course/wiki/Optional-tools) page and the [Developer guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Developer-guide) take it from there.
 
 ## Learn more
 
-The [wiki](https://github.com/HoltropAF/Decoding_AI_course/wiki) has a [dashboard walkthrough and troubleshooting](https://github.com/HoltropAF/Decoding_AI_course/wiki/Using-the-course), an [optional setup guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Setup-guide), and a [developer guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Developer-guide) for rebuilding the dashboard. Running a group? Start with the [facilitator guide](course/facilitator_guide.md).
+The [wiki](https://github.com/HoltropAF/Decoding_AI_course/wiki) has the rest: a walk through the dashboard in [Using the course](https://github.com/HoltropAF/Decoding_AI_course/wiki/Using-the-course), everything it holds in [What's inside](https://github.com/HoltropAF/Decoding_AI_course/wiki/What's-inside), and [Troubleshooting](https://github.com/HoltropAF/Decoding_AI_course/wiki/Troubleshooting). What changed in each version is in the [changelog](CHANGELOG.md).
 
-Found a mistake or a broken example? [Open an issue](https://github.com/HoltropAF/Decoding_AI_course/issues) with the module, section and what you saw. Use synthetic data in anything you share.
+Found a mistake or a broken example? [Open an issue](https://github.com/HoltropAF/Decoding_AI_course/issues) with the module, the section and what you saw. Use made-up data in anything you share.
 
 ## Credit and sources
 
 I put Decoding AI together with AI assistance, drawing on published sources and practical experience. Feel free to work through the course, share the link, or use it to guide a group session. If you do, please credit **Decoding AI, compiled by HoltropAF** and link back to the [course repository](https://github.com/HoltropAF/Decoding_AI_course).
 
-When you use material from a [cited source](course/references.md), credit the source directly and follow its reuse terms. The course was reviewed and may still contain errors.
+When you use material from a [cited source](course/references.md), credit the source directly and follow its reuse terms. The course has been checked against its sources (the latest full pass is in [`audit/`](audit/README.md)) and it will still contain mistakes: AI tools change faster than any course can.
+
+---
+
+<p align="center">
+  Built by <a href="https://github.com/HoltropAF">HoltropAF</a> as one offline HTML file, with Markdown, Python and a lot of coffee.
+</p>
+
+## Maintainer quickstart
+
+[How changes are made, checked and released](CONTRIBUTING.md)

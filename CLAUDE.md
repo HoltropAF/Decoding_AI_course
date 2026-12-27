@@ -12,8 +12,13 @@ prompting. Seven modules (six chapters and a team hackathon) plus an orientation
   `CONTRIBUTING.md`.
 - Course text follows `course/chapter_recipe.md`: running prose like a
   textbook chapter by a colleague, no paragraphs opening with a bold label,
-  few bullet lists, one "In short" box per main part. Every exercise has a
-  no-code version.
+  few bullet lists, one "In short" box per main part. Every exercise is a
+  short practice that needs nothing installed (a chat assistant or paper),
+  with at most one optional "Going further" paragraph.
+- Run `python -m unittest discover -s course/tests` before committing.
+- A module's `id` in `course/build_dashboard.py` is a storage key, not its
+  number; never change an existing id (see `DECISIONS.md`).
+- The wiki is written in `docs/wiki/`.
 - New use-case tips go in an `> **In practice: <title>.**` box: the
   situation, what to do, what to check.
 - After changing course content, rebuild with

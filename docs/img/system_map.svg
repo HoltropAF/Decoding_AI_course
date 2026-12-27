@@ -34,7 +34,7 @@
     <text x="34" y="211" font-size="16" font-weight="700">Slides, exercises, examples and releases</text>
     <g font-size="15">
       <text x="34" y="239">Slide Markdown → Marp → PDF or PowerPoint</text>
-      <text x="34" y="263">Python exercises → local Ollama model</text>
+      <text x="34" y="263">Optional scripts → local Ollama model</text>
       <text x="34" y="287">Skills, agents and the sample MCP config → Claude Code</text>
       <text x="34" y="311">development → release pull request → main</text>
     </g>

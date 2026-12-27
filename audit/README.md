@@ -1,5 +1,44 @@
 # Audit of Decoding AI v1.0 (27 December 2026)
 
+> **Status after the fix round (same day).** The findings below were made
+> on version 1.0 (`main`). They were then re-checked against the newer
+> `development` branch and fixed there, together with a first check of the
+> four newer reading pages. What was done per finding, and what was hedged
+> because it could not be confirmed, is in [`fixes/`](fixes/). The module
+> numbers in `details/` and in this summary are the old ones (version 1.0);
+> `fixes/` file names use the new ones.
+>
+> | Audit file | Findings | Fixed | No longer applies | Left, with reason |
+> |---|---|---|---|---|
+> | Module 1 (now Modules 1 and 2) | 22 | 20 | 1 | 1 |
+> | Module 2 (now Module 3) | 20 | 16 | 4 | 0 |
+> | Modules 3–4 (now 4–5) | 30 | 29 | 0 | 1 |
+> | Modules 5–6 (now 6–7) | 27 | 27 | 0 | 0 |
+> | Course resources | 33 | 31 | 1 | 1 |
+> | Newer reading pages (not in the first audit) | 33 | 33 | 0 | 0 |
+>
+> **Still open**
+> - Nothing that needs a live model or service has been run for real: the
+>   two scripts in `course/local_models/`, `local_agent.py`, and the
+>   Module 5 look-up server (reactome.org was unreachable) were tested
+>   against stand-ins. Run each once on a real machine.
+> - Several facts could only be confirmed through search summaries, because
+>   the original pages could not be opened from the audit environment.
+>   They are hedged and dated in the text and listed under "Still
+>   uncertain" in each file in `fixes/`. The journal and funder policies
+>   and the EU AI Act dates deserve a look at the original pages.
+> - External links were not tested for dead links.
+> - Three figures still show older wording that the text now explains:
+>   `figures/tokens.svg` (pre-2020 lipid shorthand),
+>   `figures/context_layers.svg` and `figures/enforcement_layers.svg`.
+> - The Dictionary has two terms no chapter uses ("context engineering",
+>   "DPO").
+> - The *Limits & workarounds* page's "view file" link points at a file
+>   that doesn't exist (the page is generated from Module 3).
+> - Module 3's chapter is about 13,000 words, twice the recipe's target.
+> - The institution-level decisions in `docs/course_review.md` (approved
+>   tools, data rules confirmed by a data steward) are unchanged.
+
 A full pass over the course: does the code run, does the dashboard work, do
 the facts match current sources, and do the files agree with each other.
 This page is the summary. Every finding, with the exact line, the evidence

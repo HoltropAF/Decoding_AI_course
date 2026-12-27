@@ -73,16 +73,16 @@ skim. Ask the room which of the five they care about most.
 
 ## The route
 
-| # | Module | You leave with |
-|---|--------|----------------|
-| 1 | Foundations | A picture of how an LLM works, and why it makes things up |
-| 2 | Using AI safely | A data-classification habit; a view on the debates |
-| 3 | Prompting & Context | A prompt you can explain, test and reuse |
-| 4 | Making it reliable | The habit of testing an answer before you rely on it |
-| 5 | Skills & Standards | Standing instructions for your own work |
-| 6 | MCP & Data | Knowing what a connected tool can reach |
-| 7 | Agents & Subagents | Being able to review what an agent may do, and did |
-| 8 | Hackathon | A team project with an honest evaluation |
+| Part | # | Module | You leave with |
+|------|---|--------|----------------|
+| 1 · Understand | 1 | Foundations | A picture of how an LLM works, and why it makes things up |
+|  | 2 | Using AI safely | A data-classification habit; a view on the debates |
+| 2 · Use it well | 3 | Prompting & Context | A prompt you can explain, test and reuse |
+|  | 4 | Making it reliable | The habit of testing an answer before you rely on it |
+| 3 · Go further | 5 | Skills & Standards | Standing instructions for your own work |
+|  | 6 | MCP & Data | Knowing what a connected tool can reach |
+|  | 7 | Agents & Subagents | Being able to review what an agent may do, and did |
+| Team event | 8 | Hackathon | A team project with an honest evaluation |
 
 Modules 1–7: 1–2 h each on your own, or read the chapter at home and
 meet for a 2-hour group session. Module 8: teams of 2–4.

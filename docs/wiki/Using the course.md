@@ -4,7 +4,7 @@ This page walks through the dashboard: finding your way, reading a chapter, doin
 
 <img src="images/home.png" align="right" hspace="14" width="430" alt="The dashboard's start page: 1 marks the Begin with the orientation button, 2 the search field in the sidebar, 3 the Dictionary link">
 
-Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button next to it brings you back to the first module you haven't finished. The cards under **The modules** show the whole route, with the time each one takes.
+Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button next to it brings you back to the first module you haven't finished. The cards under **The modules** show the whole route in three parts (understand it, use it well, go further), with the time each module takes.
 
 The sidebar on the left is always there. Its search field (**2**) looks through every chapter, the extra reading, the references and the Dictionary at once. Under the modules you find the **Dictionary** (**3**), **Extra reading**, **Deep dives**, **My notes**, the **About** page and the **References**. On a phone the sidebar sits behind the **Menu** button.
 

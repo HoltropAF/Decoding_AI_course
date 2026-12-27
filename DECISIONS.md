@@ -3,6 +3,15 @@
 Why the course is the way it is. Newest first; one entry per choice, with
 the reason.
 
+## 2026-12-27 · Three parts
+
+Understand it (Modules 1–2), Use it well (3–4), Go further (5–7), then the
+team event.
+**Why:** from Module 5 on, the course leaves the chat window for
+instruction files, connected data and agents. For someone new to AI that
+is a different course. The parts say so: after Part 2 you have finished
+something whole, and Part 3 is there to know what exists.
+
 ## 2026-12-27 · Module ids are not module numbers
 
 Modules 1 and 3 were each split in two, so the course has eight modules.

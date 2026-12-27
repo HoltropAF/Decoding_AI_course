@@ -28,13 +28,21 @@ and a chat assistant are all you need. Nothing has to be installed.
 ## The route
 
 ```
-Orientation ─► M1 Foundations ─► M2 Using AI safely ─► M3 Prompting & Context
-                                                                          │
-     M6 MCP & Data ◄─ M5 Skills & Standards ◄─ M4 Making it reliable ◄────┘
-          │
-          └─► M7 Agents & Subagents ─► M8 Hackathon (teams)
+Orientation
+   │
+   ├─ Part 1 · Understand it    M1 Foundations ─► M2 Using AI safely
+   │
+   ├─ Part 2 · Use it well      M3 Prompting & Context ─► M4 Making it reliable
+   │
+   ├─ Part 3 · Go further       M5 Skills & Standards ─► M6 MCP & Data ─► M7 Agents & Subagents
+   │
+   └─ Team event                M8 Hackathon
 ```
 
+- **Parts 1 and 2** are the core: after Module 4 a newcomer knows how AI
+  works, what is safe, how to ask and how to check. **Part 3** shows what
+  is possible beyond a chat window. The parts are defined in `PARTS` in
+  `build_dashboard.py`.
 - **Modules 1–7** can be done alone (between one and two hours each) or in
   group sessions of ~2 hours after reading the chapter at
   home. Group sessions are recommended: the experiments and critical

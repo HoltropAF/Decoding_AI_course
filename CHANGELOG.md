@@ -24,6 +24,10 @@ This will be version 2.0.0: the modules are renumbered.
   self-check experiments work the same way. Running a model yourself is
   described only on the *Local models, one step further* page, and the two
   scripts moved to `course/local_models/`.
+- **The modules come in three parts**, shown on the start page and in the
+  menu: Part 1, *Understand it* (Modules 1 and 2); Part 2, *Use it well*
+  (3 and 4); Part 3, *Go further* (5 to 7); then the hackathon. Parts 1 and
+  2 are a complete course for someone new to AI.
 - Module 2's tool-by-tool comparison (ChatGPT, Claude, Copilot, Gemini and
   the specialists) moved to a new Extra reading page, *Which tool for
   which job?*, so the part that ages fastest is updated in one place. The

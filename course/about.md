@@ -93,9 +93,11 @@ use (see the AI log in part 2).
 
 ### The route
 
-Start with the Orientation, then do Modules 1 to 7 in order. Modules 1 to
-4 are the heart of the course; Modules 5 to 7 show how to get more out of
-the tools, with technical parts you can skim. Brand new to AI? Module 1
+Start with the Orientation, then do Modules 1 to 7 in order. They come in
+three parts. Part 1, *Understand it* (Modules 1 and 2), and Part 2, *Use
+it well* (Modules 3 and 4), are the heart of the course. Part 3, *Go
+further* (Modules 5 to 7), shows what is possible beyond a chat window,
+with technical parts you can skim. Brand new to AI? Module 1
 opens with the foundations, all the words in plain language. Do the
 modules alone or in group sessions of about two hours (more fun, and you
 can compare results); one module every week or two is a comfortable pace.

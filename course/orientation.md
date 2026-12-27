@@ -9,13 +9,16 @@ together. Not to turn anyone into an AI developer, but so that all of us can
 they're good and bad at, join the conversations about them with more than a
 gut feeling, and get better at asking them for what we actually need.
 
-The route is simple. **Module 1** explains what AI is and how it works. **Module 2** is about using it safely: which
-tools there are, which of our data may go where, what you can use it for,
-and the big debates around it. **Modules 3 and 4** are about prompting: how to ask
-so you get reliable, checkable answers. **Modules 5 to 7** show how to get
-more out of the tools: making them follow your rules, letting them look
-things up, and letting them do small jobs for you. They have technical parts
-that you're welcome to skim. **Module 8** is a two-day hackathon in small
+The route has three parts. In **Part 1, Understand it**, Module 1 explains
+what AI is and how it works, and Module 2 is about using it safely: which
+of our data may go where, which tool to pick, and the big debates around
+it. In **Part 2, Use it well**, Modules 3 and 4 are about prompting: how to
+ask, and how to check what comes back. If you are new to AI, those four
+modules are the course; you can stop there and know what you're doing.
+**Part 3, Go further**, Modules 5 to 7, shows what is possible beyond a
+chat window: making tools follow your rules, letting them look things up,
+and letting them do small jobs for you. Read it to know what exists; it has
+technical parts that you're welcome to skim. **Module 8** is a two-day hackathon in small
 teams, where we put it all together, with a track that needs no programming
 at all. A comfortable pace is one module every week or two, alone or in a
 small group session; groups are more fun, because you can both compare your

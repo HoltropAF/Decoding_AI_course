@@ -180,6 +180,16 @@ MODULES = [
     },
 ]
 
+# The route in three parts. A part groups modules on the start page and in the menu;
+# it changes nothing about ids, numbers or saved progress.
+PARTS = [
+    {"id": "start", "label": "Start here", "modules": ["m0"]},
+    {"id": "p1", "label": "Part 1 · Understand it", "blurb": "What AI is, how it works, and what is safe to do with it.", "modules": ["m1", "m1b"]},
+    {"id": "p2", "label": "Part 2 · Use it well", "blurb": "How to ask, and how to check what comes back.", "modules": ["m2", "m2b"]},
+    {"id": "p3", "label": "Part 3 · Go further", "blurb": "Standing instructions, connected data and agents: what is possible beyond a chat window.", "modules": ["m3", "m4", "m5"]},
+    {"id": "close", "label": "Team event", "modules": ["m6"]},
+]
+
 RESOURCES = [
     ("about", "About this course", "course/about.md", "What the course is and who made it, how to use it, and where its limits are."),
     ("references", "References", "course/references.md", "All papers, policies and sources behind the course, searchable."),
@@ -628,7 +638,7 @@ def main() -> None:
                  for e in dictionary if e.get("fig")}
     data = {"version": VERSION, "modules": modules, "resources": resources, "step_contract": STEP_CONTRACT,
             "dictionary": dictionary, "dictionary_path": "course/glossary.md", "dict_figs": dict_figs,
-            "contact": CONTACT_EMAIL, "legacy_ticks": json.loads(read("course/legacy_checklist_ticks.json"))}
+            "contact": CONTACT_EMAIL, "legacy_ticks": json.loads(read("course/legacy_checklist_ticks.json")), "parts": PARTS}
 
     template = TEMPLATE.read_text(encoding="utf-8")
     for placeholder in (PLACEHOLDER, *INLINE_SCRIPTS):

@@ -16,7 +16,7 @@ This wiki has three parts.
 
 **Do I need to write code?** No. Where a chapter shows code or a configuration file, you read it and judge it; you never have to run it.
 
-**How long does it take?** About eleven hours for Modules 1 to 7, an hour or two each. The hackathon is a two-day team event.
+**How long does it take?** About eleven hours for Modules 1 to 7, an hour or two each. Parts 1 and 2 (Modules 1 to 4) are the core and take about six. The hackathon is a two-day team event.
 
 **Where are my notes and progress saved?** In the browser you open the dashboard with, on your own computer. Nothing is sent anywhere. [[Using the course]] shows how to take them to another computer.
 

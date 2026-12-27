@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/readme-mobile-home.png" alt="The dashboard's module cards on a phone: Orientation, Foundations, Using AI safely, Prompting &amp; Context, Making it reliable and Skills &amp; Standards" width="150">
+  <img src="docs/img/readme-mobile-home.png" alt="The dashboard on a phone: the module cards grouped in parts, with Orientation under Start here, then Part 1, Understand it, and Part 2, Use it well" width="150">
   <img src="docs/img/readme-mobile-chapter.png" alt="A figure in Module 1 showing how a model scores every possible next token, picks one and repeats" width="150">
   <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary's entry for Attention: a short definition, a longer explanation and a drawing" width="150">
   <img src="docs/img/readme-mobile-practice.png" alt="The Module 1 exercise, catch a model guessing: four small checks to run in any chat assistant" width="150">
@@ -51,22 +51,28 @@ The dashboard works offline, contacts no other website, and keeps your progress 
 | | Module | In one line |
 |---|---|---|
 | 0 | Orientation | What the course is for and how it works |
+| | **Part 1 · Understand it** | |
 | 1 | [Foundations](module_01_foundations/README.md) | What AI is, how a language model writes, why it makes things up |
 | 2 | [Using AI safely](module_02_using_ai_safely/README.md) | Where your data goes, which tool to pick, and the debates |
+| | **Part 2 · Use it well** | |
 | 3 | [Prompting & Context](module_03_prompting_and_context/README.md) | What goes into a good prompt, and how to give it the right context |
 | 4 | [Making it reliable](module_04_making_it_reliable/README.md) | Testing a prompt, keeping answers honest, and working around the limits |
+| | **Part 3 · Go further** | |
 | 5 | [Skills & Standards](module_05_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
 | 6 | [MCP & Data](module_06_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
 | 7 | [Agents & Subagents](module_07_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
+| | **Team event** | |
 | 8 | [Hackathon](module_08_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
 
 Each module is a chapter to read (30 to 70 minutes), a short practice, a self-check and a wrap-up. Modules 1 to 7 take about eleven hours together.
+
+New to AI? Parts 1 and 2 are a complete course of about six hours: after Module 4 you know how it works, what is safe, how to ask and how to check. Part 3 shows what is possible beyond a chat window, and you can read it just to know what exists.
 
 ## How far do you want to take it?
 
 1. **Read it.** Open the dashboard and work through the chapters at your own pace. This is the whole course; nothing else is required.
 2. **Do it together.** Read a chapter at home and meet for a session around its questions. The [facilitator guide](course/facilitator_guide.md) has a plan per module, and every chapter comes with slides.
-3. **Go further.** Optional and clearly marked: run a model on your own laptop, try the example skills, connections and agents in a coding tool, or change the course itself. The wiki's [Optional tools](https://github.com/HoltropAF/Decoding_AI_course/wiki/Optional-tools) page and the [Developer guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Developer-guide) take it from there.
+3. **Tinker.** Optional and clearly marked: run a model on your own laptop, try the example skills, connections and agents in a coding tool, or change the course itself. The wiki's [Optional tools](https://github.com/HoltropAF/Decoding_AI_course/wiki/Optional-tools) page and the [Developer guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Developer-guide) take it from there.
 
 ## Learn more
 

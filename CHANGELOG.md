@@ -24,6 +24,10 @@ This will be version 2.0.0: the modules are renumbered.
   self-check experiments work the same way. Running a model yourself is
   described only on the *Local models, one step further* page, and the two
   scripts moved to `course/local_models/`.
+- Module 2's tool-by-tool comparison (ChatGPT, Claude, Copilot, Gemini and
+  the specialists) moved to a new Extra reading page, *Which tool for
+  which job?*, so the part that ages fastest is updated in one place. The
+  chapter keeps how to choose: first the data, then the task.
 - Honest time estimates: Modules 1 to 7 take about eleven hours together.
 - The facilitator guide centres on discussion and the critical questions.
 - The README follows the layout of my other projects, with new

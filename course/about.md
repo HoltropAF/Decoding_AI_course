@@ -226,7 +226,7 @@ text and the date, and notes the change on the
 
 | What | Where | Last checked | Recheck |
 |------|-------|--------------|---------|
-| The tools: what each is good at, account types, privacy terms | Module 2, *Which tool should I use?* | 8 October 2026 | Every 6 months |
+| The tools: what each is good at, account types, privacy terms | Extra reading, *Which tool for which job?* | 8 October 2026 (three notes re-checked 27 December 2026) | Every 6 months |
 | Account types, retention and zero data retention | Module 2, *Where does my data go?* | 8 October 2026 | Every 6 months |
 | Watermarks, provenance labels and the EU AI Act | Module 2, *Can you tell what AI made?* | 27 December 2026 | Every 6 months, and after new EU guidance |
 | The dates of the EU AI Act (including the 2026 "AI Omnibus" amendment) | Module 2, Timeline, Dictionary, References | 27 December 2026 | After any new EU amendment or guidance |

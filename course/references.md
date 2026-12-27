@@ -213,7 +213,7 @@ law-firm summaries below explain it.
 - BleepingComputer: [How Anthropic plans to watermark Claude's AI-generated text](https://www.bleepingcomputer.com/news/artificial-intelligence/how-anthropic-plans-to-watermark-claudes-ai-generated-text/)
 - Maginative: [Meta releases Video Seal](https://www.maginative.com/article/meta-releases-video-seal-an-open-source-watermarking-tool-for-ai-video/); The Decoder: [Meta's "Imagined with AI" labels](https://the-decoder.com/meta-introduces-imagined-with-ai-labels-for-ai-generated-content-on-its-social-media-platforms/)
 
-## Module 2 · Which tool should I use?
+## Extra reading · Which tool for which job?
 
 ### Current sources: the AI tools (checked 8 October 2026)
 

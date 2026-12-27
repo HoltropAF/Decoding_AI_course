@@ -367,7 +367,7 @@ Extra reading page [AI built for biology](../course/ai_built_for_biology.md).
 > - AI is a family: rule-based AI and machine learning, and within machine learning, classic methods and deep learning.
 > - Some AI *predicts* a label or a number; some *generates* new content. LLMs are the generative models for text.
 > - AlphaFold is deep learning trained on protein structures: not an LLM, but it shares the attention idea.
-> - ChatGPT, Claude, Gemini and Llama are all LLMs; Module 2 (*Which tool should I use?*) explains how they differ.
+> - ChatGPT, Claude, Gemini and Llama are all LLMs; the Extra reading page *Which tool for which job?* explains how they differ.
 
 ## 2. How does it work?
 

@@ -183,6 +183,7 @@ MODULES = [
 RESOURCES = [
     ("about", "About this course", "course/about.md", "What the course is and who made it, how to use it, and where its limits are."),
     ("references", "References", "course/references.md", "All papers, policies and sources behind the course, searchable."),
+    ("tools", "Which tool for which job?", "course/which_tool.md", "ChatGPT, Claude, Copilot, Gemini and the specialists: what each is good at and what to watch out for."),
     ("cookbook", "Prompt cookbook", "course/templates/prompt_cookbook.md", "The prompts from the course you'll use again and again, ready to copy into your own file."),
     ("inside", "Inside the model", "course/inside_the_model.md", "What researchers find when they look inside a model, and why its explanations of its own reasoning aren't a readout."),
     ("biology", "AI built for biology", "course/ai_built_for_biology.md", "Protein and single-cell language models, AI for spectra and antigens, and how to read the next \"foundation model\" paper."),

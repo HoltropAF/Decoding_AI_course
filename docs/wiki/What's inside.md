@@ -59,6 +59,7 @@ Type in the search field, filter by topic, or browse the whole list as cards. In
 Pages to come back to, during the course and long after it.
 
 - **Prompt cookbook:** about twenty prompts from the course, arranged by situation ("I have a pile of papers to get through"). Pick the situation, copy the prompt, fill in the parts in angle brackets, and save it as your own file.
+- **Which tool for which job?** ChatGPT, Claude, Copilot, Gemini and the specialists: what each is good at and what to watch out for.
 - **Limits & workarounds:** the weak spots every AI tool shares, how you notice each one, and what to do instead.
 - **AI built for biology:** protein and single-cell language models, AI for spectra and antigens, and how to read the next "foundation model" paper.
 - **AI in papers, grants and review:** what journals and funders allow, and the habits that keep you on the right side.

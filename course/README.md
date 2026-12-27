@@ -20,7 +20,7 @@ and a chat assistant are all you need. Nothing has to be installed.
 | `chapter_recipe.md` | How a chapter and its exercise are built; follow it when editing or adding a module |
 | `glossary.md`, `glossary_details.md` | Definitions of all terms used in the course, and the longer explanation, example and "see also" for each (the Dictionary) |
 | `timeline.md` | The history stories from all modules in one line, each with a source |
-| `inside_the_model.md`, `ai_built_for_biology.md`, `ai_in_papers_and_grants.md`, `local_models_further.md` | Extra reading pages: optional, for those who want to go deeper |
+| `which_tool.md`, `inside_the_model.md`, `ai_built_for_biology.md`, `ai_in_papers_and_grants.md`, `local_models_further.md` | Extra reading pages: optional, for those who want to go deeper |
 | `references.md` | All papers, policies and sources behind the course (the References page in the dashboard) |
 | `templates/ai_use_log.md` | Record AI use in your own projects; includes a draft disclosure statement |
 | `templates/ai_output_verification_checklist.md` | Check AI output before treating it as a result |

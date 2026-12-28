@@ -93,6 +93,9 @@ __MARKED__</script>
   .fc-pile.n3 { box-shadow: 4px 4px 0 -1px var(--surface-2), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--surface-2), 8px 8px 0 0 var(--line); }
   .fc-pile.done strong { color: var(--good); }
   .fc-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .fc-again { margin-left: 14px; }
+  .prose details.more { margin: 6px 0 0; }
+  .prose details.more > summary { cursor: pointer; color: var(--teal); font-weight: 600; }
   .fc-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 700px) { .fc-row { grid-template-columns: 1fr 1fr; } .fc-card { grid-column: 1 / -1; grid-row: 1; min-height: 180px; } .fc-pile { grid-auto-flow: column; gap: 8px; padding: 6px; } .fc-pile.n2, .fc-pile.n3 { box-shadow: none; } }
 
@@ -1415,8 +1418,9 @@ __MARKDOWN_VIEW__
         var answer = el("div", { class: "fc-a" });
         Array.prototype.slice.call(n.childNodes).forEach(function (c) { if (c.tagName !== "SUMMARY") answer.appendChild(c); });
         var question = el("div", { class: "fc-q" });
-        question.innerHTML = q.innerHTML.replace(/^\s*<strong>\s*\d+\.\s*/, "<strong>");
-        cards.push({ q: question, a: answer, qNode: q, aNode: n });
+        var claim = /^\s*<strong>\s*True or not\?\s*/.test(q.innerHTML);
+        question.innerHTML = q.innerHTML.replace(/^\s*<strong>\s*(?:\d+\.|True or not\?)\s*/, "<strong>");
+        cards.push({ q: question, a: answer, qNode: q, aNode: n, claim: claim });
       } else if (!lead && n.tagName === "P" && !(nodes[i + 1] && nodes[i + 1].tagName === "DETAILS")) lead = n;
     });
     if (cards.length < 2) return;
@@ -1429,6 +1433,7 @@ __MARKDOWN_VIEW__
     var prev = el("button", { type: "button", class: "btn", text: "\u2190 Previous" });
     var flip = el("button", { type: "button", class: "btn primary" });
     var next = el("button", { type: "button", class: "btn" });
+    var again = el("button", { type: "button", class: "btn fc-again", text: "\u21ba Start over" });
     var status = el("span", { class: "fc-status", role: "status", "aria-live": "polite" });
     function pile(elm, n, label) {
       elm.textContent = "";
@@ -1444,16 +1449,19 @@ __MARKDOWN_VIEW__
         face.appendChild(el("div", { class: "fc-q" }, [el("strong", { text: "That was the last card." })]));
         face.appendChild(el("p", { class: "fc-hint", text: "Any you got wrong are the parts of the chapter to read again." }));
       } else {
-        side.textContent = flipped ? "Answer" : "Question";
+        side.textContent = flipped ? (cards[at].claim ? "A better way to see it" : "Answer") : (cards[at].claim ? "True or not?" : "Question");
         count.textContent = (at + 1) + " of " + cards.length;
         face.appendChild(flipped ? cards[at].a : cards[at].q);
-        if (!flipped) face.appendChild(el("p", { class: "fc-hint", text: "Say your answer, then turn the card." }));
+        if (!flipped) face.appendChild(el("p", { class: "fc-hint", text: cards[at].claim ? "People often say this. Decide, then turn the card." : "Say your answer, then turn the card." }));
       }
       card.classList.toggle("back", flipped && !finished);
       card.disabled = finished;
       pile(todo, Math.max(0, cards.length - at - (finished ? 0 : 1)), "to go");
       pile(done, Math.min(at, cards.length), "done");
-      flip.textContent = finished ? "Start again" : (flipped ? "Show the question" : "Turn the card");
+      flip.textContent = flipped ? "Show the question" : "Turn the card";
+      flip.style.display = finished ? "none" : "";
+      again.disabled = at === 0 && !flipped;
+      again.classList.toggle("primary", finished);
       next.textContent = at >= cards.length - 1 ? "Finish \u2192" : "Next card \u2192";
       next.style.display = finished ? "none" : "";
       prev.disabled = at === 0;
@@ -1465,14 +1473,15 @@ __MARKDOWN_VIEW__
       card.classList.add("turning");
       setTimeout(function () { change(); paint(); card.classList.remove("turning"); }, 130);
     }
-    function doFlip() { if (at >= cards.length) turn(function () { at = 0; flipped = false; }); else turn(function () { flipped = !flipped; }); }
+    function doFlip() { if (at < cards.length) turn(function () { flipped = !flipped; }); }
+    again.addEventListener("click", function () { turn(function () { at = 0; flipped = false; }); });
     card.addEventListener("click", doFlip);
     flip.addEventListener("click", doFlip);
     next.addEventListener("click", function () { turn(function () { at = Math.min(cards.length, at + 1); flipped = false; }); });
     prev.addEventListener("click", function () { turn(function () { at = Math.max(0, at - 1); flipped = false; }); });
     var deck = el("div", { class: "fc-deck" }, [
       el("div", { class: "fc-row" }, [todo, card, done]),
-      el("div", { class: "fc-bar" }, [prev, flip, next]),
+      el("div", { class: "fc-bar" }, [prev, flip, next, again]),
       status
     ]);
     deck.addEventListener("keydown", function (e) {

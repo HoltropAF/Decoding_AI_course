@@ -433,45 +433,67 @@ def examples_page(d: str, cfg: dict) -> dict:
     return {"title": cfg.get("materials_label", "Examples"), "path": f"{d}/README.md", "md": md, "parts": True}
 
 
-def self_check_page(text: str) -> str:
-    """The self-check as one page that talks the reader through it.
-
-    The source file keeps its six '## ' sections, because the build reads objectives, the
-    experiment question and the "Done when" items from them by name. On screen they become
-    three groups, without a toggle per section; "Done when" is shown in the Wrap-up step only.
-    """
+def self_check_parts(text: str) -> dict | None:
+    """The named sections of a self-check file, or None when it is not a standard one."""
     sections = dict((title.split(":")[0].strip().lower(), (title, body.strip())) for title, body in h2_sections(text))
-    needed = ("learning objectives", "knowledge check", "critical questions")
-    if any(name not in sections for name in needed):
+    if any(name not in sections for name in ("knowledge check", "critical questions")):
+        return None
+    return sections
+
+
+def _section_body(sections: dict, name: str) -> str:
+    part = re.sub(r"\n-{3,}\s*$", "", sections[name][1]).strip()
+    return re.sub(r"(?m)^(#{3,5}) ", lambda m: "#" + m.group(1) + " ", part)   # one level down
+
+
+def self_check_page(text: str) -> str:
+    """The self-check on screen: a deck of cards and a short list of questions to talk over.
+
+    The source file keeps its named '## ' sections, because the build reads objectives, the
+    experiment question and the "Done when" items from them. On screen the knowledge check and
+    the misconceptions become one deck of flashcards (the dashboard turns each bold question
+    with its <details> answer into a card), followed by the critical questions. The objectives
+    are covered by the Wrap-up list, and the mini-experiment is shown in the Try it step.
+    """
+    sections = self_check_parts(text)
+    if sections is None:
         return text
-    lines = text.splitlines()
-    first = next((i for i, line in enumerate(lines) if line.startswith("## ")), len(lines))
-    intro = re.sub(r"\n-{3,}\s*$", "", "\n".join(lines[:first]).rstrip())
-    intro = re.sub(r"(?m)^# .*$", "# Self-check", intro, count=1)
-
-    def body(name: str) -> str:
-        part = re.sub(r"\n-{3,}\s*$", "", sections[name][1]).strip()
-        return re.sub(r"(?m)^(#{3,5}) ", lambda m: "#" + m.group(1) + " ", part)   # one level down
-
-    out = [intro, "",
-           "### First: what should have stuck", "",
-           "Before any questions, this is what the chapter was trying to leave you with. Read the list and be honest with yourself: could you explain each point to a colleague over coffee?", "",
-           body("learning objectives"), ""]
+    cards = _section_body(sections, "knowledge check")
+    first_question = re.search(r"(?m)^\*\*\d+\.", cards)
+    if first_question:                               # drop the section's own lead-in
+        cards = cards[first_question.start():]
+    extra = []
     if "common misconceptions" in sections:
-        out += ["And these are the ideas people most often walk away with instead. If one of them still sounds right to you, that is the part of the chapter to read again.", "",
-                body("common misconceptions"), ""]
-    out += ["### Then: check yourself", "", body("knowledge check"), "",
-            "### Last: talk about it, or try it", ""]
-    questions = body("critical questions")
-    if re.match(r"\d+\. ", questions):   # no lead-in of its own
-        out += ["These questions have no single right answer. They work best with a colleague, or at the start of a group session.", ""]
-    out += [questions, ""]
-    if "mini-experiment" in sections:
-        title = sections["mini-experiment"][0]
-        label = title.split(":", 1)[1].strip() if ":" in title else ""
-        out += ["#### If you like to measure things" + (": " + label if label else ""), "", body("mini-experiment"), ""]
-    out += ["---", "", "That's all. The **Wrap-up** step has the short list of what you can now explain; tick what holds."]
+        for row in sections["common misconceptions"][1].splitlines():
+            cells = [c.strip() for c in row.strip().strip("|").split("|")]
+            if len(cells) < 2 or set(cells[0]) <= set("-: ") or cells[0].lower() == "misconception":
+                continue
+            claim = cells[0].strip('"\u201c\u201d')
+            extra.append(f"**True or not? \u201c{claim}\u201d**\n\n<details><summary>Answer</summary>\n\n{cells[1]}\n</details>")
+    questions = _section_body(sections, "critical questions")
+    numbered = re.split(r"(?m)^(?=\d+\. )", questions)
+    lead, items = numbered[0].strip(), numbered[1:]
+    shown, rest = "".join(items[:3]).rstrip(), "".join(items[3:]).rstrip()
+    out = ["# Self-check", "",
+           "Nothing is graded. Go through the cards; any you get wrong point to the part of the chapter worth reading again.", "",
+           "### Check yourself", "", cards, "", *sum(([card, ""] for card in extra), []),
+           "### To talk over", "",
+           lead or "These have no single right answer. Pick one and talk it through with a colleague.", "",
+           shown, ""]
+    if rest:
+        out += ["<details class=\"more\"><summary>More questions</summary>", "", rest, "", "</details>", ""]
     return "\n".join(out) + "\n"
+
+
+def measure_page(text: str) -> str | None:
+    """The mini-experiment as its own page in the Try it step."""
+    sections = self_check_parts(text)
+    if sections is None or "mini-experiment" not in sections:
+        return None
+    title = sections["mini-experiment"][0]
+    label = title.split(":", 1)[1].strip() if ":" in title else ""
+    heading = "# Measure it" + (": " + label if label else "")
+    return heading + "\n\n" + _section_body(sections, "mini-experiment") + "\n"
 
 
 def build_module(cfg: dict) -> dict:
@@ -513,6 +535,9 @@ def build_module(cfg: dict) -> dict:
         parts = []
         if ex:
             parts.append(doc(f"{d}/README.md", "Try it", text=ex))
+        measure = measure_page(read(f"{d}/self_check.md"))
+        if measure:
+            parts.append(doc(f"{d}/self_check.md", "Measure it (optional)", text=measure))
         for f in cfg["exercise_files"]:
             parts.append(doc(f"{d}/{f}", Path(f).name))
         # The route key stays "exercise" so saved links and progress keep working.

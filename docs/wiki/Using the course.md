@@ -53,11 +53,11 @@ Some end with a **Going further** paragraph. That part is optional and usually n
 
 ## Checking what stuck
 
-<img src="images/selfcheck.png" align="right" hspace="14" width="400" alt="The Self-check step of Module 1: what should have stuck, followed by a deck of flashcards">
+<img src="images/selfcheck.png" align="right" hspace="14" width="400" alt="The Self-check step of Module 1: a flashcard with a question, the piles to go and done, and questions to talk over below it">
 
-**Self-check** is one page that walks you through three things. First, what should have stuck: what you should now be able to explain, and the ideas people most often leave with instead. Then a deck of flashcards: one question at a time, turn the card to see the answer, and move on to the next, with the pile still to go on the left and the pile you have done on the right. Last, questions to talk over with a colleague. Nothing is graded.
+**Self-check** is a deck of flashcards and a short list of questions. Each card shows a question, or a statement people often make ("True or not?"). Say your answer, turn the card, and move on to the next; the pile still to go is on the left, the pile you have done on the right, and **Start over** puts them all back. Under the deck are a few questions **to talk over** with a colleague. Nothing is graded.
 
-The mini-experiment is optional, for people who like to measure things. It offers something small to count, such as how many of five references a chat assistant gives you really exist, and a table to fill in if you want. Even if you only read it, it shows the habit the course is after: measuring a tool before trusting it.
+Each chapter also has something to measure, for people who like numbers: how many of ten references a chat assistant gives you really exist, for example. That sits in the **Try it** step, on the second tab, **Measure it (optional)**.
 
 <br clear="all">
 

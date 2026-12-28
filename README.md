@@ -1,4 +1,4 @@
-# Decoding AI · v3.0.0
+# Decoding AI · v2.2.3
 
 <p align="center">
   <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">
@@ -39,11 +39,11 @@
 
 All you need is a browser. There is nothing to install and no account to make.
 
-1. Download `dashboard.html` from the [latest release](https://github.com/HoltropAF/Decoding_AI_course/releases/latest), under **Assets**
-2. Double-click the file
+1. On GitHub, choose **Code → Download ZIP** and extract it (or clone the repository)
+2. Double-click `course/dashboard.html`
 3. Choose **Begin with the orientation**, then read Modules 1 to 10 in order
 
-The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. That one file is the whole course; the example files and optional scripts the chapters mention are in the repository (**Code → Download ZIP**). Reading is the course. Each chapter ends with a *Try it* you can play with in whatever chat assistant you may use for work, or on paper; it is optional, and the chapter is complete without it.
+The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. Reading is the course. Each chapter ends with a *Try it* you can play with in whatever chat assistant you may use for work, or on paper; it is optional, and the chapter is complete without it.
 
 > **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, read [Module 6](module_06_ai_in_papers_and_grants/README.md) before AI comes near a manuscript, a grant or a review, and read part 3 of [Module 9](module_09_agents_and_subagents/README.md) before you let an agent near your files.
 

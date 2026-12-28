@@ -16,9 +16,8 @@ Finished items move to `CHANGELOG.md`; the reasons behind choices go in
 - [x] Full check against sources (`audit/`), two chapters split, three
       pages promoted to modules, four parts, a course you read with things
       to try, README and wiki source rewritten.
-- [x] Merge version 2.2.3 into `main` (28 December 2026).
-- [x] Release it on GitHub (tag `V2`) and publish `docs/wiki/` to the
-      wiki; the five old wiki pictures are removed.
+- [x] Release version 2 to `main` (28 December 2026) and publish
+      `docs/wiki/` to the wiki.
 - [ ] Read the text that was written in the December 2026 round with your
       own eyes: the new Module 2 and Module 5 openings, the summaries,
       Try it sections, self-checks and slides of Modules 3, 6 and 10, and

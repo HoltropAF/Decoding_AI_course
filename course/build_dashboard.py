@@ -90,6 +90,7 @@ MODULES = [
     },
     {
         "id": "m1", "num": "01", "title": "Foundations", "time": "~50 min",
+        "recap": "what AI is, how a language model writes one token at a time, how it learned, and why that makes it invent things",
         "summary": "What AI is, how a language model writes and learns, and why that makes it brilliant at some things and unreliable at others.",
         "dir": "module_01_foundations",
         "exercise_files": [],
@@ -98,6 +99,7 @@ MODULES = [
         # Split off from Module 1 in v2.0.0. The id is not "m2" on purpose: ids are
         # storage keys for progress and notes, so the later modules keep theirs.
         "id": "m1b", "num": "02", "title": "Using AI safely", "time": "~50 min",
+        "recap": "where your data goes when you press Enter, which data may go to which tool, and the debates around AI, from watermarks to authorship",
         "summary": "Where your data goes, which data may go where, which tool to pick, and the debates around AI, from watermarks to authorship.",
         "dir": "module_02_using_ai_safely",
         "exercise_files": [],
@@ -105,12 +107,14 @@ MODULES = [
     {
         # Promoted from an Extra reading page in v2.0.0.
         "id": "m1c", "num": "03", "title": "Inside the model", "time": "~30 min",
+        "recap": "what researchers find when they look inside a model, and why its account of its own reasoning isn't a readout of what it did",
         "summary": "What researchers find when they look inside a model, and why its explanations of its own reasoning aren't a readout.",
         "dir": "module_03_inside_the_model",
         "exercise_files": [],
     },
     {
         "id": "m2", "num": "04", "title": "Prompting & Context", "time": "~45 min",
+        "recap": "why the way you ask matters, what goes into a good prompt, and how to give the model the context it needs",
         "summary": "Prompt engineering: why the way you ask matters, what goes into a good prompt, and how to give the model the right context.",
         "dir": "module_04_prompting_and_context",
         "exercise_files": [],
@@ -122,6 +126,7 @@ MODULES = [
     {
         # Split off from Module 4 in v2.0.0; see the note at m1b about ids.
         "id": "m2b", "num": "05", "title": "Making it reliable", "time": "~35 min",
+        "recap": "testing a prompt, getting answers a script can check, the yes-man reflex, prompt injection, and the limits every AI tool shares",
         "summary": "How to test a prompt, get answers a script can check, keep a model honest, and work around the limits every AI tool shares.",
         "dir": "module_05_making_it_reliable",
         "exercise_files": [],
@@ -129,12 +134,14 @@ MODULES = [
     {
         # Promoted from an Extra reading page in v2.0.0.
         "id": "m2c", "num": "06", "title": "AI in papers, grants and review", "time": "~20 min",
+        "recap": "what journals and funders allow when you write, apply or review with AI, and the habits that keep you on the right side",
         "summary": "What journals and funders allow when you write, apply or review with AI, and the habits that keep you on the right side.",
         "dir": "module_06_ai_in_papers_and_grants",
         "exercise_files": [],
     },
     {
         "id": "m3", "num": "07", "title": "Skills & Standards", "time": "~25 min",
+        "recap": "standing instructions: writing your rules down once, so that every chat and every colleague starts from them",
         "summary": "Write your instructions once, so every AI session (and every colleague) starts from the same rules.",
         "dir": "module_07_skills_and_standards",
         "exercise_files": ["templates/CLAUDE.md"],
@@ -151,6 +158,7 @@ MODULES = [
     },
     {
         "id": "m4", "num": "08", "title": "MCP & Data", "time": "~30 min",
+        "recap": "how an AI tool looks things up in files and databases, what a connection can reach, and what \"read-only\" does and doesn't promise",
         "summary": "How AI tools look things up in your files and databases, and how to keep that safe: read-only, least privilege.",
         "dir": "module_08_mcp_and_data",
         "exercise_files": ["mcp_servers/sample_mcp_config.json"],
@@ -162,6 +170,7 @@ MODULES = [
     },
     {
         "id": "m5", "num": "09", "title": "Agents & Subagents", "time": "~40 min",
+        "recap": "agents and subagents: what they are, when one is worth having, and how to check their work",
         "summary": "AI that does small jobs for you: research modes, agents and subagents, how to choose, and how to check their work.",
         "dir": "module_09_agents_and_subagents",
         "exercise_files": ["exercises/build_custom_subagent.md"],
@@ -177,6 +186,7 @@ MODULES = [
     {
         # Promoted from an Extra reading page in v2.0.0.
         "id": "m5b", "num": "10", "title": "AI built for biology", "time": "~30 min",
+        "recap": "models built for proteins, cells and spectra, and how to read the next \"foundation model\" paper",
         "summary": "Protein and single-cell language models, AI for spectra and antigens, and how to read the next \"foundation model\" paper.",
         "dir": "module_10_ai_built_for_biology",
         "exercise_files": [],
@@ -446,7 +456,7 @@ def _section_body(sections: dict, name: str) -> str:
     return re.sub(r"(?m)^(#{3,5}) ", lambda m: "#" + m.group(1) + " ", part)   # one level down
 
 
-def self_check_page(text: str) -> str:
+def self_check_page(text: str, recap: str = "") -> str:
     """The self-check on screen: a deck of cards and a short list of questions to talk over.
 
     The source file keeps its named '## ' sections, because the build reads objectives, the
@@ -475,7 +485,9 @@ def self_check_page(text: str) -> str:
     lead, items = numbered[0].strip(), numbered[1:]
     shown = "".join(items).rstrip()
     out = ["# Self-check", "",
-           "Nothing is graded. Go through the cards; any you get wrong point to the part of the chapter worth reading again.", "",
+           (f"You have just read about {recap}. " if recap else "")
+           + "Now put the chapter away and see how much of it stayed. Say each answer, out loud or in your head, before you turn the card. "
+             "Nothing is graded, and nobody is watching: a card you miss simply points to the part of the chapter worth reading again.", "",
            "### Check yourself", "", cards, "", *sum(([card, ""] for card in extra), []),
            "### To talk over", "",
            lead or "These have no single right answer. Pick one and talk it through with a colleague.", "",
@@ -543,14 +555,14 @@ def build_module(cfg: dict) -> dict:
     steps.append({"key": "selfcheck", "label": cfg.get("selfcheck_label", "Self-check"), "kind": "doc",
                   "phase": "apply" if hackathon else "practice",
                   "doc": doc(f"{d}/self_check.md", cfg.get("selfcheck_label", "Self-check"),
-                             text=None if hackathon else self_check_page(read(f"{d}/self_check.md")))})
+                             text=None if hackathon else self_check_page(read(f"{d}/self_check.md"), cfg.get("recap", "")))})
     # Slides come last, as an optional recap of the chapter.
     steps.append({"key": "slides", "label": "Kick-off slides" if hackathon else "Slides", "kind": "slides",
                   "phase": "extra", "recap": not hackathon, "path": f"{d}/slides.md", "md": embed_figures(read(f"{d}/slides.md"), f"{d}/slides.md")})
     steps.append({"key": "progress", "label": "Wrap-up", "kind": "progress", "phase": "reflect"})
 
     out = {k: v for k, v in cfg.items() if k not in ("materials", "exercise_files", "materials_label", "materials_intro", "materials_toggles", "intro",
-                                                     "selfcheck_label", "no_exercise", "guide_label", "hackathon")}
+                                                     "selfcheck_label", "no_exercise", "guide_label", "hackathon", "recap")}
     merged = out | sc | {"steps": steps}
     if not merged["experiment"] and cfg.get("experiment"):
         merged["experiment"] = cfg["experiment"]

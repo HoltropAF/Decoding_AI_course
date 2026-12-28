@@ -1,4 +1,4 @@
-# Decoding AI · v2.2.1
+# Decoding AI · v2.2.2
 
 <p align="center">
   <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">

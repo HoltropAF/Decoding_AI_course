@@ -4,6 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## [2.2.2] - 2026-12-28
+
+- Self-check: a short paragraph above the cards says what the chapter was about and invites you to try without the text.
+
 ## [2.2.1] - 2026-12-28
 
 - Self-check: all questions to talk over are shown; the "More questions" fold is gone.

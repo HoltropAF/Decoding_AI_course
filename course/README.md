@@ -157,12 +157,3 @@ live in git next to the content they summarise.
   text). Edit the Markdown and re-export instead of editing the `.pptx`.
 - Speaker notes are the HTML comments (`<!-- ... -->`) under each slide and
   appear as presenter notes in the export.
-
-See the [reproducibility guide](../docs/reproducibility.md) for the tested
-browser, runtime and optional tool versions.
-
-## Background notes
-
-The [background notes](../docs/background/) folder holds the original course
-planning notes and a summary of practitioner sources on context engineering.
-They are optional reading; nothing in the modules depends on them.

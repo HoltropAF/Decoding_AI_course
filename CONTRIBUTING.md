@@ -98,9 +98,6 @@ and rebuilds the HTML with commit-specific hosted source links. Commit
 those two generated files together and run the check again. If the
 effective inputs change, a normal rebuild drops the old pin.
 
-The [reproducibility guide](docs/reproducibility.md) records the tested
-runtime, slide export and local-model setup.
-
 Dashboard progress storage lives in `course/dashboard_progress.js` and is
 inlined by the builder. After changing the progress contract, open
 [the browser checks](course/tests/progress.html) locally. Then rebuild

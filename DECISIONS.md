@@ -61,17 +61,19 @@ whenever the pages change on `main`, so nobody has to remember it.
 
 ## 2026-10-13 · Status files instead of a prompt log
 
-A roadmap (with the to-do list as its *Now* part), a decisions log and the
-changelog, read in by `CLAUDE.md` and updated with the `wrap-up` skill.
+A decisions log and the changelog, read in by `CLAUDE.md` and updated with the `wrap-up` skill.
 **Why:** a log of every prompt grows long and is rarely reread; a new
 session needs to know where things stand and why, not every message that
-led there. To-do and roadmap are one file so they can't drift apart.
+led there.
+**Since 28 December 2026** the roadmap, the audit and the old reviews are no
+longer in the repository, which holds only what the course needs. They are
+still in its history, up to version 2.2.4.
 
 ## 2026-10-13 · Protect the release branch
 
 Contributors work on `development` and use the release workflow in
 `CONTRIBUTING.md` for `main`. The project-local hook is planned and is
-not included in a fresh checkout. See [ROADMAP.md](ROADMAP.md).
+not included in a fresh checkout.
 **Why:** instructions are requests, and this rule must never fail. The
 writing style needs judgment, and the recipe already holds it, so there's
 no separate writing skill.

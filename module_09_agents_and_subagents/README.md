@@ -365,17 +365,16 @@ The repository of this course is a small worked example, and you can open
 every file on GitHub. We write it over many sessions, so each new chat
 needs to know where things stand. That applies to every session, so the
 briefing lives in `CLAUDE.md`: what the course is, which branch to work
-on, and which style the chapters follow. It also pulls in the roadmap and
+on, and which style the chapters follow. It also pulls in
 the changelog with an `@`, the *running start* from Module 7. Updating
-those files at the end of a session takes judgment (was that task
-finished, or only started?) and happens when we decide to stop, so it's a
+the changelog and the decisions at the end of a session takes judgment
+(was that task finished, or only started?) and happens when we decide to stop, so it's a
 skill: the *wrap-up* skill from Module 7's Examples. One rule must never
 fail: nobody commits straight to `main`, the branch participants download.
 An instruction would be followed most of the time, so this one belongs in
 a hook, a small script that Claude Code runs before every command and that
 blocks a commit on `main`, whatever the model decides. In the spirit of
-honest reporting: as of December 2026 that hook is still an open item in
-the repository's `ROADMAP.md`, so for now the rule is an instruction in
+honest reporting: as of December 2026 we haven't built that hook, so for now the rule is an instruction in
 `CLAUDE.md` and a line in `CONTRIBUTING.md`, which is exactly the
 difference the decision guide is about. And there's no subagent, because
 nothing in this project is a big, separate job yet. Choosing *not* to use

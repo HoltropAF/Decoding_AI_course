@@ -41,5 +41,4 @@ Read these first; update them at the end of a session with `/wrap-up`.
 `DECISIONS.md` explains why things are the way they are; read it before
 changing structure.
 
-@ROADMAP.md
 @CHANGELOG.md

@@ -4,6 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## [2.2.5] - 2026-12-28
+
+- Removed what the course doesn't need: the roadmap, the audit, old reviews and planning notes, and unused pictures. They stay in the history, up to version 2.2.4.
+
 ## [2.2.4] - 2026-12-28
 
 - The wiki has a new layout: a header on every page, screenshots of one size in rows, and long parts that fold open. It is copied to GitHub automatically when it changes on main.

@@ -327,9 +327,8 @@ Write down what you used while you're at it: the model name, the exact
 tag (`llama3.1:8b-instruct-q4_K_M`, not just "Llama"), the context length
 and the date. `ollama list` shows an ID for every model you have; that ID
 changes if the model file changes, so it pins the exact version. The
-course's own record of this kind is in the
-[reproducibility guide](../docs/reproducibility.md). Module 2 mentioned
-that a local model never changes unless you change it. That's only an
+course's own two scripts, for example, were tested with `llama3.1:8b`
+(Q4_K_M) in Ollama 0.40.16. Module 2 mentioned that a local model never changes unless you change it. That's only an
 advantage for reproducibility if you record which one it was.
 
 > **Coffee note:** speed depends mostly on memory bandwidth, not on how

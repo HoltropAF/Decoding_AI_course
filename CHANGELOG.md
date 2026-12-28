@@ -44,9 +44,9 @@ This will be version 2.0.0: the modules are renumbered.
   the separate "Deep dives" shelf is gone.
 - A calmer start page and menu. The route is one card per part, with the
   chosen part's modules underneath. In the menu one group is open at a
-  time, including "General". Returning visitors get a Continue button,
-  and the "made with AI" note sits at the bottom of the page instead of
-  over it.
+  time, including "General". Returning visitors get a Continue button at
+  the top, and the "made with AI" note runs along the bottom of the whole
+  window.
 - The self-check is one page that talks you through it in three steps
   (what should have stuck, check yourself, talk about it or try it)
   instead of six separate toggles.

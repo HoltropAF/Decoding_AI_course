@@ -57,8 +57,8 @@ A long chat fills up with old attempts, dropped ideas and corrections, and
 all of it keeps steering the answers; models also use what sits in the
 middle of a long input less reliably than the start and the end, and at
 some point the app starts summarising quietly. Start a new chat with a
-three-line summary of what matters. Module 3 explains the mechanism, and
-Module 5 shows how to keep standing instructions in a file.
+three-line summary of what matters. Module 4 explains the mechanism, and
+Module 7 shows how to keep standing instructions in a file.
 </details>
 
 **4. You ask the same question in two fresh chats and get two differently
@@ -69,7 +69,7 @@ worded answers. Is something broken?**
 No. There is usually more than one good next token, and the app picks
 among them with a little randomness, so the wording differs from run to
 run. It becomes a warning sign only when the two answers disagree on the
-*content*: then trust neither, and check. Module 3 shows how to make
+*content*: then trust neither, and check. Module 4 shows how to make
 answers more consistent.
 </details>
 

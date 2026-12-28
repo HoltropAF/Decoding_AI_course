@@ -80,7 +80,7 @@ whether flagged content can be read by the provider's safety staff. Agents
 deserve a special mention. A coding agent working in a project folder can
 read any file it has permission to open, including data folders, `.env`
 files with passwords and old exports, and whatever it reads is sent along
-as part of the conversation. That's why Modules 6 and 7 spend so much time
+as part of the conversation. That's why Modules 8 and 9 spend so much time
 on keeping agents to the folders they need.
 
 #### Accounts and contracts
@@ -373,8 +373,8 @@ cloud contract for confidential research data. Never upload a
 collaborator's unpublished manuscript without their consent, and never
 upload a manuscript or grant proposal you are reviewing for a journal or
 funder: most publishers and funders explicitly forbid it (what they allow
-and forbid is on the Extra reading page
-[AI in papers, grants and review](../course/ai_in_papers_and_grants.md)). When AI
+and forbid is in Module 6,
+[AI in papers, grants and review](../module_06_ai_in_papers_and_grants/README.md)). When AI
 contributes to a result, record it in the project log: the model and
 version (for example `llama3.1:8b-instruct-q4_K_M`, or the cloud model's
 name), where it ran, which data class was involved, and the prompt you
@@ -470,7 +470,7 @@ NotebookLM with the PDFs is the tool for understanding a pile of papers,
 Gemini for very long documents, audio and video, and an image generator for
 an illustration on a slide or poster, while a figure for a paper is a job
 for BioRender or your own drawing. And whichever you choose: check the
-output (Module 4), know where your data goes (this chapter), and say how you
+output (Module 5), know where your data goes (this chapter), and say how you
 used it (the AI log on the *About this course* page).
 
 <details class="think"><summary>Pause and think: you want help writing an R function that normalises your unpublished lipidomics matrix. Which tool, and how?</summary>
@@ -545,7 +545,7 @@ database and show you what they found: PubMed itself, Semantic Scholar, or
 AI search tools built on top of the literature, such as Elicit, Consensus
 and Scite, which look up actual papers and quote from them. The research
 modes of ChatGPT, Gemini and Claude also search the web before they answer
-(Module 7 looks at those). Keep in mind that each of these searches its own
+(Module 9 looks at those). Keep in mind that each of these searches its own
 index, often mostly abstracts and open-access papers, so none of them is
 complete. They're good for getting into a topic, not a replacement for a
 proper systematic search.
@@ -573,13 +573,13 @@ never goes into a cloud tool (*Which data may go where?*).
 A few habits make the first weeks with these tools smoother; they're the
 things we would have liked someone to tell us at the start. Talk to an AI
 like a smart colleague who just walked in: give the background, say what
-you want, and say in which format you want it (Module 3 turns this into a
+you want, and say in which format you want it (Module 4 turns this into a
 real skill). Ask it to explain its answer, or to list what it's unsure
 about. When your code breaks, paste the error message: it's surprisingly
 good at that. Start a new chat for a new topic, with a short summary of
 what matters, because long rambling chats make it worse rather than better.
 Check anything you'd put in a paper, from numbers and references to gene
-and lipid IDs. And keep the prompts that worked well; Module 5 shows how to
+and lipid IDs. And keep the prompts that worked well; Module 7 shows how to
 make that a habit.
 
 > **Tip:** let it ask the questions. End a bigger request with "Before you
@@ -633,7 +633,7 @@ which is which is most of the battle.
 #### How a text watermark works
 
 The idea is surprisingly simple, and it follows directly from how models
-write (Module 1, *How does it write?*; Module 3 looks at this choosing step in detail). At every step, a model chooses
+write (Module 1, *How does it write?*; Module 4 looks at this choosing step in detail). At every step, a model chooses
 the next word from many reasonable options. A watermark replaces the
 ordinary random choice with a choice steered by a **secret key**: among
 words that are about equally good, it consistently prefers the ones the key
@@ -837,8 +837,8 @@ responsible for every word, number and figure
 ([ICMJE recommendations](https://www.icmje.org/recommendations/); see also
 the References page). Some uses, like AI-generated images in figures, are
 not allowed at all by some journals. What the main journals and funders,
-including NWO and the ERC, say in detail is on the Extra reading page
-[AI in papers, grants and review](../course/ai_in_papers_and_grants.md).
+including NWO and the ERC, say in detail is in Module 6,
+[AI in papers, grants and review](../module_06_ai_in_papers_and_grants/README.md).
 
 There's also the question of *skills and over-reliance*. If AI writes all
 our code and summarises all our papers, do we still learn to do it
@@ -921,7 +921,11 @@ more than a gut feeling.
 ### Looking ahead
 
 You now know where your data goes and what you may show to which tool.
-Module 3 is about the other half: how you *ask*. It starts by following
+Module 3 closes this first part by looking inside the model: what
+researchers find when they open one up, and why a model's explanation of
+its own answer is not a readout of what it did. It is the most technical
+chapter of the three, and you can skim it. After that, Part 2 begins, and
+Module 4 is about the other half: how you *ask*. It starts by following
 your prompt through the model, from temperature to the context window and
 why the model has no memory of you, and then treats prompt engineering as
 a real skill, with the research behind it. The same model can give a vague,
@@ -1000,4 +1004,5 @@ and what one of your own accounts does with your conversations.
 
 ---
 
-**Next:** [Module 3 – Prompting & Context](../module_03_prompting_and_context/README.md)
+**Previous:** [Module 1 – Foundations](../module_01_foundations/README.md) ·
+**Next:** [Module 3 – Inside the model](../module_03_inside_the_model/README.md)

@@ -25,14 +25,18 @@ By the end, you should be able to:
    press Enter, and why that makes it good at some things and bad at others
    (Module 1, parts 1 and 2).
 2. **Join the current conversations**: privacy, watermarks and the EU rules,
-   bias, copyright, energy use, authorship and what journals expect
-   (Module 2).
+   bias, copyright, energy use, authorship and what journals and funders
+   expect (Modules 2 and 6).
 3. **Know the limitations**: when AI invents things, agrees with you too
-   easily, or is simply out of date, and how to check (Modules 1 and 4).
+   easily, explains itself with a story that isn't what it did, or is
+   simply out of date, and how to check (Modules 1, 3 and 5).
 4. **Use it in your daily work**: which tool for which job, and what data
    may go where (Module 2), plus how to make tools follow your rules, look
-   things up and do small jobs for you (Modules 5 to 7).
-5. **Prompt well**: get what you want out of AI, reliably (Modules 3 and 4).
+   things up and do small jobs for you (Modules 7 to 9).
+5. **Prompt well**: get what you want out of AI, reliably (Modules 4 and 5).
+6. **Read a claim about AI in biology**: what protein and single-cell
+   language models are, and which questions to ask of the next "foundation
+   model" paper (Module 10).
 
 You don't need to be able to program, and you don't need to install
 anything: a browser and a chat assistant are enough. The course is about
@@ -96,19 +100,23 @@ use (see the AI log in part 2).
 
 ### The route
 
-Start with the Orientation, then do Modules 1 to 7 in order. They come in
-three parts. Part 1, *Understand it* (Modules 1 and 2), and Part 2, *Use
-it well* (Modules 3 and 4), are the heart of the course. Part 3, *Go
-further* (Modules 5 to 7), shows what is possible beyond a chat window,
-with technical parts you can skim. Brand new to AI? Module 1
-opens with the foundations, all the words in plain language. Read the
+Start with the Orientation, then do Modules 1 to 10 in order. They come in
+four parts. Part 1, *Understand it* (Modules 1 to 3), is the theory,
+including how a model is built, and Part 2, *Use it well* (Modules 4 to
+6), is about your own work: together they are the heart of the course.
+Part 3, *Go further* (Modules 7 to 9), shows what is possible beyond a
+chat window, with technical parts you can skim. Part 4, *In biology*
+(Module 10), is about the models built for biology itself. Brand new to
+AI? Module 1 opens with the foundations, all the words in plain language,
+and Parts 1 and 2 are a complete course; Module 3 is the most technical
+of them and can be skimmed. Read the
 modules alone or talk them through in group sessions of about two hours
 (more fun, and you can compare what you noticed); one module every week or
-two is a comfortable pace. A chapter takes 30 to 70 minutes to read,
-depending on the module. Modules 1 to 7 are roughly five to six hours of
-reading together, and Parts 1 and 2 roughly three to four; more if you try
+two is a comfortable pace. A chapter takes 15 to 60 minutes to read,
+depending on the module. Modules 1 to 10 are about six hours of
+reading together, and Parts 1 and 2 about four; more if you try
 things and do the self-checks.
-Module 8, the hackathon, is an optional closing event: teams of two to
+Module 11, the hackathon, is an optional closing event: teams of two to
 four combine everything in one research project. The course is complete
 without it.
 
@@ -119,7 +127,7 @@ Every module takes you through the same steps, in this order:
 | Step | What it is |
 |------|-----------|
 | **Chapter** | The story of the topic. Read this first. |
-| **Extra reading** | Optional pages that go deeper, plus templates and reference files, in the modules that have them. In Modules 5 and 7 this step is called *Examples*: ready-made skills and agents to read. |
+| **Extra reading** | Optional pages that go deeper, plus templates and reference files, in the modules that have them. In Modules 7 and 9 this step is called *Examples*: ready-made skills and agents to read. |
 | **Try it** | An invitation: something to play with for ten to twenty minutes in a chat assistant or on paper, always on public or made-up data. Nothing to install, and the chapter is complete without it. |
 | **Self-check** | Questions with hidden answers, critical questions, and an optional mini-experiment for those who like to measure things. |
 | **Wrap-up** | Tick off what you understand now, read back your saved notes, add new ones. |
@@ -207,7 +215,7 @@ dashboard is generated from it; it is meant for training within our lab
 and among friends.
 
 > **In short**
-> - Orientation, then Modules 1 to 7 in order; each module goes chapter, extra reading, Try it, self-check, wrap-up. The hackathon is an optional closing event.
+> - Orientation, then Modules 1 to 10 in order; each module goes chapter, extra reading, Try it, self-check, wrap-up. The hackathon is an optional closing event.
 > - Start two habits now: a one-line AI log, and five questions before you trust an output.
 > - Your progress stays in this browser; report problems from the menu.
 
@@ -224,7 +232,7 @@ AI changes monthly. Model names, prices, software commands and especially
 the watermarking and EU-rules part describe the autumn of 2026 (each
 carries its own date); the boxes marked
 *AI-researched* are the most time-sensitive. The course also leans towards
-one vendor: the technical parts of Modules 5 to 7 are built around Claude
+one vendor: the technical parts of Modules 7 to 9 are built around Claude
 Code. The ideas transfer to other tools, but try those too.
 
 The parts below change fastest. Each has a "last checked" date; whoever
@@ -239,9 +247,9 @@ text and the date, and notes the change on the
 | Watermarks, provenance labels and the EU AI Act | Module 2, *Can you tell what AI made?* | 27 December 2026 | Every 6 months, and after new EU guidance |
 | The dates of the EU AI Act (including the 2026 "AI Omnibus" amendment) | Module 2, Timeline, Dictionary, References | 27 December 2026 | After any new EU amendment or guidance |
 | Model names, sizes and Ollama commands | Extra reading, *Local models, one step further* | 27 December 2026 | Every 6 months |
-| Claude Code features, settings and commands | Modules 5–7 | 27 December 2026 | Every 6 months |
-| MCP setup and the list of adopters | Module 6 | 27 December 2026 | Yearly |
-| Journal and funder rules on AI | Extra reading, *AI in papers, grants and review* | 27 December 2026 | Every 6 months (five of them changed in 2026) |
+| Claude Code features, settings and commands | Modules 7–9 | 27 December 2026 | Every 6 months |
+| MCP setup and the list of adopters | Module 8 | 27 December 2026 | Yearly |
+| Journal and funder rules on AI | Module 6, *AI in papers, grants and review* | 27 December 2026 | Every 6 months (five of them changed in 2026) |
 | History facts (dates, names) | All modules | 10 October 2026 | Only when a source changes |
 | Links on the References page | References | 8 October 2026 (the papers again on 27 December 2026) | Yearly (check for dead links) |
 
@@ -268,7 +276,7 @@ fine for this course, not for your own unpublished documents.
 - Which chat assistants a work account may use is for IT to say; ask
   before the first session.
 - The course itself needs no software. The optional "Going further" parts
-  do: those in Modules 5 to 7 use Claude Code, which needs a paid account
+  do: those in Modules 7 to 9 use Claude Code, which needs a paid account
   (who provides it is still open), and installing anything on a work laptop
   may need IT approval.
 - Hackathon dates, mentors and schedule are placeholders.

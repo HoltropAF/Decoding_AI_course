@@ -20,7 +20,7 @@ and a chat assistant are all you need. Nothing has to be installed.
 | `chapter_recipe.md` | How a chapter and its *Try it* section are built; follow it when editing or adding a module |
 | `glossary.md`, `glossary_details.md` | Definitions of all terms used in the course, and the longer explanation, example and "see also" for each (the Dictionary) |
 | `timeline.md` | The history stories from all modules in one line, each with a source |
-| `which_tool.md`, `inside_the_model.md`, `ai_built_for_biology.md`, `ai_in_papers_and_grants.md`, `local_models_further.md` | Extra reading pages: optional, for those who want to go deeper |
+| `which_tool.md`, `local_models_further.md` | Two of the five Extra reading pages (with the Prompt cookbook, *Limits & workarounds* and the Timeline): optional reference pages |
 | `references.md` | All papers, policies and sources behind the course (the References page in the dashboard) |
 | `templates/ai_use_log.md` | Record AI use in your own projects; includes a draft disclosure statement |
 | `templates/ai_output_verification_checklist.md` | Check AI output before treating it as a result |
@@ -30,28 +30,31 @@ and a chat assistant are all you need. Nothing has to be installed.
 ```
 Orientation
    │
-   ├─ Part 1 · Understand it    M1 Foundations ─► M2 Using AI safely
+   ├─ Part 1 · Understand it    M1 Foundations ─► M2 Using AI safely ─► M3 Inside the model
    │
-   ├─ Part 2 · Use it well      M3 Prompting & Context ─► M4 Making it reliable
+   ├─ Part 2 · Use it well      M4 Prompting & Context ─► M5 Making it reliable ─► M6 AI in papers, grants and review
    │
-   ├─ Part 3 · Go further       M5 Skills & Standards ─► M6 MCP & Data ─► M7 Agents & Subagents
+   ├─ Part 3 · Go further       M7 Skills & Standards ─► M8 MCP & Data ─► M9 Agents & Subagents
    │
-   └─ Team event (optional)     M8 Hackathon
+   ├─ Part 4 · In biology       M10 AI built for biology
+   │
+   └─ Team event (optional)     M11 Hackathon
 ```
 
-- **Parts 1 and 2** are the core: after Module 4 a newcomer knows how AI
-  works, what is safe, how to ask and how to check. **Part 3** shows what
-  is possible beyond a chat window. The parts are defined in `PARTS` in
-  `build_dashboard.py`.
-- **Modules 1–7** can be read alone (30 to 70 minutes a chapter) or
+- **Parts 1 and 2** (Modules 1–6) are the core: after Module 6 a newcomer
+  knows how AI works, what is safe, how to ask, how to check, and what
+  journals and funders allow. Module 3 is the most technical of the six
+  and can be skimmed. **Part 3** shows what is possible beyond a chat
+  window, and **Part 4** is about the models built for biology itself.
+  The parts are defined in `PARTS` in `build_dashboard.py`.
+- **Modules 1–10** can be read alone (15 to 60 minutes a chapter) or
   talked through in group sessions of ~2 hours after reading the chapter
   at home. Group sessions are recommended: the critical questions work
   better in a discussion.
-- **Module 8** is an optional closing team event (2–4 people per team).
+- **Module 11** is an optional closing team event (2–4 people per team).
   The course is complete without it.
-- Suggested pace: one module every one to two weeks. Modules 1–7 are
-  roughly five to six hours of reading, and Parts 1 and 2 roughly three to
-  four; more if you try things and do the self-checks.
+- Suggested pace: one module every one to two weeks. Modules 1–10 are
+  about six hours of reading, and Parts 1 and 2 about four; more if you try things and do the self-checks.
 - **What you need:** a browser, the dashboard, and a chat assistant your
   work account allows (ChatGPT, Claude, Gemini or Microsoft Copilot). No
   installation and no programming. Running a model on your own laptop, a
@@ -69,8 +72,8 @@ end. The recipe is in [`chapter_recipe.md`](chapter_recipe.md).
 
 | Part, in this order | File | Time |
 |------|------|------|
-| Chapter (read this first) | `README.md` | 30–70 min reading |
-| Extra reading (called *Examples* in Modules 5 and 7) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
+| Chapter (read this first) | `README.md` | 15–60 min reading |
+| Extra reading (called *Examples* in Modules 7 and 9) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
 | Try it: an invitation to play with one idea in a chat assistant or on paper, nothing to install | the `## Try it: …` section at the end of the README | optional, 10–20 min |
 | Self-check: objectives, knowledge check, critical questions, and an optional mini-experiment | `self_check.md` | optional, 10–30 min |
 | Wrap-up: the "done when" list of what you understand now, and your notes | in the dashboard | a few minutes |

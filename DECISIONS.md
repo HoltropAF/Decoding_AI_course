@@ -3,21 +3,24 @@
 Why the course is the way it is. Newest first; one entry per choice, with
 the reason.
 
-## 2026-12-27 · Three parts
+## 2026-12-28 · Four parts, eleven modules
 
-Understand it (Modules 1–2), Use it well (3–4), Go further (5–7), then the
-team event.
-**Why:** from Module 5 on, the course leaves the chat window for
-instruction files, connected data and agents. For someone new to AI that
-is a different course. The parts say so: after Part 2 you have finished
-something whole, and Part 3 is there to know what exists.
+Understand it (Modules 1–3), Use it well (4–6), Go further (7–9), In
+biology (10), then the optional team event (11). Three Extra reading pages
+became modules: Inside the model, AI in papers, grants and review, and AI
+built for biology.
+**Why:** the parts make a longer course feel smaller, so pages that most
+readers never found can sit where they belong. The order follows how you
+get to know a tool: the theory and how it is built, then using it for
+your own work, then what is possible beyond a chat window, then our own
+field. After Part 2 a newcomer has finished something whole.
 
 ## 2026-12-27 · Module ids are not module numbers
 
-Modules 1 and 3 were each split in two, so the course has eight modules.
-In `course/build_dashboard.py` the two new modules have the ids `m1b`
-(number 02) and `m2b` (number 04); the others kept their ids (`m1` to
-`m6`) and got new numbers.
+The course grew from six modules to eleven: two chapters were split and
+three pages promoted. In `course/build_dashboard.py` the new modules have
+ids of their own (`m1b`, `m1c`, `m2b`, `m2c`, `m5b`); the original ones
+kept theirs (`m1` to `m6`) and only got new numbers.
 **Why:** the id is the key a reader's ticks and notes are saved under. If
 the ids had moved with the numbers, everyone's Module 2 notes would have
 shown up under a different chapter. Readers only ever see the number.
@@ -62,10 +65,10 @@ not included in a fresh checkout. See [ROADMAP.md](ROADMAP.md).
 writing style needs judgment, and the recipe already holds it, so there's
 no separate writing skill.
 
-## 2026-10-13 · Plan mode is taught in Module 3
+## 2026-10-13 · Plan mode is taught in Module 4
 
 The "plan before you build" use case sits right after chain-of-thought;
-Modules 6 and 7 point back to it.
+Modules 8 and 9 point back to it.
 **Why:** it's chain-of-thought for a whole task, and the chat version
 ("ask me questions, then give me a plan") works for everyone from week 2,
 without coding tools.

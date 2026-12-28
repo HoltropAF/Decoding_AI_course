@@ -30,6 +30,7 @@
 - **Ask better**: brief it with context, let it ask you questions first, and test a prompt before you trust it
 - **Check the answers**: every chapter has *Pause and think* questions and a self-check, and ends with a *Try it*: ten to twenty minutes to play with in a chat window, if you like
 - **Join the debates**: watermarks and the EU rules, authorship, what journals and funders allow, bias, energy
+- **See what is built for biology**: protein and single-cell language models, AI for spectra and antigens, and how to read the next "foundation model" paper
 - **Read what a tool may reach**: standing instructions, connected data and agents, taught by reading and judging real example files
 - **Look things up fast**: a Dictionary of 145 terms with drawings, a Prompt cookbook, a Timeline and a searchable list of every source
 - **Build something together, if you like**: an optional two-day team hackathon to close with, five tracks, one of them without any coding
@@ -40,11 +41,11 @@ All you need is a browser. There is nothing to install and no account to make.
 
 1. On GitHub, choose **Code → Download ZIP** and extract it (or clone the repository)
 2. Double-click `course/dashboard.html`
-3. Choose **Begin with the orientation**, then read Modules 1 to 7 in order
+3. Choose **Begin with the orientation**, then read Modules 1 to 10 in order
 
 The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. Reading is the course. Each chapter ends with a *Try it* you can play with in whatever chat assistant you may use for work, or on paper; it is optional, and the chapter is complete without it.
 
-> **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, and read part 3 of [Module 7](module_07_agents_and_subagents/README.md) before you let an agent near your files.
+> **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, read [Module 6](module_06_ai_in_papers_and_grants/README.md) before AI comes near a manuscript, a grant or a review, and read part 3 of [Module 9](module_09_agents_and_subagents/README.md) before you let an agent near your files.
 
 ## The route
 
@@ -54,19 +55,23 @@ The dashboard works offline, contacts no other website, and keeps your progress 
 | | **Part 1 · Understand it** | |
 | 1 | [Foundations](module_01_foundations/README.md) | What AI is, how a language model writes, why it makes things up |
 | 2 | [Using AI safely](module_02_using_ai_safely/README.md) | Where your data goes, which tool to pick, and the debates |
+| 3 | [Inside the model](module_03_inside_the_model/README.md) | What researchers find when they look inside a model, and why its account of its own reasoning isn't a readout |
 | | **Part 2 · Use it well** | |
-| 3 | [Prompting & Context](module_03_prompting_and_context/README.md) | What goes into a good prompt, and how to give it the right context |
-| 4 | [Making it reliable](module_04_making_it_reliable/README.md) | Testing a prompt, keeping answers honest, and working around the limits |
+| 4 | [Prompting & Context](module_04_prompting_and_context/README.md) | What goes into a good prompt, and how to give it the right context |
+| 5 | [Making it reliable](module_05_making_it_reliable/README.md) | Testing a prompt, keeping answers honest, and working around the limits |
+| 6 | [AI in papers, grants and review](module_06_ai_in_papers_and_grants/README.md) | What journals and funders allow when you write, apply or review with AI |
 | | **Part 3 · Go further** | |
-| 5 | [Skills & Standards](module_05_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
-| 6 | [MCP & Data](module_06_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
-| 7 | [Agents & Subagents](module_07_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
+| 7 | [Skills & Standards](module_07_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
+| 8 | [MCP & Data](module_08_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
+| 9 | [Agents & Subagents](module_09_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
+| | **Part 4 · In biology** | |
+| 10 | [AI built for biology](module_10_ai_built_for_biology/README.md) | Protein and single-cell language models, AI for spectra and antigens, and how to read the next "foundation model" paper |
 | | **Team event (optional)** | |
-| 8 | [Hackathon](module_08_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
+| 11 | [Hackathon](module_11_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
 
-Each module is a chapter to read (30 to 70 minutes), followed by a *Try it* and a self-check for those who want them, and a wrap-up. Modules 1 to 7 are roughly five to six hours of reading together, more if you try things and do the self-checks. The hackathon is an optional closing event; the course is complete without it.
+Each module is a chapter to read (15 to 60 minutes), followed by a *Try it* and a self-check for those who want them, and a wrap-up. Modules 1 to 10 are about six hours of reading together, more if you try things and do the self-checks. The hackathon is an optional closing event; the course is complete without it.
 
-New to AI? Parts 1 and 2 are a complete course of roughly three to four hours of reading: after Module 4 you know how it works, what is safe, how to ask and how to check. Part 3 shows what is possible beyond a chat window, and you can read it just to know what exists.
+New to AI? Parts 1 and 2 (Modules 1 to 6) are a complete course of about four hours of reading: after Module 6 you know how it works, what is safe, how to ask, how to check, and what journals and funders expect. Module 3 is the most technical of the six and is safe to skim. Part 3 shows what is possible beyond a chat window, and you can read it just to know what exists; Part 4 turns to the models built for biology itself.
 
 ## How far do you want to take it?
 

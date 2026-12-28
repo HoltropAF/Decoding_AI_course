@@ -9,24 +9,32 @@ together. Not to turn anyone into an AI developer, but so that all of us can
 they're good and bad at, join the conversations about them with more than a
 gut feeling, and get better at asking them for what we actually need.
 
-The route has three parts. In **Part 1, Understand it**, Module 1 explains
-what AI is and how it works, and Module 2 is about using it safely: which
-of our data may go where, which tool to pick, and the big debates around
-it. In **Part 2, Use it well**, Modules 3 and 4 are about prompting: how to
-ask, and how to check what comes back. If you are new to AI, those four
-modules are the course; you can stop there and know what you're doing.
-**Part 3, Go further**, Modules 5 to 7, shows what is possible beyond a
-chat window: making tools follow your rules, letting them look things up,
-and letting them do small jobs for you. Read it to know what exists; it has
-technical parts that you're welcome to skim. **Module 8** is an optional
-closing event: a two-day hackathon in small teams, with a track that needs
-no programming at all. The course is complete without it. A comfortable
-pace is one module every week or two, alone or in a small group session;
-groups are more fun, because you can compare what you noticed and discuss
-any uncertainties on the spot. A chapter takes 30 to 70 minutes to read,
-depending on the module. Modules 1 to 7 together are roughly five to six
-hours of reading, and Parts 1 and 2 roughly three to four; more if you try
-things and do the self-checks.
+The route has four parts. **Part 1, Understand it**, is the theory. Module 1
+explains what AI is and how it works, Module 2 is about using it safely
+(which of our data may go where, which tool to pick, and the big debates
+around it), and Module 3 looks inside the model: what researchers find
+there, and why a model's account of its own reasoning isn't a readout.
+Module 3 is the most technical of the three, and you're welcome to skim
+it. **Part 2, Use it well**, is about your own work. Modules 4 and 5 are
+about prompting, how to ask and how to check what comes back, and Module 6
+covers what journals and funders allow when you write, apply or review
+with AI. If you are new to AI, those six modules are the course; you can
+stop there and know what you're doing. **Part 3, Go further**, Modules 7
+to 9, shows what is possible beyond a chat window: making tools follow
+your rules, letting them look things up, and letting them do small jobs
+for you. Read it to know what exists; it has technical parts that you're
+welcome to skim. **Part 4, In biology**, is Module 10: the models built
+for biology itself, for proteins, single cells, spectra and antigens, and
+how to read the next "foundation model" paper. **Module 11** is an
+optional closing event: a two-day hackathon in small teams, with a track
+that needs no programming at all. The course is complete without it.
+
+A comfortable pace is one module every week or two, alone or in a small
+group session; groups are more fun, because you can compare what you
+noticed and discuss any uncertainties on the spot. A chapter takes 15 to
+60 minutes to read, depending on the module. Modules 1 to 10 together are
+about six hours of reading, and Parts 1 and 2 (Modules 1 to 6) about four;
+more if you try things and do the self-checks.
 
 Every module works the same way. You start with the **chapter**, which reads
 like a chapter of a friendly textbook: an opening story, parts that each

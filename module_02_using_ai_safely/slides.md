@@ -55,8 +55,8 @@ now. They rate again at the end.
 | | What it is | Example |
 |---|---|---|
 | **Chatbot** | An app you type into | claude.ai, ChatGPT, Gemini |
-| **API** | Code talking to a model | Your Python script (Module 3) |
-| **Agent** | A model that can also *do* things: read files, run code | Claude Code (Modules 5–7) |
+| **API** | Code talking to a model | Your Python script (Module 4) |
+| **Agent** | A model that can also *do* things: read files, run code | Claude Code (Modules 7–9) |
 | **Local** | A model running on your own laptop | Llama via Ollama (optional) |
 
 Cloud = the company's computer. Local = yours.
@@ -250,7 +250,7 @@ Pick two for group discussion (10 min). The others are in self_check.md.
 
 You can explain the four data classes · where your text goes and which settings matter · why removing IDs doesn't lower the class · what a watermark can and cannot show
 
-**Next:** Module 3 – Prompting & Context
+**Next:** Module 4 – Prompting & Context
 
 <!--
 Ask for the confidence re-rating in the dashboard. The Try it section and

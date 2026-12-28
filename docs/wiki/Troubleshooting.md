@@ -16,7 +16,7 @@ Most problems have a short answer. If yours isn't here, [open an issue](https://
 
 **I want to continue on another computer.** Choose **Preferences → Download my progress** on the first, and **Load progress** on the second.
 
-**I updated to a new version of the course. Is my progress kept?** Download your progress first (**Preferences → Download my progress**), open the new version, and load it there; that works in every browser. Version 2 split two long chapters; ticks stay with their chapters. The **Done when** items were rewritten to be about what you understand, so the reworded ones, and those that moved to the new Modules 2 and 4, start unticked.
+**I updated to a new version of the course. Is my progress kept?** Download your progress first (**Preferences → Download my progress**), open the new version, and load it there; that works in every browser. Version 2 split two long chapters and turned three reading pages into modules of their own (3, 6 and 10); ticks stay with their chapters. The **Done when** items were rewritten to be about what you understand, so the reworded ones, and those that moved to the new Modules 2 and 5, start unticked.
 
 **Can I keep sensitive notes in the dashboard?** Better not. Browser storage isn't protected, so keep unpublished results and anything about patients out of your notes.
 

@@ -88,7 +88,7 @@ Also AI, but not a chatbot: AlphaFold, cell-type annotation tools, MS peak picke
 
 <!--
 Don't drill these. People will pick them up. Point to the Dictionary in the
-sidebar of the dashboard. Context window and temperature come in Module 3.
+sidebar of the dashboard. Context window and temperature come in Module 4.
 -->
 
 ---
@@ -98,7 +98,7 @@ sidebar of the dashboard. Context window and temperature come in Module 3.
 ![Generation loop: tokens in, probabilities out, pick, append, repeat h:300](../figures/next_token_loop.svg)
 
 - Knowledge = patterns in weights, frozen at a training cutoff
-- No lookup unless you give it a **tool** (Module 6) or the **text** (Module 3)
+- No lookup unless you give it a **tool** (Module 8) or the **text** (Module 4)
 
 <!--
 The figure shows the whole loop: predict, pick, append, repeat.
@@ -150,7 +150,7 @@ one in PubMed.
 - The model sees chunks, not letters or numbers: weak at counting letters
   and at sums
 - Cost, speed and the maximum input are all counted in tokens (the context
-  window: Module 3)
+  window: Module 4)
 
 <!--
 Tokens determine cost and what fits. Paste a 300 x 24 lipid table and you
@@ -167,11 +167,11 @@ are at tens of thousands of tokens before the question.
 - Practical rules:
   - new topic → new chat, with a three-line summary
   - one paper at a time, not thirty
-  - standing instructions belong in a file (Module 5)
+  - standing instructions belong in a file (Module 7)
 
 <!--
 Myths 6 and 7 in the chapter. The mechanism (context window, why the model
-has no memory) is Module 3; keep this to the two habits.
+has no memory) is Module 4; keep this to the two habits.
 -->
 
 ---

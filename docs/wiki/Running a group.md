@@ -4,7 +4,7 @@ You don't need to be an AI expert to run a session. Read the chapter and go thro
 
 ## How a session runs
 
-Everyone reads the chapter at home, 30 to 70 minutes depending on the module. Reading is all a session asks for. The two hours together go to trying things side by side and to discussion, and none of it to installing software or to checking who did what.
+Everyone reads the chapter at home, 15 to 60 minutes depending on the module. Reading is all a session asks for. The two hours together go to trying things side by side and to discussion, and none of it to installing software or to checking who did what.
 
 | Time | What happens |
 |---|---|
@@ -48,6 +48,6 @@ Use `--pdf` for a PDF. The speaker notes under each slide come along as presente
 
 ## The hackathon
 
-Optional, and for those who want to build something together after Module 7: two days, teams of two to four, five tracks; [[What's inside]] lists them. Three things make it work.
+Optional, and for those who want to build something together after Module 10: two days, teams of two to four, five tracks; [[What's inside]] lists them. Three things make it work.
 
 Each team drafts an evaluation plan the week before and finalises it on the first morning: what they measure, against what, and what would count as "it didn't work". Track E needs no coding and stands next to the others on equal footing, so offer it from the start. And the judging is feedback: nothing in the course is graded.

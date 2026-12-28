@@ -9,15 +9,21 @@ Versions follow `MAJOR.MINOR.PATCH` as described in
 This will be version 2.0.0: the modules are renumbered.
 
 ### Changed
-- **Two long chapters are split, so the course has eight modules.**
-  Module 1 became *Foundations* (what AI is, how a language model works)
-  and the new Module 2, *Using AI safely* (where your data goes, which
-  tool to pick, the debates). Prompting became Module 3, *Prompting &
-  Context* (how to ask) and the new Module 4, *Making it reliable* (how to
-  test and check, and the limits). The later modules move up and their
-  folders are renamed: Skills & Standards is Module 5, MCP & Data 6,
-  Agents & Subagents 7 and the hackathon 8. Progress and notes saved in
-  the dashboard stay with their chapters.
+- **Eleven modules in four parts**, shown on the start page and in the
+  menu. Part 1, *Understand it*: 1 Foundations, 2 Using AI safely,
+  3 Inside the model. Part 2, *Use it well*: 4 Prompting & Context,
+  5 Making it reliable, 6 AI in papers, grants and review. Part 3, *Go
+  further*: 7 Skills & Standards, 8 MCP & Data, 9 Agents & Subagents.
+  Part 4, *In biology*: 10 AI built for biology. Then the optional team
+  hackathon (11). Parts 1 and 2 are a complete course for someone new to
+  AI.
+- How that came about: the two longest chapters were split (the old
+  Module 1 into Foundations and Using AI safely, the old prompting module
+  into Prompting & Context and Making it reliable), and three Extra
+  reading pages became modules (Inside the model, AI in papers, grants
+  and review, AI built for biology). Folders are renamed to match the
+  numbers. Progress and notes saved in the dashboard stay with their
+  chapters.
 - **A course you read, with things to try.** Nothing has to be installed
   and nothing has to be done: each chapter ends with a *Try it* section
   (it used to be *Exercise*), an invitation to play for ten to twenty
@@ -27,16 +33,15 @@ This will be version 2.0.0: the modules are renumbered.
   leave the main route: running one yourself is described only on the
   *Local models, one step further* page, and the two scripts moved to
   `course/local_models/`.
-- **The modules come in three parts**, shown on the start page and in the
-  menu: Part 1, *Understand it* (Modules 1 and 2); Part 2, *Use it well*
-  (3 and 4); Part 3, *Go further* (5 to 7); then the hackathon. Parts 1 and
-  2 are a complete course for someone new to AI.
 - Module 2's tool-by-tool comparison (ChatGPT, Claude, Copilot, Gemini and
   the specialists) moved to a new Extra reading page, *Which tool for
   which job?*, so the part that ages fastest is updated in one place. The
   chapter keeps how to choose: first the data, then the task.
-- Honest time estimates, based on reading: Modules 1 to 7 are five to six
-  hours of reading, Parts 1 and 2 three to four.
+- Honest time estimates, based on reading: Modules 1 to 10 are about six
+  hours of reading, Parts 1 and 2 about four.
+- "Extra reading" is one shelf of five reference pages (Prompt cookbook,
+  Limits & workarounds, Which tool for which job?, Local models, Timeline);
+  the separate "Deep dives" shelf is gone.
 - The facilitator guide centres on discussion and the critical questions.
 - The README follows the layout of my other projects, with new
   screenshots; the wiki's source now lives in `docs/wiki/`.
@@ -45,16 +50,16 @@ This will be version 2.0.0: the modules are renumbered.
 A full check of the course against current sources (see `audit/`) found
 132 problems in version 1.0 and 33 more in the newer reading pages. The
 ones that mattered most:
-- Module 6 (MCP): the server example no longer ran with the current MCP
+- Module 8 (MCP): the server example no longer ran with the current MCP
   software; it is rewritten and is now a real, tested file. Corrected what
   `claude mcp add` does, which permission rules have any effect, and what
   "read-only" and plan mode do and don't guarantee.
 - Module 2: "Ollama" no longer always means local; pseudonymised data is
   still personal data; the watermark and EU AI Act timeline (also in the
   Timeline, Dictionary and References).
-- Modules 3 and 4: the "good" prompt called every gene up-regulated, and the
+- Modules 4 and 5: the "good" prompt called every gene up-regulated, and the
   few-shot example put target genes in the wrong pathway.
-- Module 7: the "Themis refuses to edit" test now addresses the subagent;
+- Module 9: the "Themis refuses to edit" test now addresses the subagent;
   the local-agent script sets its context size and is a real file.
 - Hackathon: five tracks everywhere, one deadline for the evaluation plan,
   prerequisites per track, a corrected chunk size in Track B, and a

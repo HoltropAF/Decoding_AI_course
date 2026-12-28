@@ -8,7 +8,7 @@ The course is Markdown: a `README.md` chapter, a `self_check.md` and a `slides.m
 
 | Where | What |
 |---|---|
-| `module_01_foundations/` to `module_08_hackathon_and_projects/` | One folder per module: chapter, self-check, slides, and example files |
+| `module_01_foundations/` to `module_11_hackathon_and_projects/` | One folder per module: chapter, self-check, slides, and example files |
 | `course/` | Orientation, Dictionary, references, extra reading, templates, and the dashboard's build script, template and tests |
 | `course/local_models/` | The two optional scripts for a local model |
 | `figures/` | The drawings, as SVG |
@@ -41,7 +41,7 @@ The same checks run on GitHub for every push to `development` and `main`.
 
 **The self-check.** `## Learning objectives`, `## Done when`, `## Mini-experiment` and `## Critical questions` are read by name. **Done when** items say what the reader understands ("You can explain…", "You know…"), never which tasks were completed, and the mini-experiment is presented as optional. Every **Done when** item ends with a hidden marker such as `<!-- checklist:m3-1 -->`; readers' ticks are stored under it, so reword an item freely but never reuse a marker for something else.
 
-**Module ids are not module numbers.** In `course/build_dashboard.py` each module has an `id` and a `num`. The number is what readers see; the id is what their progress is saved under. When two long chapters were split in version 2, the new modules got the ids `m1b` and `m2b` and the others kept theirs, so that nobody's notes moved to another chapter.
+**Module ids are not module numbers.** In `course/build_dashboard.py` each module has an `id` and a `num`. The number is what readers see; the id is what their progress is saved under. When two long chapters were split and three reading pages became modules in version 2, the new modules got the ids `m1b`, `m1c`, `m2b`, `m2c` and `m5b` and the others kept theirs, so that nobody's notes moved to another chapter.
 
 **The Dictionary.** `course/glossary.md` holds the terms as table rows, and `course/glossary_details.md` the longer explanation, example, figure and "see also" for each. The build warns when a "see also" name matches no term.
 

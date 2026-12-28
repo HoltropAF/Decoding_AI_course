@@ -360,8 +360,8 @@ up to us.
 
 AlphaFold isn't the only model built for biology. Language models trained
 on protein sequences or on single cells, AI that helps annotate mass spectra,
-and the sobering finding that some of them lose to a simple PCA are on the
-Extra reading page [AI built for biology](../course/ai_built_for_biology.md).
+and the sobering finding that some of them lose to a simple PCA are in
+Module 10, [AI built for biology](../module_10_ai_built_for_biology/README.md).
 
 > **In short**
 > - AI is a family: rule-based AI and machine learning, and within machine learning, classic methods and deep learning.
@@ -466,7 +466,7 @@ you'd think. As a rule of thumb, **one token is about ¾ of an English
 word**: 100 tokens is roughly 75 words, and a 750-word abstract is about
 1,000 tokens. Scientific text costs more, as the figure shows. Cloud models
 **charge per token**, every model has a **maximum number of tokens** it can
-take in at once (its context window, which Module 3 looks at more closely),
+take in at once (its context window, which Module 4 looks at more closely),
 and **speed** is measured in tokens per second. Here's where it bites: paste
 a lipidomics table of 300 species and 24 samples into a chat, and you're at
 tens of thousands of tokens before you've even asked your question. That's
@@ -530,7 +530,7 @@ There is usually more than one good next token, and the app picks among
 them with a little randomness. That's why asking the same question twice
 can give you one answer that starts "Dendritic cells travel to the nearest
 lymph node…" and another that starts "After picking up an antigen, DCs
-mature and…": both fine, worded differently. Module 3 follows the loop more
+mature and…": both fine, worded differently. Module 4 follows the loop more
 closely: how exactly the next token is picked, how you can make answers
 more consistent, and why the model has no memory of you. Here, the obvious next question is
 where all those probabilities come from in the first place. The answer is
@@ -596,7 +596,7 @@ additionally trained to **reason**: to write out a long internal chain of
 thought before answering, which helps on maths, code and multi-step
 problems. These are often called **reasoning models**. (Whether the
 reasoning they show is what really drove the answer is a separate question;
-see [Inside the model](../course/inside_the_model.md).) The same idea of training an existing model a bit further on your own
+see Module 3, [Inside the model](../module_03_inside_the_model/README.md).) The same idea of training an existing model a bit further on your own
 examples is called **fine-tuning**. It's possible for open-weight models,
 but rarely needed for our kind of work: a good prompt, or giving the model
 the right documents, usually gets you most of the way.
@@ -655,11 +655,11 @@ post-training rewarded helpful, confident answers, so "I don't know"
 doesn't come naturally unless it was specifically trained.
 
 What helps is giving the model the evidence instead of asking it to
-remember. Paste the source text (Module 3), or let it look things up with a
-tool (Module 6). The general version of this is called **RAG**
+remember. Paste the source text (Module 4), or let it look things up with a
+tool (Module 8). The general version of this is called **RAG**
 (retrieval-augmented generation): first *find* the relevant passages in
 documents you trust, using embeddings, then let the model answer only from
-those, with references to where it found them. Module 3 looks at how that
+those, with references to where it found them. Module 4 looks at how that
 works and how much it helps. For a thorough
 overview of why models hallucinate and what helps, see the survey by
 [Ji et al. (2023)](https://doi.org/10.1145/3571730).
@@ -683,8 +683,8 @@ the more you should check.
 Researchers have since looked inside a model to see what happens when it
 makes something up. It seems to have a default "I can't answer that", which
 a feeling of "I know this" switches off; hallucinations happen when that
-switch fires for a name that is only half familiar. More in the deep
-dive [Inside the model](../course/inside_the_model.md).
+switch fires for a name that is only half familiar. More in
+Module 3, [Inside the model](../module_03_inside_the_model/README.md).
 
 ### What's inside? (optional)
 
@@ -753,8 +753,8 @@ Can you look inside and see what those layers are doing? Researchers have
 started to, with techniques borrowed in spirit from biology: find the
 parts, then switch them on and off. What they found, from a model that
 plans its rhymes ahead to the switch that seems to misfire when it
-hallucinates, is in the deep dive
-[Inside the model](../course/inside_the_model.md).
+hallucinates, is in Module 3,
+[Inside the model](../module_03_inside_the_model/README.md).
 
 ### What is it good and bad at?
 
@@ -787,7 +787,7 @@ tool more (or less) than you should.
    Otherwise it answers from what it learned during training.
 2. **"It learns from our conversation."** Not in the sense of updating the
    model. Within one chat it "remembers" because the whole conversation is
-   resent each time (Module 3). Some apps also save notes about you (a memory
+   resent each time (Module 4). Some apps also save notes about you (a memory
    feature), and some providers may use chats to train *future* models,
    depending on your settings.
 3. **"It understands like a person."** It is extremely good at language
@@ -813,13 +813,13 @@ tool more (or less) than you should.
    models, performance dropped as the input grew, even on very simple
    tasks ([Chroma 2025](https://research.trychroma.com/context-rot)). Give
    it less and more focused material: one paper at a time works better
-   than all of them at once (Module 4, part 2).
+   than all of them at once (Module 5, part 2).
 7. **"The longer the chat, the better it knows me."** It's the other way
    round. A long chat fills up with old attempts, dropped ideas and
    corrections, and all of that keeps steering the answers; at some point
    the app also starts summarising quietly, and details from the start get
    lost. For a new topic, start a new chat with a three-line summary, and
-   keep what it should always know in standing instructions (Module 5).
+   keep what it should always know in standing instructions (Module 7).
 
 > **In short**
 > - Text is cut into tokens, and the model writes one token at a time, picking each from a probability distribution.
@@ -872,7 +872,7 @@ you can, and verify anything specific where you can't.
 You now know what a model is, how it writes and why it makes things up.
 Module 2 picks up the third lunchtime story: where your data goes when you
 press Enter, which data may go where, which tool to choose, and what the
-watermarks and the big debates are about. After that, Module 3 is about how
+watermarks and the big debates are about. After that, Module 4 is about how
 you *ask*: it follows your prompt through the model, from temperature to
 the context window, and treats prompt engineering as a real skill. Prefer a
 quick recap first? There are [slides for this module](slides.md).

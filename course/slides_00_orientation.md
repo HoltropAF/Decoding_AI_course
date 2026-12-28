@@ -60,49 +60,74 @@ This course is about **using** AI well, not building it. By the end you can:
 3. **Spot the limits**: invented facts, flattery, outdated knowledge
 4. **Use it** in your daily work: which tool, which data, which task
 5. **Prompt** so you get reliable, checkable answers
+6. **Read** a claim about AI in biology, and know what to ask of it
 
 No programming and no installing: you read it, and anything you'd like to try works in a chat assistant or on paper.
 
 <!--
-This is the promise of the course. Modules 1 to 4 are the heart; Modules 5
-to 7 show how to get more out of the tools, with technical parts people can
-skim. Ask the room which of the five they care about most.
+This is the promise of the course. Modules 1 to 6 are the heart; Modules 7
+to 9 show how to get more out of the tools, with technical parts people can
+skim, and Module 10 is about the models built for biology itself. Ask the
+room which of the six they care about most.
 -->
 
 ---
 
-## The route
+## The route: Parts 1 and 2, the core
 
 | Part | # | Module | You leave with |
 |------|---|--------|----------------|
-| 1 · Understand | 1 | Foundations | A picture of how an LLM works, and why it makes things up |
+| 1 · Understand it | 1 | Foundations | A picture of how an LLM works, and why it makes things up |
 |  | 2 | Using AI safely | A data-classification habit; a view on the debates |
-| 2 · Use it well | 3 | Prompting & Context | A prompt you can explain, test and reuse |
-|  | 4 | Making it reliable | The habit of testing an answer before you rely on it |
-| 3 · Go further | 5 | Skills & Standards | Standing instructions for your own work |
-|  | 6 | MCP & Data | Knowing what a connected tool can reach |
-|  | 7 | Agents & Subagents | Being able to review what an agent may do, and did |
-| Team event (optional) | 8 | Hackathon | A team project with an honest evaluation |
+|  | 3 | Inside the model | Knowing that a model's explanation isn't a readout |
+| 2 · Use it well | 4 | Prompting & Context | A prompt you can explain, test and reuse |
+|  | 5 | Making it reliable | The habit of testing an answer before you rely on it |
+|  | 6 | AI in papers, grants and review | What journals and funders allow, and an AI use log |
 
-Modules 1–7: 30–70 min of reading each, on your own or followed by a
-2-hour group session. Module 8: optional, teams of 2–4.
+New to AI? These six modules are a complete course: about four hours of
+reading. Module 3 is the most technical; it's fine to skim.
 
 <!--
-Emphasise that every module builds on the previous one. Modules can be done
-alone, but the discussion questions work much better in a group. Suggest a
-rhythm: one module every one to two weeks. Modules 1 to 7 are roughly five
-to six hours of reading in total, Parts 1 and 2 roughly three to four;
-more if you try things and do the self-checks. The longest chapters take
-about 70 minutes to read; tell people in advance which ones those are. The
-hackathon after Module 7 is an optional closing event, and the course is
-complete without it.
+Four parts, eleven modules; this slide shows the first two parts and the
+next one the rest. Part 1 is the theory, including how a model is built;
+Part 2 is about your own work. Emphasise that every module builds on the
+previous one. Modules can be done alone, but the discussion questions work
+much better in a group. Suggest a rhythm: one module every one to two
+weeks. Say that Module 3 describes research and can be skimmed, and that
+its part 4 is the one with practical consequences.
+-->
+
+---
+
+## The route: Parts 3 and 4, and the team event
+
+| Part | # | Module | You leave with |
+|------|---|--------|----------------|
+| 3 · Go further | 7 | Skills & Standards | Standing instructions for your own work |
+|  | 8 | MCP & Data | Knowing what a connected tool can reach |
+|  | 9 | Agents & Subagents | Being able to review what an agent may do, and did |
+| 4 · In biology | 10 | AI built for biology | Five questions for the next "foundation model" paper |
+| Team event (optional) | 11 | Hackathon | A team project with an honest evaluation |
+
+Modules 1–10: 15–60 min of reading each, on your own or followed by a
+2-hour group session. Module 11: optional, teams of 2–4.
+
+<!--
+Part 3 shows what is possible beyond a chat window; people can read it just
+to know what exists. Part 4 is about the models built for biology itself:
+proteins, single cells, spectra and antigens. Modules 1 to 10 are about six
+hours of reading in total, Parts 1 and 2 about four; more if you try things
+and do the self-checks. The longest chapters, Modules 1 and 2, take about
+an hour to read and the shortest, Module 6, about a quarter of an hour;
+tell people in advance which ones are long. The hackathon after Module 10
+is an optional closing event, and the course is complete without it.
 -->
 
 ---
 
 ## How each module works
 
-1. **Chapter**: read it like a textbook chapter, 30–70 min
+1. **Chapter**: read it like a textbook chapter, 15–60 min
 2. **Extra reading** (or **Examples**): optional, in the modules that have them
 3. **Try it**: optional, 10–20 min to play with in a chat assistant or on paper
 4. **Self-check**: questions, critical questions, an optional mini-experiment

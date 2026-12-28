@@ -4,9 +4,9 @@ This page walks through the dashboard: finding your way, reading a chapter, tryi
 
 <img src="images/home.png" align="right" hspace="14" width="430" alt="The dashboard's start page: 1 marks the Begin with the orientation button, 2 the search field in the sidebar, 3 the Dictionary link">
 
-Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button next to it brings you back to the first module you haven't finished. The cards under **The modules** show the whole route in three parts (understand it, use it well, go further), with the reading time of each module.
+Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button next to it brings you back to the first module you haven't finished. The cards under **The modules** show the whole route in four parts (understand it, use it well, go further, in biology), with the reading time of each module.
 
-The sidebar on the left is always there. Its search field (**2**) looks through every chapter, the extra reading, the references and the Dictionary at once. Under the modules you find the **Dictionary** (**3**), **Extra reading**, **Deep dives**, **My notes**, the **About** page and the **References**. On a phone the sidebar sits behind the **Menu** button.
+The sidebar on the left is always there. Its search field (**2**) looks through every chapter, the extra reading, the references and the Dictionary at once. Under the modules you find the **Dictionary** (**3**), **Extra reading**, **My notes**, the **About** page and the **References**. On a phone the sidebar sits behind the **Menu** button.
 
 <br clear="all">
 
@@ -38,7 +38,7 @@ Some boxes come back in every chapter, each in its own colour:
 </p>
 
 <p align="center">
-  <img src="images/in-practice.png" width="700" alt="The In practice box Plan before you build from Module 3">
+  <img src="images/in-practice.png" width="700" alt="The In practice box Plan before you build from Module 4">
 </p>
 
 ## Trying it
@@ -91,4 +91,4 @@ One thing to know about voices: those marked *online* send the text to Microsoft
 
 ## When you've finished
 
-After Module 7 you have finished the course. The hackathon is an optional closing event for teams who want to build something together; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.
+After Module 10 you have finished the course. The hackathon is an optional closing event for teams who want to build something together; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.

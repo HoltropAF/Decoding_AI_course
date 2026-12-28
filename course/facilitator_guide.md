@@ -28,8 +28,8 @@ needs a browser and a chat assistant, nothing else.
 | 1:25 | Critical questions (30 min) | Two or three questions from the self-check, discussed properly. This is the heart of the session |
 | 1:55 | Close (5 min) | Confidence re-rating in the dashboard; next session date and what to read |
 
-The two hours assume that everyone has read the chapter beforehand (30 to
-70 minutes, depending on the module; the chapter's opening box gives its
+The two hours assume that everyone has read the chapter beforehand (15 to
+60 minutes, depending on the module; the chapter's opening box gives its
 time). Say so in the invitation; the reading is the only thing a session
 asks for. Self-paced learners read the chapter, and can then try things
 and do the self-check if they like; the slides are an optional recap. In
@@ -95,7 +95,22 @@ Module 1.
   minute and makes "cloud versus local" stick. Nobody else needs to install
   it.
 
-### Module 3 – Prompting & Context
+### Module 3 – Inside the model
+
+- **Opener that lands:** ask a chat assistant on screen for 36 + 59, number
+  only, then ask how it worked that out. Let the room say what they think
+  of the explanation before you tell the chapter's opening story.
+- **What gets people talking:** the made-up fold-change table from the
+  *Try it*. Ask once for an explanation and once for the rows it used,
+  copied exactly. Which of the two could a pair check in ten seconds?
+- **Discussion:** when did someone last accept an answer because the
+  reasoning sounded careful? What would a checkable step have looked like?
+- **Pitfall:** the session turns into a lecture on sparse autoencoders, or
+  into whether the model "really" thinks. This is the most technical
+  chapter of Part 1 and its part 5 is optional; keep the group on part 4,
+  the three habits.
+
+### Module 4 – Prompting & Context
 
 - **Worked example:** the same question about the made-up gene list as a
   bare prompt and as a full briefing, in two fresh chats, side by side.
@@ -107,7 +122,7 @@ Module 1.
 - **Pitfall:** hunting for a magic phrase. Steer back to "what did the
   model not know, and how would we test this prompt?"
 
-### Module 4 – Making it reliable
+### Module 5 – Making it reliable
 
 - **Worked example:** the sample answer from the module's *Try it* on screen. Give the room
   two minutes to find what is wrong with it before anyone speaks.
@@ -119,7 +134,25 @@ Module 1.
 - **Pitfall:** treating valid, tidy output as correct output. Keep asking
   "how would we know if this were wrong?"
 
-### Module 5 – Skills & Standards
+### Module 6 – AI in papers, grants and review
+
+- **Opener that lands:** the chapter's opening story of the instructions
+  hidden in white text in preprints. Ask the room who was in the wrong,
+  the authors or the reviewers they were counting on.
+- **What gets people talking:** the made-up AI use log from the *Try it*.
+  Pairs sort the eight entries into the four piles; the entries they
+  disagree about are usually the ones where the journals disagree too.
+- **Discussion:** which journal and which funder matter most to us this
+  year, and has anyone read their current AI policy? Would we keep an AI
+  use log as a group, and where?
+- **Pitfall:** quoting the chapter as if it were the policy. The rules
+  changed several times in 2026; open the journal's or funder's own page
+  on screen. And if someone turns out to have pasted a manuscript under
+  review into a chatbot, keep it about what to do from now on.
+- **A short one:** the chapter is about twenty minutes of reading, so this
+  session can be shorter, or leave room to draft a lab habit together.
+
+### Module 7 – Skills & Standards
 
 - **Worked example:** ask the same small task in a fresh chat with and
   without a short set of standing instructions, and compare what comes
@@ -132,7 +165,7 @@ Module 1.
 - **Worth keeping:** rules people come up with during the session;
   candidates for a lab master template.
 
-### Module 6 – MCP & Data
+### Module 8 – MCP & Data
 
 - **Worked example:** read `mcp_servers/sample_mcp_config.json` together,
   line by line, and say what each server could reach and what it couldn't.
@@ -143,10 +176,10 @@ Module 1.
 - **Pitfall:** getting lost in how the protocol works. The question for
   this audience is what a connection can reach, not how to build one.
 
-### Module 7 – Agents & Subagents
+### Module 9 – Agents & Subagents
 
 - **Worked example:** read an agent file together
-  (`module_07_agents_and_subagents/agents/themis.md`): what may this agent
+  (`module_09_agents_and_subagents/agents/themis.md`): what may this agent
   do, what can it not do, and what is only a request in its instructions?
 - **To try together:** take a report an agent produced and check three of its
   findings by hand. Were any wrong, and how would you have known?
@@ -155,12 +188,30 @@ Module 1.
 - **Discussion:** which job in our lab would we hand to an agent, and what
   would we want to see before trusting the result?
 
-### Module 8 – Hackathon
+### Module 10 – AI built for biology
+
+- **Worked example:** put the made-up "Lipoglot" abstract from the *Try it*
+  on screen and ask for a show of hands: would you forward this as good
+  news? Then go through the chapter's five questions together.
+- **What gets people talking:** give the same abstract to a chat assistant
+  with a plain "what do you think?" and again as a sceptical reviewer.
+  Was the first answer more or less critical than the room?
+- **Discussion:** which model of this kind is already in our own methods
+  sections, and what was it compared with? What would the simplest
+  baseline be for our own data?
+- **Pitfall:** leaving with "foundation models don't work". The single-cell
+  benchmarks describe one field at one moment, and protein language
+  models are in daily use; the lesson is to compare with the simplest
+  thing that works. Look for a newer benchmark before the session.
+- **Optional:** part 5 reads four papers closely and suits a journal club;
+  nobody needs it for the session.
+
+### Module 11 – Hackathon
 
 - The hackathon is an optional closing event. The course is complete after
-  Module 7, so decide as a group whether you hold one, and let people join
+  Module 10, so decide as a group whether you hold one, and let people join
   or not as they like.
-- See `module_08_hackathon_and_projects/README.md` for timing, rules and
+- See `module_11_hackathon_and_projects/README.md` for timing, rules and
   judging.
 - **Mentors:** at least one per 3 teams. At the plan review, approve a
   team's plan only once its evaluation plan is filled in (outcome, ground
@@ -177,8 +228,8 @@ Module 1.
 | "Can I use my real data?" | Only if its classification allows the tool you use. In this course: public or synthetic only. |
 | "Which model should I use?" | The one that passes your evaluation for your task at acceptable cost and privacy. Measure it. |
 | "Isn't this replacing analysts?" | It shifts work from writing to specifying and verifying. The verification skills in this course are the point. |
-| "The model gave a different answer than yesterday." | Expected. Record versions; measure consistency (Module 3). |
-| "Is this allowed by the journal?" | Check the journal's policy; disclose use; humans remain responsible. See the References page. |
+| "The model gave a different answer than yesterday." | Expected. Record versions; measure consistency (Module 4). |
+| "Is this allowed by the journal?" | Check the journal's own current policy; disclose use; humans remain responsible. Module 6 has the overview, and the References page the sources. |
 
 ## Keeping the course current
 

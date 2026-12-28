@@ -93,7 +93,7 @@ a question for the institution.
 Claude has a reputation for clear, careful writing and for working well
 with long documents, such as a full manuscript or a long protocol. It is
 also one of the strongest models for programming, and Anthropic's Claude
-Code (Modules 5–7) turns it into an agent that can work inside a project
+Code (Modules 7–9) turns it into an agent that can work inside a project
 folder: read files, run tests and propose changes, with your approval.
 Several comparison sites rate Claude's top models highest for complex
 coding and long, multi-step work. That makes it a strong choice for our
@@ -159,7 +159,7 @@ knowing about. For **coding**, GitHub Copilot lives inside your code editor (VS 
 JetBrains, Visual Studio and others). It suggests code as you type, explains
 code, writes tests and, increasingly, carries out larger changes as an
 agent, and you can choose the model behind it, from OpenAI, Anthropic,
-Google and others. Similar tools include Claude Code (Modules 5–7),
+Google and others. Similar tools include Claude Code (Modules 7–9),
 OpenAI's Codex and the Cursor editor. For R and Python they're a big
 time-saver, especially for the boring parts like plots, parsing and tests.
 Treat their suggestions like code from a fast but inexperienced colleague:

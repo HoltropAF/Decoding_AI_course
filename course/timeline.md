@@ -91,7 +91,7 @@ badly run or invented safety studies, the US FDA introduces Good Laboratory
 Practice: write down how the work is done, follow it, keep records. The
 ancestor of every instruction file for AI.
 
-*In the course:* Module 5, *Why does chat knowledge evaporate?*
+*In the course:* Module 7, *Why does chat knowledge evaporate?*
 
 *Source:* [Good laboratory practice (Wikipedia)](https://en.wikipedia.org/wiki/Good_laboratory_practice) · [Industrial Bio-Test Laboratories (Wikipedia)](https://en.wikipedia.org/wiki/Industrial_Bio-Test_Laboratories)
 
@@ -132,7 +132,7 @@ Stuart Russell and Peter Norvig's textbook defines AI as building agents
 that perceive their surroundings and act on them; it becomes the most
 widely used AI textbook.
 
-*In the course:* Module 1, *What do we mean by "AI"?*, and Module 7
+*In the course:* Module 1, *What do we mean by "AI"?*, and Module 9
 
 *Source:* [Artificial Intelligence: A Modern Approach (Wikipedia)](https://en.wikipedia.org/wiki/Artificial_Intelligence:_A_Modern_Approach)
 
@@ -141,7 +141,7 @@ widely used AI textbook.
 One plug replaces a tangle of device-specific ports, the comparison
 everyone uses for MCP today.
 
-*In the course:* Module 6, *What does MCP add?*
+*In the course:* Module 8, *What does MCP add?*
 
 *Source:* [USB (Wikipedia)](https://en.wikipedia.org/wiki/USB)
 
@@ -159,7 +159,7 @@ calls a chess program "AI" any more.
 The word "hackathon" is first used, at events by the OpenBSD developers and
 by Sun Microsystems.
 
-*In the course:* Module 8, *How the hackathon brings the course together*
+*In the course:* Module 11, *How the hackathon brings the course together*
 
 *Source:* [Hackathon (Wikipedia)](https://en.wikipedia.org/wiki/Hackathon)
 
@@ -200,7 +200,7 @@ OpenAI shows that a large enough language model can do a new task from a
 description and a few examples in the prompt, without retraining. The
 prompt becomes the way to "program" a model.
 
-*In the course:* Module 1, *How did it learn?*, and Module 3, *Where did prompt engineering come from?*
+*In the course:* Module 1, *How did it learn?*, and Module 4, *Where did prompt engineering come from?*
 
 *Source:* [Brown et al. 2020 (arXiv)](https://arxiv.org/abs/2005.14165) · [GPT-3 (Wikipedia)](https://en.wikipedia.org/wiki/GPT-3)
 
@@ -222,7 +222,7 @@ moves and what its disordered parts do stay open questions.
 Riley Goodside shows that GPT-3 obeys instructions hidden in text it was
 asked to translate; Simon Willison names the problem *prompt injection*.
 
-*In the course:* Module 4, *How do I keep it honest?*
+*In the course:* Module 5, *How do I keep it honest?*
 
 *Source:* [Willison 2022](https://simonwillison.net/2022/Sep/12/prompt-injection/) · [Prompt injection (Wikipedia)](https://en.wikipedia.org/wiki/Prompt_injection)
 
@@ -241,7 +241,7 @@ fastest-growing consumer app ever.
 Hobby projects wire GPT-4 into a loop and promise assistants that run whole
 projects on their own. They mostly go round in circles, and the hype fades.
 
-*In the course:* Module 7, *How is an agent different from a chatbot?*
+*In the course:* Module 9, *How is an agent different from a chatbot?*
 
 *Source:* [AutoGPT (Wikipedia)](https://en.wikipedia.org/wiki/AutoGPT)
 
@@ -260,7 +260,7 @@ their first AI policies around this time.
 OpenAI lets ChatGPT use plugins (March) and gives developers function
 calling (June); every company builds its own incompatible variant.
 
-*In the course:* Module 6, *What does MCP add?*
+*In the course:* Module 8, *What does MCP add?*
 
 *Source:* [OpenAI, June 2023](https://openai.com/index/function-calling-and-other-api-updates)
 
@@ -289,7 +289,7 @@ Anthropic publishes MCP as an open standard for connecting AI tools to data
 and services. Within a year OpenAI, Google and Microsoft adopt it, and in
 December 2025 it moves to an independent foundation.
 
-*In the course:* Module 6, *What does MCP add?*
+*In the course:* Module 8, *What does MCP add?*
 
 *Source:* [Model Context Protocol (Wikipedia)](https://en.wikipedia.org/wiki/Model_Context_Protocol) · [MCP joins the Agentic AI Foundation](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/)
 
@@ -299,7 +299,7 @@ Models are now reliable enough at each small step for agents such as
 Claude Code to work inside real projects, with a person approving what
 they change.
 
-*In the course:* Module 7, *How is an agent different from a chatbot?*
+*In the course:* Module 9, *How is an agent different from a chatbot?*
 
 *Source:* [Anthropic, May 2025: Claude Code becomes generally available](https://www.anthropic.com/news/claude-4)
 

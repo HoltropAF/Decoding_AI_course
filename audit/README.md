@@ -6,9 +6,10 @@
 > four newer reading pages. What was done per finding, and what was hedged
 > because it could not be confirmed, is in [`fixes/`](fixes/). The module
 > numbers in `details/` and in this summary are the old ones (version 1.0).
-> Since then old Module 1 became Modules 1 and 2, old Module 2 became
-> Modules 3 and 4, and old Modules 3 to 6 became 5 to 8; the file names in
-> `fixes/` date from before the second split.
+> The course has since been restructured into eleven modules: old Module 1
+> is now Modules 1 and 2, old Module 2 is Modules 4 and 5, old Modules 3 to
+> 6 are Modules 7, 8, 9 and 11, and three reading pages became Modules 3, 6
+> and 10. The file names in `fixes/` date from before that.
 >
 > | Audit file | Findings | Fixed | No longer applies | Left, with reason |
 > |---|---|---|---|---|
@@ -37,7 +38,7 @@
 >   "DPO").
 > - The *Limits & workarounds* page's "view file" link points at a file
 >   that doesn't exist (the page is generated from Module 3).
-> - Modules 2 and 3 are still above the recipe's length target (about 11,000 and 8,000 words).
+> - Modules 1, 2 and 4 are still above the recipe's length target (about 9,000, 9,000 and 8,000 words).
 > - The institution-level decisions in `docs/course_review.md` (approved
 >   tools, data rules confirmed by a data steward) are unchanged.
 

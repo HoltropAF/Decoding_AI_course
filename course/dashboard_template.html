@@ -57,6 +57,22 @@ __MARKED__</script>
     --fun: #b9a2e0;
     --mt-m0: #1d3c44; --mt-m1: #1f2f45; --mt-m1b: #222a44; --mt-m2: #2b2540; --mt-m2b: #33243d; --mt-m3: #1f3a2a; --mt-m4: #3a3220; --mt-m5: #3d2629; --mt-m6: #3b2a1b;
   }
+  /* Solarized Dark (Ethan Schoonover's palette, as in the VS Code theme). Must come after the dark rules above. */
+  :root[data-theme="solarized"] {
+    color-scheme: dark;
+    --bg: #002b36; --surface: #073642; --surface-2: #0a3f4c; --side: #00212b;
+    --ink: #93a1a1; --muted: #839496; --line: #124c5b;
+    --teal: #2aa198; --teal-soft: #0b4753; --well-on: #268bd2; --logo-ink: #002b36;
+    --danger: #e8625f; --accent-text: #b58900; --amber: #cb4b16; --amber-soft: #3a3a1e; --good: #859900; --focus: #b58900;
+    --code-bg: #00212b; --slide-bg: #073642; --slide-ink: #93a1a1; --lead-bg: #0b4753; --lead-ink: #fdf6e3;
+    --fun: #8a8fd6; --net: #2aa198;
+    --mt-m0: #0b4753; --mt-m1: #0c3f5e; --mt-m1b: #0e3c63; --mt-m2: #1c3a5c; --mt-m2b: #2b3355; --mt-m3: #1b4a3a; --mt-m4: #22492f; --mt-m5: #33451f; --mt-m6: #3a3a1e;
+  }
+  :root[data-theme="solarized"] :is(h1, h2, h3, h4, strong, th) { color: #eee8d5; }
+  :root[data-theme="solarized"] .prose h1 { color: var(--teal); }
+  :root[data-theme="solarized"] :is(code, pre) { color: #93a1a1; }
+  :root[data-theme="solarized"] .prose :not(pre) > code { color: #2aa198; }
+  :root[data-theme="solarized"] .prose a { color: #268bd2; }
 
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -616,6 +632,7 @@ __MARKED__</script>
   :root { --net: #1d7a8c; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --net: #7cc4d1; } }
   :root[data-theme="dark"] { --net: #7cc4d1; }
+  :root[data-theme="solarized"] { --net: #2aa198; }
   .welcome.netted { min-height: 330px; background: linear-gradient(110deg, var(--surface) 35%, var(--teal-soft)); }
   .welcome.netted::after { display: none; }
   .welcome.netted > .text { position: relative; z-index: 1; display: grid; gap: 14px; max-width: 660px; }
@@ -2281,8 +2298,8 @@ __CHAPTER_VIEW__
     /* colours */
     var saved = document.documentElement.getAttribute("data-theme");
     page.appendChild(el("section", { class: "card" }, [el("h3", { text: "Colours" }),
-      el("p", { class: "hint", text: "\u201cLike my computer\u201d follows the light or dark setting of your device." }),
-      segmented([["light", "Light"], ["dark", "Dark"], ["system", "Like my computer"]], saved || "system", setTheme, "Colour scheme")]));
+      el("p", { class: "hint", text: "\u201cLike my computer\u201d follows the light or dark setting of your device. Solarized dark is the low-contrast palette many people know from their code editor." }),
+      segmented([["light", "Light"], ["dark", "Dark"], ["solarized", "Solarized dark"], ["system", "Like my computer"]], saved || "system", setTheme, "Colour scheme")]));
 
     /* read aloud */
     var voiceSel = el("select", { "aria-label": "Voice" }); fillVoices(voiceSel); voiceSelects.push(voiceSel);
@@ -3172,12 +3189,28 @@ __DICTIONARY_VIEW__
         "#b8641d": a(72, 42), "#f6e4d2": a(65, 90), "#d9a576": a(50, 66), "#fff6ea": a(70, 96), "#f6c99a": a(70, 80) }
     };
   }
+  /* Solarized keeps its own fixed background everywhere; a module only changes the accent colour. */
+  var SOLAR = { m0: "#2aa198", m1: "#268bd2", m1b: "#268bd2", m2: "#6c71c4", m2b: "#d33682", m3: "#859900", m4: "#859900", m5: "#b58900", m6: "#cb4b16" };
+  var FIG_SOLAR = {
+    "#fbfcfc": "#073642", "#ffffff": "#0a3f4c", "#eef3f2": "#00212b", "#eef6f7": "#0b4753", "#e1e9e9": "#124c5b", "#cfdcdc": "#124c5b", "#cfdad8": "#124c5b",
+    "#1d2b36": "#eee8d5", "#13252b": "#eee8d5", "#33434e": "#93a1a1", "#3f5a62": "#93a1a1", "#55676d": "#839496", "#5b6b75": "#839496",
+    "#0f5b6b": "#2aa198", "#1d7a8c": "#268bd2", "#b8641d": "#cb4b16", "#9fb3b8": "#586e75", "#8fb2b9": "#586e75",
+    "#d5e7ea": "#0b4753", "#c3dde2": "#0f5563", "#a9cfd6": "#156574", "#e2ecea": "#0a3f4c", "#f6e4d2": "#3a3a1e", "#d9a576": "#8a6a1a",
+    "#cfe3d6": "#17443a", "#dff0e4": "#123e38", "#8bb89a": "#5c7a2a", "#3f8f5f": "#859900", "#2f7d4f": "#859900", "#3f7a52": "#859900", "#5f9a72": "#859900",
+    "#efe9f4": "#1c3a55", "#b9a7cc": "#6c71c4", "#6b5394": "#8a8fd6", "#fff6ea": "#2f3a22", "#f6c99a": "#7a5a14", "#b5462f": "#dc322f", "#f8e1dc": "#3d2a2a"
+  };
+  function isDark() { var t = currentTheme(); return t === "dark" || t === "solarized"; }
   var curMod = null, appliedProps = [];
   function applyModTheme(modId) {
     curMod = modId && PALETTE.hues[modId] !== undefined ? modId : null;
-    var root = document.documentElement, dark = currentTheme() === "dark";
+    var root = document.documentElement, dark = isDark();
     appliedProps.forEach(function (p) { root.style.removeProperty(p); });
     appliedProps = [];
+    if (currentTheme() === "solarized") {
+      if (curMod && SOLAR[curMod]) ["--teal", "--net"].forEach(function (p) { root.style.setProperty(p, SOLAR[curMod]); appliedProps.push(p); });
+      root.setAttribute("data-mod", curMod || "");
+      return;
+    }
     Object.keys(PALETTE.hues).forEach(function (id) {   /* card tints on the dashboard */
       var p = "--mt-" + id; root.style.setProperty(p, hslHex(PALETTE.hues[id], 40 * PALETTE.sat * (PALETTE.satBy[id] || 1), dark ? 19 : 88)); appliedProps.push(p);
     });
@@ -3189,14 +3222,16 @@ __DICTIONARY_VIEW__
   }
   var figCache = {};
   function themedFig(src, dark) {
-    var key = (curMod || "-") + (dark ? "d" : "l") + src.length + src.slice(-40) + src.slice(26, 90);
+    var solar = currentTheme() === "solarized";
+    var key = (curMod || "-") + (solar ? "s" : dark ? "d" : "l") + src.length + src.slice(-40) + src.slice(26, 90);
     if (figCache[key]) return figCache[key];
     var out = src;
     try {
-      var map = curMod ? modTokens(PALETTE.hues[curMod], dark).fig : null;
+      var map = solar ? (curMod && SOLAR[curMod] ? { "#0f5b6b": SOLAR[curMod] } : null) : curMod ? modTokens(PALETTE.hues[curMod], dark).fig : null;
+      var base = solar ? FIG_SOLAR : FIG_DARK;
       if (map || dark) {
         var svg = decodeURIComponent(escape(atob(src.slice(26))));
-        svg = svg.replace(/#[0-9a-fA-F]{6}\b/g, function (c) { var k = c.toLowerCase(); return (map && map[k]) || (dark && FIG_DARK[k]) || c; });
+        svg = svg.replace(/#[0-9a-fA-F]{6}\b/g, function (c) { var k = c.toLowerCase(); return (map && map[k]) || (dark && base[k]) || c; });
         out = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
       }
     } catch (e) { out = src; }
@@ -3204,7 +3239,7 @@ __DICTIONARY_VIEW__
     return out;
   }
   function themeFigures() {
-    var dark = currentTheme() === "dark";
+    var dark = isDark();
     document.querySelectorAll('img[src^="data:image/svg+xml;base64,"], img[data-light]').forEach(function (img) {
       if (!img.dataset.light) img.dataset.light = img.getAttribute("src");
       var want = themedFig(img.dataset.light, dark);
@@ -3221,12 +3256,12 @@ __DICTIONARY_VIEW__
   function paintThemeBtn() {
     var b = document.getElementById("theme-btn");
     if (!b) return;
-    b.textContent = currentTheme() === "dark" ? "Light mode" : "Dark mode";
+    b.textContent = isDark() ? "Light mode" : "Dark mode";
   }
   try { var savedTheme = localStorage.getItem(THEME_KEY); if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme); } catch (e) { /* ignore */ }
   paintThemeBtn();
   function toggleTheme() {
-    var next = currentTheme() === "dark" ? "light" : "dark";
+    var next = isDark() ? "light" : "dark";
     setTheme(next);
   }
 

@@ -83,7 +83,7 @@ Please don't put confidential material in your notes: browser storage is not a s
 
 <img src="images/preferences.png" align="right" hspace="14" width="380" alt="The Preferences page: text size, page size, colours and read-aloud voice and speed">
 
-**Preferences** sets the text size, the page size, light or dark colours, and the voice and speed of Read aloud. You can also switch off the reading progress bar, the ticks for parts you've read, and the reading times.
+**Preferences** sets the text size, the page size, the colours (light, dark or Solarized dark), and the voice and speed of Read aloud. You can also switch off the reading progress bar, the ticks for parts you've read, and the reading times.
 
 One thing to know about voices: those marked *online* send the text to Microsoft or Google to be spoken. That is fine for the course text, and not for your own unpublished documents.
 

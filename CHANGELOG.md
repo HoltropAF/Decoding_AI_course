@@ -67,6 +67,9 @@ ones that mattered most:
   existed, and numbers that differed between files.
 
 ### Added
+- A third colour scheme in Preferences, **Solarized dark**, next to Light
+  and Dark: the palette from the code editor, with each module taking one
+  of its accent colours and the figures redrawn to match.
 - Tests for the optional pathway script and for every relative link, and a
   GitHub workflow that runs the dashboard check and the tests on each push.
 - `requirements-dev.txt` with the versions the tests were run with.

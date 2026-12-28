@@ -4,7 +4,7 @@ This page walks through the dashboard: finding your way, reading a chapter, tryi
 
 <img src="images/home.png" align="right" hspace="14" width="430" alt="The dashboard's start page: 1 marks the Begin with the orientation button, 2 the search field in the sidebar, 3 the Dictionary link">
 
-Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button says **Continue** and takes you back to where you stopped. Under **The route** there is one card per part, with its reading time and your progress. The part you are in is already chosen and shows its modules underneath; click another card to see that part.
+Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button says **Continue** and takes you back to where you stopped. Under **The route** there is one card per part, with its reading time and your progress. Click a card and it opens the first module in that part you haven't read yet; the part you are in is highlighted.
 
 The sidebar on the left is always there, and follows the same idea: one group is open at a time. The part you are in is open, and clicking another part, or **General** at the bottom, opens that one and folds the rest. Its search field (**2**) looks through every chapter, the extra reading, the references and the Dictionary at once. **General** (**3**) holds the **Dictionary**, **Extra reading**, **My notes**, the **About** page and the **References**. On a phone the sidebar sits behind the **Menu** button.
 

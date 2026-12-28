@@ -4,6 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## [2.0.1] - 2026-12-28
+
+- Start page: the part cards are the whole route. A card opens the first module in that part you haven't read yet; the second row of module cards is gone.
+
 ## [2.0.0] - 2026-12-28
 
 The course restructured: eleven modules in four parts, a course you read

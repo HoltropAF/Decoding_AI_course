@@ -3,7 +3,7 @@ Everything the course holds, in the order you meet it. To see how the dashboard 
 ## Four parts, eleven modules
 
 <p align="center">
-  <img src="images/home.png" width="700" alt="The start page: one card each for Start here, Part 1 Understand it, Part 2 Use it well, Part 3 Go further, Part 4 In biology and the team event, with the chosen part's modules underneath">
+  <img src="images/home.png" width="700" alt="The start page: one card each for Start here, Part 1 Understand it, Part 2 Use it well, Part 3 Go further, Part 4 In biology and the team event">
 </p>
 
 Each module is a chapter to read, followed by a Try it and a self-check for those who want them, and a wrap-up. Reading takes 15 to 60 minutes a chapter, about six hours for Modules 1 to 10 together and about four for Parts 1 and 2; more if you try things and do the self-checks. The modules come in four parts. If you are new to AI, Parts 1 and 2 (Modules 1 to 6) are the course: after Module 6 you know how it works, what is safe, how to ask, how to check, and what journals and funders allow. Part 3 shows what is possible beyond a chat window, and Part 4 is about the models built for biology itself.

@@ -672,7 +672,7 @@ __MARKED__</script>
   .partcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
   @media (max-width: 1100px) { .partcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 700px) { .partcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .partcard { display: grid; gap: 5px; align-content: start; padding: 10px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+  .partcard { text-decoration: none; display: grid; gap: 5px; align-content: start; padding: 10px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
   .partcard:hover, .partcard:focus-visible { border-color: var(--well-on); transform: translateY(-2px); }
   .partcard.on { border-color: var(--well-on); box-shadow: inset 0 -3px 0 var(--well-on); background: var(--teal-soft); }
   .partcard.team { background: var(--amber-soft); }
@@ -1684,61 +1684,36 @@ __MARKDOWN_VIEW__
     page.appendChild(hero);
 
     /* ---- 2. The modules ---- */
-    var journey = el("div", { class: "partpick" });
-    var partRow = el("div", { class: "partcards", role: "tablist", "aria-label": "Parts of the course" });
-    var partMods = el("div", { class: "partmods" });
-    var partLists = {}, partTabs = [], curPartId = currentPartId(null);
+    var journey = el("div", { class: "partcards", "aria-label": "Parts of the course" });
     function partTime(mods) {
       var mins = 0, other = false;
       mods.forEach(function (m) { var t = /(\d+)\s*min/.exec(m.time || ""); if (t) mins += parseInt(t[1], 10); else other = true; });
       if (other && !mins) return "2 days";
       if (mins < 60) return "~" + mins + " min";
-      var half = Math.round(mins / 30) / 2;
-      return "~" + half + " h";
+      return "~" + (Math.round(mins / 30) / 2) + " h";
     }
-    function pickPart(id) {
-      partTabs.forEach(function (t) {
-        var on = t.id === id;
-        t.btn.setAttribute("aria-selected", on ? "true" : "false");
-        t.btn.classList.toggle("on", on);
-        t.list.hidden = !on;
-      });
+    /* Where a part card takes you: the first module in it you have not opened yet, else the first you have not finished. */
+    function entryOf(mods) {
+      function opened(m) { return Object.keys(state.visited || {}).some(function (k) { return state.visited[k] && k.split(".")[0] === m.id; }); }
+      var m = mods.filter(function (x) { return !opened(x); })[0]
+        || mods.filter(function (x) { return doneCount(x) < x.done.length; })[0] || mods[0];
+      return "#" + m.id + "." + m.steps[0].key;
     }
+    var curPartId = currentPartId(null);
     (DATA.parts || [{ id: "all", label: "The modules", modules: MODULES.map(function (m) { return m.id; }) }]).forEach(function (part) {
       var mods = part.modules.map(modById).filter(Boolean), total = 0, n = 0;
+      if (!mods.length) return;
       mods.forEach(function (m) { total += m.done.length; n += doneCount(m); });
       var bits = part.label.split(" \u00b7 "), kicker = bits.length > 1 ? bits[0] : "", title = bits[bits.length - 1];
-      var list = el("ol", { class: "mods7" });
-      part.modules.forEach(function (id) { partLists[id] = list; });
-      var btn = el("button", { type: "button", class: "partcard" + (part.id === "close" ? " team" : ""), role: "tab", title: part.blurb || "" }, [
+      journey.appendChild(el("a", { class: "partcard" + (part.id === "close" ? " team" : "") + (part.id === curPartId ? " on" : ""), href: entryOf(mods), title: part.blurb || "" }, [
         el("span", { class: "top" }, [el("span", { class: "kick", text: kicker || "\u00a0" }), el("span", { class: "meta", text: n + "/" + total })]),
         el("strong", { text: title }),
         el("span", { class: "meta", text: (mods.length === 1 ? "1 module" : mods.length + " modules") + " \u00b7 " + partTime(mods) }),
         el("span", { class: "bar", title: n + " of " + total + " done" }, [el("span", { style: "width:" + (total ? Math.round(100 * n / total) : 0) + "%" })])
-      ]);
-      (function (pid) { btn.addEventListener("click", function () { pickPart(pid); }); })(part.id);
-      partTabs.push({ id: part.id, btn: btn, list: list });
-      partRow.appendChild(btn);
-      partMods.appendChild(list);
-    });
-    journey.appendChild(partRow);
-    journey.appendChild(partMods);
-    pickPart(curPartId);
-    MODULES.forEach(function (m) {
-      var total = m.done.length, n = doneCount(m), pct = total ? Math.round(100 * n / total) : 0;
-      var done = total && n === total;
-      (partLists[m.id] || journey).appendChild(el("li", { class: [m.id === "m6" ? "team" : "", done ? "done" : ""].join(" ").trim(), style: "--mt: var(--mt-" + m.id + ")" }, [
-        el("a", { href: "#" + m.id + "." + m.steps[0].key, title: TAGLINES[m.id] || m.summary }, [
-          el("div", { class: "top" }, [el("span", { class: "num", text: done ? "\u2713" : String(parseInt(m.num, 10)) }), el("span", { class: "meta", text: m.id === "m6" ? "2 days" : m.time })]),
-          el("strong", { text: m.id === "m0" ? "Orientation" : m.title }),
-          FUN[m.id] ? el("span", { class: "fun", text: FUN[m.id] }) : null,
-          el("span", { class: "tag", text: TAGLINES[m.id] || m.summary }),
-          el("div", { class: "bar", title: n + " of " + total + " done" }, [el("span", { style: "width:" + pct + "%" })])
-        ])
       ]));
     });
     page.appendChild(el("section", { class: "card block", "aria-label": "The modules" }, [
-      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Pick a part to see its modules." })]),
+      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Pick a part. It opens at the first module in it you haven\u2019t read yet." })]),
       journey
     ]));
 

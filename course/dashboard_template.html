@@ -74,6 +74,28 @@ __MARKED__</script>
   :root[data-theme="solarized"] .prose :not(pre) > code { color: #2aa198; }
   :root[data-theme="solarized"] .prose a { color: #268bd2; }
 
+  /* ---- flashcards in the self-check ---- */
+  .fc-deck { margin: 14px 0 26px; }
+  .fc-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 16px; align-items: stretch; }
+  .fc-card { display: block; width: 100%; min-height: 210px; padding: 16px 20px 18px; text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 0 var(--line), 0 10px 24px rgba(15, 40, 48, 0.07); transition: transform .13s ease-in, border-color .15s; }
+  .fc-card:hover, .fc-card:focus-visible { border-color: var(--well-on); }
+  .fc-card.back { background: var(--teal-soft); border-color: var(--well-on); }
+  .fc-card.turning { transform: rotateY(88deg); }
+  .fc-card:disabled { cursor: default; }
+  .fc-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .fc-q { font-size: 1.12em; line-height: 1.45; }
+  .fc-a > :first-child { margin-top: 0; } .fc-a > :last-child { margin-bottom: 0; }
+  .fc-hint { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .fc-pile { position: relative; display: grid; align-content: center; justify-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: 12px; }
+  .fc-pile strong { font-family: var(--font-head); font-size: 22px; color: var(--ink); }
+  .fc-pile.n0 { border-style: dashed; background: none; }
+  .fc-pile.n2 { box-shadow: 4px 4px 0 -1px var(--surface-2), 4px 4px 0 0 var(--line); }
+  .fc-pile.n3 { box-shadow: 4px 4px 0 -1px var(--surface-2), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--surface-2), 8px 8px 0 0 var(--line); }
+  .fc-pile.done strong { color: var(--good); }
+  .fc-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+  .fc-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 700px) { .fc-row { grid-template-columns: 1fr 1fr; } .fc-card { grid-column: 1 / -1; grid-row: 1; min-height: 180px; } .fc-pile { grid-auto-flow: column; gap: 8px; padding: 6px; } .fc-pile.n2, .fc-pile.n3 { box-shadow: none; } }
+
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
@@ -1375,7 +1397,90 @@ __MARKDOWN_VIEW__
     });
     if (!noLink && basePath !== DATA.dictionary_path) linkTerms(box);
     formatCourseProse(box, { el: el, figureRatio: figureRatio, figureLauncher: figureLauncher, copyBlock: copyMarkdownBlock });
+    flashDeck(box);
     return box;
+  }
+
+  /* The self-check's questions as a deck of cards: one at a time, flip to see the answer, then on to the next.
+     The page supplies a heading "Then: check yourself" followed by pairs of a bold question and a <details> answer. */
+  function flashDeck(box) {
+    var head = Array.prototype.filter.call(box.querySelectorAll("h3"), function (h) { return /check yourself/i.test(h.textContent); })[0];
+    if (!head) return;
+    var cards = [], nodes = [], node = head.nextElementSibling, lead = null;
+    while (node && node.tagName !== "H3") { nodes.push(node); node = node.nextElementSibling; }
+    nodes.forEach(function (n, i) {
+      if (n.tagName === "DETAILS") {
+        var q = nodes[i - 1];
+        if (!q || q.tagName !== "P") return;
+        var answer = el("div", { class: "fc-a" });
+        Array.prototype.slice.call(n.childNodes).forEach(function (c) { if (c.tagName !== "SUMMARY") answer.appendChild(c); });
+        var question = el("div", { class: "fc-q" });
+        question.innerHTML = q.innerHTML.replace(/^\s*<strong>\s*\d+\.\s*/, "<strong>");
+        cards.push({ q: question, a: answer, qNode: q, aNode: n });
+      } else if (!lead && n.tagName === "P" && !(nodes[i + 1] && nodes[i + 1].tagName === "DETAILS")) lead = n;
+    });
+    if (cards.length < 2) return;
+    cards.forEach(function (c) { c.qNode.remove(); c.aNode.remove(); });
+
+    var at = 0, flipped = false;
+    var todo = el("div", { class: "fc-pile", "aria-hidden": "true" }), done = el("div", { class: "fc-pile done", "aria-hidden": "true" });
+    var face = el("div", { class: "fc-face" }), side = el("span", { class: "fc-side" }), count = el("span", { class: "fc-count" });
+    var card = el("button", { type: "button", class: "fc-card" }, [el("span", { class: "fc-top" }, [side, count]), face]);
+    var prev = el("button", { type: "button", class: "btn", text: "\u2190 Previous" });
+    var flip = el("button", { type: "button", class: "btn primary" });
+    var next = el("button", { type: "button", class: "btn" });
+    var status = el("span", { class: "fc-status", role: "status", "aria-live": "polite" });
+    function pile(elm, n, label) {
+      elm.textContent = "";
+      elm.className = elm.className.replace(/ n\d/g, "") + " n" + Math.min(n, 3);
+      elm.appendChild(el("strong", { text: String(n) }));
+      elm.appendChild(el("span", { text: label }));
+    }
+    function paint() {
+      var finished = at >= cards.length;
+      face.textContent = "";
+      if (finished) {
+        side.textContent = "Done"; count.textContent = "";
+        face.appendChild(el("div", { class: "fc-q" }, [el("strong", { text: "That was the last card." })]));
+        face.appendChild(el("p", { class: "fc-hint", text: "Any you got wrong are the parts of the chapter to read again." }));
+      } else {
+        side.textContent = flipped ? "Answer" : "Question";
+        count.textContent = (at + 1) + " of " + cards.length;
+        face.appendChild(flipped ? cards[at].a : cards[at].q);
+        if (!flipped) face.appendChild(el("p", { class: "fc-hint", text: "Say your answer, then turn the card." }));
+      }
+      card.classList.toggle("back", flipped && !finished);
+      card.disabled = finished;
+      pile(todo, Math.max(0, cards.length - at - (finished ? 0 : 1)), "to go");
+      pile(done, Math.min(at, cards.length), "done");
+      flip.textContent = finished ? "Start again" : (flipped ? "Show the question" : "Turn the card");
+      next.textContent = at >= cards.length - 1 ? "Finish \u2192" : "Next card \u2192";
+      next.style.display = finished ? "none" : "";
+      prev.disabled = at === 0;
+      status.textContent = finished ? "All cards done." : "Card " + (at + 1) + " of " + cards.length + ", " + (flipped ? "answer" : "question") + ".";
+    }
+    function turn(change) {
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still) { change(); paint(); return; }
+      card.classList.add("turning");
+      setTimeout(function () { change(); paint(); card.classList.remove("turning"); }, 130);
+    }
+    function doFlip() { if (at >= cards.length) turn(function () { at = 0; flipped = false; }); else turn(function () { flipped = !flipped; }); }
+    card.addEventListener("click", doFlip);
+    flip.addEventListener("click", doFlip);
+    next.addEventListener("click", function () { turn(function () { at = Math.min(cards.length, at + 1); flipped = false; }); });
+    prev.addEventListener("click", function () { turn(function () { at = Math.max(0, at - 1); flipped = false; }); });
+    var deck = el("div", { class: "fc-deck" }, [
+      el("div", { class: "fc-row" }, [todo, card, done]),
+      el("div", { class: "fc-bar" }, [prev, flip, next]),
+      status
+    ]);
+    deck.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); if (at < cards.length) next.click(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+    });
+    (lead || head).insertAdjacentElement("afterend", deck);
+    paint();
   }
 
   function copyMarkdownBlock(pre, btn) {

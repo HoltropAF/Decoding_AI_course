@@ -1,4 +1,4 @@
-# Decoding AI · v2.0.1
+# Decoding AI · v2.1.0
 
 <p align="center">
   <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">
@@ -20,7 +20,7 @@
   <img src="docs/img/readme-mobile-chapter.png" alt="A figure in Module 1 showing how a model scores every possible next token, picks one and repeats" width="150">
   <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary's entry for Attention: a short definition, a longer explanation and a drawing" width="150">
   <img src="docs/img/readme-mobile-practice.png" alt="The Try it step of Module 1, catch a model guessing: four small checks you can run in any chat assistant" width="150">
-  <img src="docs/img/readme-mobile-selfcheck.png" alt="The Module 2 self-check: knowledge questions with hidden answers" width="150">
+  <img src="docs/img/readme-mobile-selfcheck.png" alt="The Module 2 self-check: a flashcard with a question, and the piles to go and done" width="150">
 </p>
 
 ## What you'll get out of it

@@ -671,22 +671,26 @@ __MARKED__</script>
   .mods7 .bar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; margin-top: auto; }
   .mods7 .bar span { display: block; height: 100%; background: var(--well-on); }
   .mods7 .team a { background: var(--amber-soft); }
-  .partlist { display: grid; gap: 8px; }
-  .partcard { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
-  .partcard.current { border-color: var(--well-on); }
-  .parthead { display: grid; grid-template-columns: auto minmax(170px, auto) minmax(0, 1fr) auto 90px 34px; gap: 12px; align-items: center; width: 100%; padding: 11px 14px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .parthead:hover, .parthead:focus-visible { background: var(--surface-2); }
-  .parthead .chev { color: var(--muted); transition: transform .15s; font-size: 16px; line-height: 1; }
-  .parthead[aria-expanded="true"] .chev { transform: rotate(90deg); }
-  .parthead .ptitle { font-family: var(--font-head); font-weight: 600; font-size: 15px; white-space: nowrap; }
-  .parthead .pblurb { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .parthead .pmeta, .parthead .pcount { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-  .parthead .pcount { text-align: right; }
-  .parthead .pbar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
-  .parthead .pbar span { display: block; height: 100%; background: var(--well-on); }
-  .partbody { padding: 2px 14px 14px; }
-  .partbody .mods7 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-  @media (max-width: 700px) { .parthead { grid-template-columns: auto minmax(0, 1fr) auto; } .parthead .pblurb, .parthead .pbar, .parthead .pmeta { display: none; } .partbody .mods7 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
+  .partcards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 1100px) { .partcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .partcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .partcard { display: grid; gap: 5px; align-content: start; padding: 10px 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+  .partcard:hover, .partcard:focus-visible { border-color: var(--well-on); transform: translateY(-2px); }
+  .partcard.on { border-color: var(--well-on); box-shadow: inset 0 -3px 0 var(--well-on); background: var(--teal-soft); }
+  .partcard.team { background: var(--amber-soft); }
+  .partcard .top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .partcard .kick, .partcard .meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; letter-spacing: .04em; }
+  .partcard .kick { text-transform: uppercase; }
+  .partcard strong { font-family: var(--font-head); font-size: 15px; line-height: 1.25; }
+  .partcard .tag { font-size: 12px; line-height: 1.4; color: var(--muted); }
+  .partcard .bar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; margin-top: 2px; }
+  .partcard .bar span { display: block; height: 100%; background: var(--well-on); }
+  .partmods { margin-top: 10px; }
+  .partmods .mods7[hidden] { display: none; }
+  .partcard > .meta { white-space: normal; }
+  .partcard { min-width: 0; }
+  .partmods .mods7 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  @media (max-width: 700px) { .partmods .mods7 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
   .navgroup > .partbtn { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px; align-items: center; width: 100%; padding: 8px 8px 3px; background: none; border: 0; cursor: pointer; text-align: left; font-size: 10.5px; }
   .navgroup > .partbtn:hover, .navgroup > .partbtn:focus-visible { color: var(--ink); }
   .navgroup > .partbtn .chev { transition: transform .15s; }
@@ -1431,7 +1435,7 @@ __MARKDOWN_VIEW__
   }
 
   /* The part a reader is in: the open module's, else the last one visited, else the first unfinished. */
-  var sideOpenParts = {};
+  var sideOpenId;   /* undefined: follow where the reader is; null: everything folded; otherwise a part id or "general" */
   function partOf(modId) { return (DATA.parts || []).filter(function (p) { return p.modules.indexOf(modId) >= 0; })[0] || null; }
   function currentPartId(route) {
     var id = null;
@@ -1448,7 +1452,14 @@ __MARKDOWN_VIEW__
     var nav = document.getElementById("nav");
     nav.textContent = "";
 
-    var g0 = el("div", { class: "navgroup compact" }, [el("span", { class: "label", text: "General" })]);
+    var inGeneral = ["dict", "extra", "notes", "res", "find"].indexOf(route.kind) >= 0;
+    var openId = sideOpenId !== undefined ? sideOpenId : (inGeneral ? "general" : currentPartId(route));
+    var generalOpen = openId === "general";
+    var gb = el("button", { type: "button", class: "label partbtn", "aria-expanded": generalOpen ? "true" : "false" }, [
+      el("span", { class: "chev", "aria-hidden": "true", text: "\u203a" }), el("span", { text: "General" }), el("span", { class: "navcount", text: "" })
+    ]);
+    gb.addEventListener("click", function () { sideOpenId = generalOpen ? null : "general"; renderSide(parseRoute()); });
+    var g0 = el("div", { class: "navgroup compact" }, [gb]);
     g0.appendChild(el("a", { class: "navitem" + (route.kind === "dict" ? " active" : ""), href: "#dict", style: "grid-template-columns: minmax(0,1fr) auto" }, [
       el("span", { class: "navtitle", text: "Dictionary" }),
       el("span", { class: "navcount", text: DATA.dictionary.length + " terms" })
@@ -1480,9 +1491,9 @@ __MARKDOWN_VIEW__
     var g1 = el("div", { class: "navgroup" }, [el("span", { class: "label", text: "Course" })]);
     MODULES.forEach(function (m) {
       var n = doneCount(m), active = route.kind === "mod" && route.mod.id === m.id;
-      var part = partOf(m.id), curPart = currentPartId(route);
+      var part = partOf(m.id);
       var grouped = part && part.id !== "start";
-      var open = !grouped || (sideOpenParts[part.id] !== undefined ? sideOpenParts[part.id] : part.id === curPart);
+      var open = !grouped || part.id === openId;
       if (grouped && part.modules[0] === m.id) {
         var pd = 0, pt = 0;
         part.modules.forEach(function (id) { var pm = modById(id); if (pm) { pd += doneCount(pm); pt += pm.done.length; } });
@@ -1491,7 +1502,7 @@ __MARKDOWN_VIEW__
           el("span", { text: part.label }),
           el("span", { class: "navcount", text: pd + "/" + pt })
         ]);
-        (function (pid, isOpen) { pb.addEventListener("click", function () { sideOpenParts[pid] = !isOpen; renderSide(parseRoute()); }); })(part.id, open);
+        (function (pid, isOpen) { pb.addEventListener("click", function () { sideOpenId = isOpen ? null : pid; renderSide(parseRoute()); }); })(part.id, open);
         g1.appendChild(pb);
       }
       if (!open) return;
@@ -1510,6 +1521,7 @@ __MARKDOWN_VIEW__
     sbox.addEventListener("keydown", function (e) { if (e.key === "Enter" && sbox.value.trim()) go("find." + encodeURIComponent(sbox.value.trim())); });
     nav.insertBefore(el("div", { class: "navsearch" }, [sbox]), nav.firstChild);
     nav.appendChild(g1);
+    if (!generalOpen) while (g0.children.length > 1) g0.removeChild(g0.lastChild);
     nav.appendChild(g0);   /* general links sit below the course */
 
 
@@ -1657,54 +1669,61 @@ __MARKDOWN_VIEW__
     hero.appendChild(el("div", { class: "text" }, [
       el("span", { class: "label", text: returning ? "Welcome back" : "Start here" }),
       el("h2", { class: "hello", text: returning ? "Good to see you again." : "Hello, and welcome!" }),
-      returning ? el("p", { class: "lead", text: "Pick up where you left off, or open another part below." }) : null,
-      returning ? null : el("p", { class: "lead", html: "Welcome to <strong>Decoding AI</strong>, the AI whisperer\u2019s guide to intelligence: a course we do together, as colleagues and friends, about using AI tools well in our lipidomics, metabolomics, RNA-seq and immunology work." }),
-      returning ? null : el("p", { text: "The goal isn't to build AI, but to use it well: to understand roughly how it works, to know the current debates and its limits, to use it in your daily work, and to prompt it so you get what you need. No programming needed. Every module reads like a chapter of a friendly textbook, from “what is a token?” to a team hackathon. Take your time, grab a coffee, and skip what you already know. No exams, no grades, no stupid questions." }),
+      el("p", { class: "lead", html: "Welcome to <strong>Decoding AI</strong>, the AI whisperer\u2019s guide to intelligence: a course we do together, as colleagues and friends, about using AI tools well in our lipidomics, metabolomics, RNA-seq and immunology work." }),
+      el("p", { text: "The goal isn't to build AI, but to use it well: to understand roughly how it works, to know the current debates and its limits, to use it in your daily work, and to prompt it so you get what you need. No programming needed. Every module reads like a chapter of a friendly textbook, from “what is a token?” to a team hackathon. Take your time, grab a coffee, and skip what you already know. No exams, no grades, no stupid questions." }),
       el("div", { class: "actions" }, [primary,
         s.next && (!last || last.mod.id !== s.next.id) ? el("a", { class: "btn big", href: "#" + s.next.id + "." + s.next.steps[0].key, text: "First unfinished: Module " + parseInt(s.next.num, 10) }) : null,
-        returning ? null : el("a", { class: "btn big", href: "#m1.guide", text: "New to AI? Start with the basics" })]),
-      returning ? null : el("div", { class: "golinks", "aria-label": "Quick links" }, [
+        el("a", { class: "btn big", href: "#m1.guide", text: "New to AI? Start with the basics" })]),
+      el("div", { class: "golinks", "aria-label": "Quick links" }, [
         el("a", { href: "#res.about", text: "About & how to use it" }),
         el("a", { href: "#dict", text: "Dictionary" }),
         el("a", { href: "#res.references", text: "References" })
       ])
     ]));
-    if (!returning) hero.appendChild(tokenStrip());
+    hero.appendChild(tokenStrip());
     page.appendChild(hero);
 
     /* ---- 2. The modules ---- */
-    var journey = el("div", { class: "partlist" });
-    var partLists = {}, curPartId = currentPartId(null);
+    var journey = el("div", { class: "partpick" });
+    var partRow = el("div", { class: "partcards", role: "tablist", "aria-label": "Parts of the course" });
+    var partMods = el("div", { class: "partmods" });
+    var partLists = {}, partTabs = [], curPartId = currentPartId(null);
     function partTime(mods) {
       var mins = 0, other = false;
       mods.forEach(function (m) { var t = /(\d+)\s*min/.exec(m.time || ""); if (t) mins += parseInt(t[1], 10); else other = true; });
-      if (other && !mins) return mods[0].time;
+      if (other && !mins) return "2 days";
       var h = Math.floor(mins / 60), r = mins % 60;
       return "about " + (h ? h + " h" + (r ? " " + r + " min" : "") : r + " min");
+    }
+    function pickPart(id) {
+      partTabs.forEach(function (t) {
+        var on = t.id === id;
+        t.btn.setAttribute("aria-selected", on ? "true" : "false");
+        t.btn.classList.toggle("on", on);
+        t.list.hidden = !on;
+      });
     }
     (DATA.parts || [{ id: "all", label: "The modules", modules: MODULES.map(function (m) { return m.id; }) }]).forEach(function (part) {
       var mods = part.modules.map(modById).filter(Boolean), total = 0, n = 0;
       mods.forEach(function (m) { total += m.done.length; n += doneCount(m); });
-      var open = part.id === curPartId || part.id === "all";
+      var bits = part.label.split(" \u00b7 "), kicker = bits.length > 1 ? bits[0] : "", title = bits[bits.length - 1];
       var list = el("ol", { class: "mods7" });
       part.modules.forEach(function (id) { partLists[id] = list; });
-      var head = el("button", { type: "button", class: "parthead", "aria-expanded": open ? "true" : "false" }, [
-        el("span", { class: "chev", "aria-hidden": "true", text: "\u203a" }),
-        el("span", { class: "ptitle", text: part.label }),
-        el("span", { class: "pblurb", text: part.blurb || "" }),
-        el("span", { class: "pmeta", text: (mods.length === 1 ? "1 module" : mods.length + " modules") + " \u00b7 " + partTime(mods) }),
-        el("span", { class: "pbar", title: n + " of " + total + " done" }, [el("span", { style: "width:" + (total ? Math.round(100 * n / total) : 0) + "%" })]),
-        el("span", { class: "pcount", text: n + "/" + total })
+      var btn = el("button", { type: "button", class: "partcard" + (part.id === "close" ? " team" : ""), role: "tab", title: part.blurb || "" }, [
+        el("span", { class: "top" }, [el("span", { class: "kick", text: kicker || "\u00a0" }), el("span", { class: "meta", text: n + "/" + total })]),
+        el("strong", { text: title }),
+        el("span", { class: "tag", text: part.blurb || "" }),
+        el("span", { class: "meta", text: (mods.length === 1 ? "1 module" : mods.length + " modules") + " \u00b7 " + partTime(mods) }),
+        el("span", { class: "bar", title: n + " of " + total + " done" }, [el("span", { style: "width:" + (total ? Math.round(100 * n / total) : 0) + "%" })])
       ]);
-      var body = el("div", { class: "partbody" }, [list]);
-      if (!open) body.hidden = true;
-      head.addEventListener("click", function () {
-        var isOpen = head.getAttribute("aria-expanded") === "true";
-        head.setAttribute("aria-expanded", isOpen ? "false" : "true");
-        body.hidden = isOpen;
-      });
-      journey.appendChild(el("div", { class: "partcard" + (part.id === curPartId ? " current" : "") }, [head, body]));
+      (function (pid) { btn.addEventListener("click", function () { pickPart(pid); }); })(part.id);
+      partTabs.push({ id: part.id, btn: btn, list: list });
+      partRow.appendChild(btn);
+      partMods.appendChild(list);
     });
+    journey.appendChild(partRow);
+    journey.appendChild(partMods);
+    pickPart(curPartId);
     MODULES.forEach(function (m) {
       var total = m.done.length, n = doneCount(m), pct = total ? Math.round(100 * n / total) : 0;
       var isHere = last && last.mod.id === m.id, done = total && n === total;
@@ -1719,7 +1738,7 @@ __MARKDOWN_VIEW__
       ]));
     });
     page.appendChild(el("section", { class: "card block", "aria-label": "The modules" }, [
-      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Four parts, in order. The one you are in is open; click another to look inside." })]),
+      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Four parts, in order. Pick a part to see its modules; the one you are in is already chosen." })]),
       journey
     ]));
 
@@ -3104,6 +3123,7 @@ __DICTIONARY_VIEW__
     else if (route.kind === "finish") renderFinish(main);
     else { renderStart(main); main.appendChild(aiBanner()); }
     decorateHeader(main, route);
+    sideOpenId = undefined;   /* a new page: the menu follows the reader again */
     renderSide(route);
     themeFigures();
     document.body.classList.toggle("reading", route.kind === "mod" && route.step && rendererFor(route.step) === "chapter");

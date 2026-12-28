@@ -1,7 +1,7 @@
-# Decoding AI · v2.2.6
+# Decoding AI · v2.3.0
 
 <p align="center">
-  <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">
+  <img src="docs/img/headers/lights-on.svg" alt="A little cell shines a torch on the name Decoding AI. The AI whisperer’s guide to intelligence." width="760">
 </p>
 
 <p align="center">

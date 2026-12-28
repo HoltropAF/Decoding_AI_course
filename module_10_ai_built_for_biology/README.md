@@ -97,6 +97,8 @@ the sequences all along.
 
 ## 2. And if the language is the cell?
 
+![Cells, meet AI. Four cells under a microscope, and a robot in disguise.](../figures/scenes/spot-the-robot.svg)
+
 ### What is a single-cell foundation model?
 
 If proteins can be a language, why not cells? A single-cell RNA-seq profile

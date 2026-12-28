@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = ROOT / "docs" / "wiki"
 SITE = "https://github.com/HoltropAF/Decoding_AI_course"
-PICTURE = re.compile(r'(src="|\]\()((?:images|\.\./img)/[^")\s]+)')
+PICTURE = re.compile(r'(src="|\]\()((?:images|\.\./img|\.\./\.\./figures)/[^")\s]+)')
 
 
 def online(match: re.Match) -> str:

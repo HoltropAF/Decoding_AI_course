@@ -208,6 +208,9 @@ __MARKED__</script>
   .finish-hero { padding-bottom: 38px; }
   .finish-hero { position: relative; overflow: hidden; display: grid; padding: 28px 26px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(ellipse 60% 100% at 100% 0%, var(--teal-soft), var(--surface) 100%); }
   .finish-hero > svg { position: absolute; right: -40px; top: -20px; width: 420px; height: auto; opacity: .35; pointer-events: none; }
+  .finish-hero .hero-scene { position: relative; display: block; width: 100%; max-width: 620px; height: auto; margin-top: 18px; }
+  .welcome .hero-scene { position: relative; z-index: 1; display: block; width: 260px; height: auto; }
+  @media (min-width: 1250px) { .welcome.netted.has-scene > .text { padding-right: 400px; } .welcome.netted.has-scene > .text > .actions { margin-right: -400px; } .welcome .hero-scene { position: absolute; right: 30px; top: 74px; width: 390px; } .welcome.has-scene svg.net { opacity: .28; } }
   .finish-hero .text { position: relative; display: grid; gap: 10px; max-width: 640px; }
   .finish-hero h2 { font-size: 30px; color: var(--teal); margin: 0; }
   #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
@@ -499,6 +502,8 @@ __MARKED__</script>
   .prose li.tick input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; vertical-align: -2px; margin-right: 6px; }
   .prose img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
   /* Figures: centred on their own line by default; beside the text only when enough running text follows. */
+  .prose p.scene { max-width: 860px; margin: 20px auto 22px; clear: both; }
+  .prose p.scene img { display: block; width: 100%; height: auto; border: 0; padding: 0; background: none; }
   .prose figure.fig { margin: 20px auto 22px; max-width: 860px; clear: both; }
   .prose figure.fig img { cursor: zoom-in; }
   .prose figure.fig.full { max-width: none; width: 100%; }
@@ -1778,8 +1783,9 @@ __MARKDOWN_VIEW__
     var primary = last
       ? el("a", { class: "btn primary big", href: "#" + state.last, text: "Continue: Module " + parseInt(last.mod.num, 10) + " · " + (last.sub !== null && state.lastTitle ? state.lastTitle.replace(/^\d+\.\s*/, "") : last.step.label) + " →" })
       : el("a", { class: "btn primary big", href: "#m0.guide", text: "Begin with the orientation →" });
-    var hero = el("section", { class: "welcome netted", "aria-label": "Welcome" });
+    var hero = el("section", { class: "welcome netted has-scene", "aria-label": "Welcome" });
     hero.innerHTML = networkSvg(520, 340, 60, 11, 10, [5, 17, 30, 44]);
+    hero.appendChild(el("img", { class: "hero-scene", src: DATA.scenes.start, alt: "" }));
     hero.appendChild(el("div", { class: "text" }, [
       el("span", { class: "label", text: returning ? "Welcome back" : "Start here" }),
       el("h2", { class: "hello", text: returning ? "Good to see you again." : "Hello, and welcome!" }),
@@ -2823,6 +2829,7 @@ __DOWNLOAD_ADAPTER__
     var again = el("button", { class: "btn", type: "button", text: "🎉 Fire the confetti again", style: "justify-self:start" });
     again.addEventListener("click", confetti);
     hero.querySelector(".text").appendChild(again);
+    hero.appendChild(el("img", { class: "hero-scene", src: DATA.scenes.finish, alt: "" }));
     hero.appendChild(tokenStrip());
     page.appendChild(hero);
     var tiles = el("div", { class: "finish-stats" }, [

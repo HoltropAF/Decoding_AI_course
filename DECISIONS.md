@@ -56,6 +56,8 @@ because that is what it is for, and it is optional.
 `docs/wiki/` holds the wiki pages and their pictures; the wiki is a copy.
 **Why:** the wiki had drifted from the course. In the repository it changes
 in the same commit as the thing it describes.
+**Since 28 December 2026** the copy is made by `.github/workflows/wiki.yml`
+whenever the pages change on `main`, so nobody has to remember it.
 
 ## 2026-10-13 · Status files instead of a prompt log
 

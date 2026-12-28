@@ -75,9 +75,11 @@ name only.
 
 ## Mini-experiment: do standing instructions change behaviour?
 
-*Optional, but this is where it gets fun.* You treat the AI like a new
-lab instrument and find out how well it actually performs. Do it in pairs
-if you can; comparing results is half the fun.
+*Optional, for people who like to measure things.* You treat the AI like a
+new lab instrument and find out how well it actually performs. Nothing
+later in the course depends on it; the rubric table below is an offer, not
+a form to fill in. If you try it, pairs work well: comparing results is
+half the fun.
 
 **Question.** How much do the lab's standing instructions improve adherence
 to our coding standards?
@@ -153,8 +155,7 @@ through with a colleague over coffee.
 
 ## Done when
 
-- [ ] Five to ten standing instructions of your own, in your chat assistant or as a `CLAUDE.md` in a scratch project (public or synthetic data only) <!-- checklist:m3-0 -->
-- [ ] A fresh session demonstrably follows at least three rules <!-- checklist:m3-1 -->
-- [ ] Mini-experiment rubric scored for at least one task per condition <!-- checklist:m3-2 -->
-- [ ] One rule deleted or moved because the experiment showed it was not <!-- checklist:m3-3 -->
-      needed or not followed
+- [ ] You can explain why an AI session starts from zero, and what a standing instruction file changes about that <!-- checklist:m3-4 -->
+- [ ] You know which layer fits which job: a project rule file, a skill, a subagent, or a hook or permission rule <!-- checklist:m3-5 -->
+- [ ] You can tell a vague rule from one a colleague could check, and turn the first into the second <!-- checklist:m3-6 -->
+- [ ] You could tell a colleague why an instruction is only a request, and why secrets and real data never belong in an instruction file <!-- checklist:m3-7 -->

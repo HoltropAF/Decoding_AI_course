@@ -23,8 +23,8 @@ our SOPs.
 > - **Why write instructions down?** Why knowledge in chat windows evaporates, and where the idea of the SOP came from
 > - **How do I write instructions once?** The layers (system prompt, `CLAUDE.md`, skills, subagents, hooks), and how to write rules a model follows and a colleague can check
 > - **How do we share them safely?** Versioned lab standards, and what must never go into an instruction file
-> - **Time:** about 30 minutes of reading, plus about 20 minutes for the practice and 10 to 30 for the self-check
-> - **You need:** Modules 1 to 4, and the chat assistant you already use for work. Nothing to install
+> - **Time:** about 30 minutes of reading, and about 20 minutes more if you want to try things; the self-check takes 10 to 30
+> - **You need:** nothing at all for the reading, though Modules 1 to 4 help. If you want to try things, the chat assistant you already use for work is enough; nothing to install
 
 > **Good to know:** you don't need to program to get a lot out of this
 > chapter. The chat apps have the same idea built in: ChatGPT's *custom
@@ -80,7 +80,7 @@ There's no single right answer, but common ones in our kind of work are:
 touch anything in Data/raw", "set a random seed", "use our DESeq2
 thresholds", "explain what the code does in a comment", "don't install
 packages without asking". Each of those is a candidate first rule for your
-instruction file. Keep your three; you'll use them in the exercise.
+instruction file. Keep your three; they come back in the Try it section.
 
 </details>
 
@@ -317,9 +317,9 @@ Here's what that looks like in practice, as a before and after:
 <!-- speak: A table comparing vague rules with specific ones. Instead of "write reproducible code": set a seed at the top of every script that uses randomness. Instead of "be careful with data": never write to the Data folder, outputs go to the Processing output folder. Instead of "document your work": every new folder in Processing gets a README. Instead of "use good statistics": report adjusted p-values with the agreed thresholds. -->
 
 > **Tip:** the template in `templates/CLAUDE.md` (shown in this module's
-> Exercise step) is a ready-made starting point for Python and R
+> Try it step) is a ready-made starting point for Python and R
 > bioinformatics projects. Copy it, delete what doesn't apply, and add your
-> own three rules. The exercise asks you to read it critically first.
+> own three rules. The Try it section suggests reading it critically first.
 
 <details class="think"><summary>Pause and think: why would "explain the why in one clause" make a model follow a rule better?</summary>
 
@@ -478,24 +478,26 @@ an AI *look* at your data without letting it *touch* it? Prefer a quick recap fi
 
 ---
 
-## Exercise: review a rule file, then write your own
+## Try it: review a rule file, then write your own
 
-Two small things, about 20 minutes together, with nothing to install:
-first you read a rule file critically, then you write a short one for
-yourself and test whether it changes anything. Don't aim for perfect: a
-handful of rules you actually care about is the goal.
+The chapter is complete without this part. If you feel like playing with
+the idea, here are two small things you can try, about 20 minutes
+together, with nothing to install: read a rule file critically, then write
+a short one for yourself and see whether it changes anything. Take the
+steps that interest you and skip the rest. Nothing has to be perfect: a
+handful of rules you actually care about is plenty.
 
 1. Read the lab template, `templates/CLAUDE.md` (shown in this step). Pick
    three rules and put each to the thirty-second test from *What makes a
-   good rule?*: could a colleague check whether it was followed? Find at
-   least one you would sharpen, and rewrite it.
+   good rule?*: could a colleague check whether it was followed? See
+   whether there is one you would sharpen, and how you would rewrite it.
 2. Find a rule in the template that is only a request but should be a
    guarantee. What would enforce it: a permission rule, a hook, a test?
 3. Cross out what wouldn't apply to your own project, and note what is
    missing. Is there anything in it that should not be in a file that is
    sent to a provider in every session?
-4. Now write five to ten standing instructions for your own work, with the
-   three from the first Pause-and-think question among them. Put them in
+4. If you like, write five to ten standing instructions for your own work,
+   with the three from the first Pause-and-think question among them. Put them in
    the custom instructions of the chat assistant you use for work, or in a
    Project or Gem.
 5. Start a new chat and ask: *"What instructions will you follow?"* Then
@@ -504,7 +506,7 @@ handful of rules you actually care about is the goal.
    them.
 6. Share your best two rules with a colleague. Did they work for them too?
 
-<details class="think"><summary>Pause and think: which rules did you find in steps 1 to 3? Compare with ours once you have your own.</summary>
+<details class="think"><summary>Pause and think: which rules would you pick out in steps 1 to 3? Have a guess before you compare with ours.</summary>
 
 Rules that pass the test easily are the ones with a command or a name in
 them: "paths via `here::here()`; never `setwd()`" can be checked by
@@ -521,8 +523,8 @@ data values, because the file travels with every request.
 
 ### Going further (optional)
 
-If you already use Claude Code or a similar coding agent, the same
-practice works on files. Copy `templates/CLAUDE.md` into a scratch copy of
+If you already use Claude Code or a similar coding agent, you can play
+the same game with files. Copy `templates/CLAUDE.md` into a scratch copy of
 the ENCORE template project, or a project that contains only public or
 synthetic data. Not into a real project (yet): a copy of a real project
 still contains its unpublished documentation, and a cloud agent sends every
@@ -537,8 +539,8 @@ the session with the *wrap-up* skill from the Examples. Once you've set up
 the deny rules from Module 7 (part 3) and checked what your account type
 allows, you can use the file on your own work.
 
-**Done when** a fresh session demonstrably follows at least three rules
-from your file without being reminded.
+If you tried it, you will have seen which of your rules a fresh session
+follows without being reminded, and which ones it quietly drops.
 
 ---
 

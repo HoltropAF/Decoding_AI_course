@@ -6,33 +6,33 @@ Everything the course holds, in the order you meet it. To see how the dashboard 
   <img src="images/home.png" width="700" alt="The start page: the module cards grouped as Start here, Part 1 Understand it, Part 2 Use it well, Part 3 Go further and the team event">
 </p>
 
-Each module is a chapter to read, a short practice, a self-check and a wrap-up. Reading takes 30 to 70 minutes a chapter. The modules come in three parts. If you are new to AI, Parts 1 and 2 are the course: after Module 4 you know how it works, what is safe, how to ask and how to check. Part 3 shows what is possible beyond a chat window.
+Each module is a chapter to read, followed by a Try it and a self-check for those who want them, and a wrap-up. Reading takes 30 to 70 minutes a chapter, roughly five to six hours for Modules 1 to 7 together and three to four for Parts 1 and 2; more if you try things and do the self-checks. The modules come in three parts. If you are new to AI, Parts 1 and 2 are the course: after Module 4 you know how it works, what is safe, how to ask and how to check. Part 3 shows what is possible beyond a chat window.
 
 **Orientation** (30 minutes). What the course is for, how it works, and the one ground rule: unpublished and patient data do not go into a tool your institution hasn't approved.
 
 ### Part 1 · Understand it
 
-**1 · Foundations.** What we mean by AI and where language models sit in the family, how a model writes one token at a time, how it learned, why it invents things, and seven myths. The practice: catch a model guessing, with four small checks in a chat window.
+**1 · Foundations.** What we mean by AI and where language models sit in the family, how a model writes one token at a time, how it learned, why it invents things, and seven myths. To try, if you like: catch a model guessing, with four small checks in a chat window.
 
-**2 · Using AI safely.** Where your data goes when you press Enter, four data classes and what each may be used with, which tool suits which job, and the debates: watermarks and the EU rules, authorship, bias, energy. The practice: classify ten everyday items before you paste them, and check the settings of one account.
+**2 · Using AI safely.** Where your data goes when you press Enter, four data classes and what each may be used with, which tool suits which job, and the debates: watermarks and the EU rules, authorship, bias, energy. To try, if you like: classify ten everyday items before you paste them, and check the settings of one account.
 
 ### Part 2 · Use it well
 
-**3 · Prompting & Context.** Why the way you ask matters, what goes into a good prompt, which techniques help, and how to let the AI ask its questions first. The practice: the same gene list with a bare prompt and a full briefing, side by side.
+**3 · Prompting & Context.** Why the way you ask matters, what goes into a good prompt, which techniques help, and how to let the AI ask its questions first. To try, if you like: the same gene list with a bare prompt and a full briefing, side by side.
 
-**4 · Making it reliable.** How to test a prompt instead of trusting it, how to get answers a script can check, the yes-man reflex, prompt injection, everyday uses in the lab, and a table of thirteen limits with a way around each. The practice: be the last check on an answer that looks right and isn't.
+**4 · Making it reliable.** How to test a prompt instead of trusting it, how to get answers a script can check, the yes-man reflex, prompt injection, everyday uses in the lab, and a table of thirteen limits with a way around each. To try, if you like: be the last check on an answer that looks right and isn't.
 
 ### Part 3 · Go further
 
-**5 · Skills & Standards.** Standing instructions: write your rules once so every chat, and every colleague, starts from them. Five example skills to read and adapt. The practice: review a rule file, then write five to ten lines of your own.
+**5 · Skills & Standards.** Standing instructions: write your rules once so every chat, and every colleague, starts from them. Five example skills to read and adapt. To try, if you like: review a rule file, then write five to ten lines of your own.
 
-**6 · MCP & Data.** How an AI tool looks things up in files and databases, what "read-only" does and doesn't promise, and a security checklist. The practice: read a sample configuration and work out, for each connection, what it can read, whether it could change anything, and where the data ends up.
+**6 · MCP & Data.** How an AI tool looks things up in files and databases, what "read-only" does and doesn't promise, and a security checklist. To try, if you like: read a sample configuration and work out, for each connection, what it can read, whether it could change anything, and where the data ends up.
 
-**7 · Agents & Subagents.** Research modes, agents and subagents: what they are, when one is worth it, and how to check the work. Two example agents to read. The practice: review an agent file the way you'd review a colleague's script, and check three claims of a research report by hand.
+**7 · Agents & Subagents.** Research modes, agents and subagents: what they are, when one is worth it, and how to check the work. Two example agents to read. To try, if you like: review an agent file the way you'd review a colleague's script, and check three claims of a research report by hand.
 
-### Team event
+### Team event (optional)
 
-**8 · Hackathon.** Two days in teams of two to four, with an evaluation plan written before you build.
+**8 · Hackathon.** An optional closing event: two days in teams of two to four, with an evaluation plan written before you build. The course is complete without it.
 
 ## The hackathon tracks
 
@@ -87,7 +87,7 @@ Two optional, more technical pages. **Inside the model** is about what researche
 
 <img src="images/search.png" align="left" hspace="14" width="430" alt="Search results for hallucination: one Dictionary entry and eight places in the course, each with the matching sentence">
 
-The search field in the sidebar looks through every chapter, exercise, self-check, extra page, the references and the Dictionary. Results show the sentence that matched and take you to the right part.
+The search field in the sidebar looks through every chapter, Try it, self-check, extra page, the references and the Dictionary. Results show the sentence that matched and take you to the right part.
 
 <br clear="all">
 

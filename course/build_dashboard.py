@@ -2,7 +2,7 @@
 """Build course/dashboard.html from the course Markdown files.
 
 Browsers do not let a double-clicked HTML file read other files from disk,
-so this script packs the content of every slide deck, guide, exercise,
+so this script packs the content of every slide deck, guide, try-it page,
 self-check and resource into the dashboard. Participants only need to open
 course/dashboard.html; no server or installation is required.
 
@@ -52,7 +52,7 @@ M3_INTRO = r"""These are five skills to copy and adapt. A skill is a recipe the 
 
 Each part below explains what the skill makes the assistant do, and ends with the complete skill file. Starting one takes a minute. Make a folder with the skill's name, save the file in it as `SKILL.md` (for example `omics-analysis/SKILL.md`), and put that folder in `~/.claude/skills/` (on Windows `C:\Users\<you>\.claude\skills\`) for all your projects, or in `.claude/skills/` inside a project. Claude Code then uses it by itself when a task matches; type `/omics-analysis` to be sure. No Claude Code? Paste the text below the `---` header into a Project in Claude, ChatGPT or Copilot.
 
-How skills work, and how they differ from `CLAUDE.md` and subagents, is in the chapter (part 2). The lab's `CLAUDE.md` template is in the Exercise step, where you turn it into your project's own."""
+How skills work, and how they differ from `CLAUDE.md` and subagents, is in the chapter (part 2). The lab's `CLAUDE.md` template is in the Try it step, where you can turn it into your project's own."""
 
 M4_INTRO = """This is an example configuration file for connecting AI tools to data through MCP, with the four servers described in part 2, *How do I configure a server?*: a read-only filesystem server in a sealed container, the small Reactome lookup server, a lab-internal service reached with a read-only token, and a fetch server for public web pages. It's meant for reading and adapting, not for installing as it is; the paths and names are examples. The second page is the small look-up server itself, for the curious; you don't need to run it.
 
@@ -435,12 +435,12 @@ def build_module(cfg: dict) -> dict:
     readme = read(f"{d}/README.md")
     sc = parse_self_check(read(f"{d}/self_check.md"), cfg["id"])
     hackathon = cfg.get("hackathon", False)
-    # Learn first (information), then practise (optional exercises/trials), then reflect.
+    # Read first (information), then try and check (both optional), then reflect.
     steps = []
     if cfg.get("intro"):
         steps.append({"key": "basics", "label": cfg["intro"][0], "kind": "doc", "phase": "learn",
                       "doc": doc(f"{d}/{cfg['intro'][1]}", cfg["intro"][0])})
-    ex = section(readme, r"Exercise")
+    ex = section(readme, r"^## (?:Try it|Exercise)\b")
     chapter_md = readme.replace(ex.rstrip(), "").rstrip() + chr(10) if ex else readme
     steps.append({"key": "guide", "label": "Hackathon guide" if hackathon else cfg.get("guide_label", "Chapter"), "kind": "doc", "phase": "learn",
                   "doc": doc(f"{d}/README.md", "Chapter", text=chapter_md)})
@@ -452,10 +452,11 @@ def build_module(cfg: dict) -> dict:
     if not cfg.get("no_exercise"):
         parts = []
         if ex:
-            parts.append(doc(f"{d}/README.md", "Exercise instructions", text=ex))
+            parts.append(doc(f"{d}/README.md", "Try it", text=ex))
         for f in cfg["exercise_files"]:
             parts.append(doc(f"{d}/{f}", Path(f).name))
-        steps.append({"key": "exercise", "label": "Exercise", "kind": "docs", "phase": "practice", "docs": parts})
+        # The route key stays "exercise" so saved links and progress keep working.
+        steps.append({"key": "exercise", "label": "Try it", "kind": "docs", "phase": "practice", "docs": parts})
     steps.append({"key": "selfcheck", "label": cfg.get("selfcheck_label", "Self-check"), "kind": "doc",
                   "phase": "apply" if hackathon else "practice",
                   "doc": doc(f"{d}/self_check.md", cfg.get("selfcheck_label", "Self-check"))})

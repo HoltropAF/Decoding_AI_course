@@ -11,13 +11,13 @@ and a chat assistant are all you need. Nothing has to be installed.
 
 | File | What it is for |
 |------|----------------|
-| `dashboard.html` | **The course itself:** every slide deck, guide, exercise, self-check and resource in one page, with your own checklists and notes (stored in your browser only). Generated; do not edit by hand |
+| `dashboard.html` | **The course itself:** every chapter, slide deck, guide, Try it, self-check and resource in one page, with your own checklists and notes (stored in your browser only). Generated; do not edit by hand |
 | `dashboard_template.html`, `build_dashboard.py` | Layout of the dashboard and the script that packs all course files into it |
 | `orientation.md` | The Welcome page of the Orientation in the dashboard: what the course is for, how it works, the ground rule, getting ready |
 | `slides_00_orientation.md` | 30-minute opening session: why, the route, the scientific stance, privacy ground rules |
 | `about.md` | The About page: what the course is, how to use it, and where its limits are |
 | `facilitator_guide.md` | How to run a 2-hour group session centred on discussion; per-module notes and pitfalls |
-| `chapter_recipe.md` | How a chapter and its exercise are built; follow it when editing or adding a module |
+| `chapter_recipe.md` | How a chapter and its *Try it* section are built; follow it when editing or adding a module |
 | `glossary.md`, `glossary_details.md` | Definitions of all terms used in the course, and the longer explanation, example and "see also" for each (the Dictionary) |
 | `timeline.md` | The history stories from all modules in one line, each with a source |
 | `which_tool.md`, `inside_the_model.md`, `ai_built_for_biology.md`, `ai_in_papers_and_grants.md`, `local_models_further.md` | Extra reading pages: optional, for those who want to go deeper |
@@ -36,26 +36,27 @@ Orientation
    │
    ├─ Part 3 · Go further       M5 Skills & Standards ─► M6 MCP & Data ─► M7 Agents & Subagents
    │
-   └─ Team event                M8 Hackathon
+   └─ Team event (optional)     M8 Hackathon
 ```
 
 - **Parts 1 and 2** are the core: after Module 4 a newcomer knows how AI
   works, what is safe, how to ask and how to check. **Part 3** shows what
   is possible beyond a chat window. The parts are defined in `PARTS` in
   `build_dashboard.py`.
-- **Modules 1–7** can be done alone (between one and two hours each) or in
-  group sessions of ~2 hours after reading the chapter at
-  home. Group sessions are recommended: the experiments and critical
-  questions work better with pooled results and discussion.
-- **Module 8** is a team event (2–4 people per team) after everyone has
-  finished Modules 1–7.
-- Suggested pace: one module every one to two weeks; roughly eleven hours in
-  total before the hackathon.
+- **Modules 1–7** can be read alone (30 to 70 minutes a chapter) or
+  talked through in group sessions of ~2 hours after reading the chapter
+  at home. Group sessions are recommended: the critical questions work
+  better in a discussion.
+- **Module 8** is an optional closing team event (2–4 people per team).
+  The course is complete without it.
+- Suggested pace: one module every one to two weeks. Modules 1–7 are
+  roughly five to six hours of reading, and Parts 1 and 2 roughly three to
+  four; more if you try things and do the self-checks.
 - **What you need:** a browser, the dashboard, and a chat assistant your
   work account allows (ChatGPT, Claude, Gemini or Microsoft Copilot). No
   installation and no programming. Running a model on your own laptop, a
   coding agent and the course scripts are optional extras, described in
-  each exercise's "Going further" and on the Extra reading page
+  the "Going further" at the end of a *Try it* and on the Extra reading page
   [*Local models, one step further*](local_models_further.md).
 
 ## Each module reads like a chapter
@@ -70,12 +71,12 @@ end. The recipe is in [`chapter_recipe.md`](chapter_recipe.md).
 |------|------|------|
 | Chapter (read this first) | `README.md` | 30–70 min reading |
 | Extra reading (called *Examples* in Modules 5 and 7) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
-| Exercise: a short practice in a chat assistant or on paper, nothing to install | the *Exercise* section at the end of the README | 10–20 min |
-| Self-check: objectives, knowledge check, mini-experiment, critical questions | `self_check.md` | 10–30 min |
-| Wrap-up: the "done when" list and your notes | in the dashboard | a few minutes |
+| Try it: an invitation to play with one idea in a chat assistant or on paper, nothing to install | the `## Try it: …` section at the end of the README | optional, 10–20 min |
+| Self-check: objectives, knowledge check, critical questions, and an optional mini-experiment | `self_check.md` | optional, 10–30 min |
+| Wrap-up: the "done when" list of what you understand now, and your notes | in the dashboard | a few minutes |
 | Slides with speaker notes (optional recap, or for a group session) | `slides.md` | ~25 min |
 
-Some exercises end with an optional "Going further" that uses a terminal,
+Some *Try it* sections end with an optional "Going further" that uses a terminal,
 a coding tool or a local model; the files for it are in the module's
 `exercises/` and similar folders. It is not part of the main route.
 
@@ -83,19 +84,21 @@ Module 1 opens with the plain-language foundations (parts 1 and 2 of its
 chapter) for anyone new to all of it; later modules add the basics they need
 where they need them.
 
-Nothing is graded. The mini-experiments are there to build the habit of
-measuring AI tools before trusting them.
+Nothing is graded and nothing is required beyond the reading. The
+mini-experiments are optional, for people who like to measure things: they
+show the habit of measuring an AI tool before trusting it.
 
 ## Opening the dashboard
 
 Double-click `course/dashboard.html`; it opens in your browser. Everything
 is inside: pick a module in the sidebar and follow its steps.
 
-- **Learn:** the chapter, then extra reading
-- **Practice (optional):** a short exercise, self-check with mini-experiment
+- **Read:** the chapter, then extra reading
+- **Try (optional):** the Try it step, and the self-check with its
+  optional mini-experiment
 - **Extra:** the slides, as a recap
-- **Reflect:** the Wrap-up step, where you tick off the "done when" items,
-  read back your saved notes, and add new ones
+- **Reflect:** the Wrap-up step, where you tick off what you understand
+  now (the "done when" items), read back your saved notes, and add new ones
 
 Progress, notes and ratings are saved in your browser only; they are not
 shared. Everything the dashboard needs is inside the file: it works
@@ -113,9 +116,12 @@ python course/build_dashboard.py
 
 The script uses only the Python standard library. Objectives, "done when"
 items, the experiment question and the first critical question are read
-from each module's `self_check.md`. Keep the `<!-- checklist:mN-id -->`
-marker with its item when moving or editing it. For a new item, add a
-unique ID prefixed by the module ID, for example `m1-check-settings`.
+from each module's `self_check.md`. "Done when" items say what the reader
+understands ("You can explain…", "You know…"), never which tasks were
+completed. Keep the `<!-- checklist:mN-id -->`
+marker with its item when moving or editing it. For a new or substantially
+different item, add a unique ID prefixed by the module ID, for example
+`m1-check-settings`, and never reuse a retired ID for another statement.
 Ordinary Markdown checklist entries keep their ticks when reordered
 within a document. Changing an ordinary item's wording makes it a new
 item for progress tracking.

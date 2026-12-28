@@ -27,8 +27,9 @@ Where our data goes, what may go where, and what AI leaves behind
 
 <!--
 Session plan (about 90 min): 5 min recap of Module 1, 35 min slides,
-20 min exercise (classify ten items in pairs, check one account's
-settings), 30 min discussion.
+20 min to try it together (classify ten items in pairs; a look at one
+account's settings for those who want), 30 min discussion of where people
+disagreed.
 -->
 
 ---
@@ -247,11 +248,12 @@ Pick two for group discussion (10 min). The others are in self_check.md.
 
 # Done when
 
-Data classes known by heart · privacy settings checked · ten items classified · experiment table filled
+You can explain the four data classes · where your text goes and which settings matter · why removing IDs doesn't lower the class · what a watermark can and cannot show
 
 **Next:** Module 3 – Prompting & Context
 
 <!--
-Ask for the confidence re-rating in the dashboard. Homework: finish the
-mini-experiment if not done.
+Ask for the confidence re-rating in the dashboard. The Try it section and
+the mini-experiment are there for whoever is curious; next time, ask what
+people noticed, not who did what.
 -->

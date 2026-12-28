@@ -80,10 +80,12 @@ on the network. HTTP is for remote or shared services.
 
 ## Mini-experiment: does grounding reduce errors?
 
-*Optional, but this is where it gets fun.* You treat the AI like a new
-lab instrument and find out how well it actually performs. Do it in pairs
-if you can; comparing results is half the fun. It takes about 20 minutes
-and needs only the chat assistant you already use and a browser.
+*Optional, for people who like to measure things.* You treat the AI like a
+new lab instrument and find out how well it actually performs. Nothing
+later in the course depends on it; the scoring table below is an offer,
+not a form to fill in. If you try it, pairs work well: comparing results
+is half the fun. It takes about 20 minutes and needs only the chat
+assistant you already use and a browser.
 
 **Question.** How accurate are the Reactome pathways a model names for a
 gene from memory, compared with the same model when it looks them up?
@@ -167,7 +169,7 @@ through with a colleague over coffee.
 
 ## Done when
 
-- [ ] The sample configuration read, with the three questions answered for each of its four servers <!-- checklist:m4-0 -->
-- [ ] The configuration held against the security checklist, and the gap it leaves open written down <!-- checklist:m4-1 -->
-- [ ] Mini-experiment scored for at least four genes <!-- checklist:m4-2 -->
+- [ ] You can explain what MCP is and who decides: the model asks, the host application decides and executes <!-- checklist:m4-4 -->
+- [ ] You know the three questions to ask of any server or connector: what can it read, could it change anything, and where does what it reads end up <!-- checklist:m4-5 -->
+- [ ] You could tell a colleague why read-only is not the same as private <!-- checklist:m4-6 -->
 - [ ] You can list three MCP risks and their mitigations <!-- checklist:m4-3 -->

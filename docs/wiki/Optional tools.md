@@ -1,4 +1,4 @@
-Nothing on this page is needed for the course. Every chapter, exercise and self-check works with a browser and a chat assistant. This page is for the curious, and for teams preparing a hackathon track that needs software.
+Nothing on this page is needed for the course. Every chapter, Try it and self-check works with a browser and a chat assistant. This page is for the curious, and for teams preparing a hackathon track that needs software.
 
 | If you want to | You need | Start here |
 |---|---|---|
@@ -22,7 +22,7 @@ Two things to know before you trust a local model with anything.
 
 ## Try the examples in a coding tool
 
-Modules 5 to 7 teach by reading example files: five skills, a sample connection file, and two agents. You can also try them, in [Claude Code](https://code.claude.com) or a similar tool. Each module's exercise ends with a short **Going further** paragraph that says where the files go.
+Modules 5 to 7 teach by reading example files: five skills, a sample connection file, and two agents. You can also try them, in [Claude Code](https://code.claude.com) or a similar tool. Each module's Try it ends with a short **Going further** paragraph that says where the files go.
 
 - **Module 5:** copy a skill folder from `module_05_skills_and_standards/skills/` into `~/.claude/skills/`, or use the `CLAUDE.md` template in a scratch project.
 - **Module 6:** `module_06_mcp_and_data/mcp_servers/` holds the sample configuration and a small look-up server written for version 2 of the MCP Python software.

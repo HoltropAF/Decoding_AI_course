@@ -24,8 +24,8 @@ rely on is the job of the next chapter, Module 4.
 > **In this chapter**
 > - **Why does the way you ask matter?** What research says about wording, what happens to your prompt inside the app, and where prompt engineering came from
 > - **How do I write a good prompt?** The five-part briefing, the techniques that help, and how to give the model the right context
-> - **Time:** about 50 minutes of reading (the two parts make a natural stopping point), plus about 30 minutes for the exercise and self-check
-> - **You need:** Modules 1 and 2 done, and for the exercise any chat assistant you may use for work. Nothing to install
+> - **Time:** about 50 minutes of reading (the two parts make a natural stopping point), and ten to twenty minutes more if you want to try things
+> - **You need:** Modules 1 and 2 read, and nothing else for the reading. If you want to try things, any chat assistant you may use for work. Nothing to install
 
 ---
 
@@ -795,13 +795,14 @@ something, it agrees with you, or it obeys the text you pasted. Prefer a quick r
 
 ---
 
-## Exercise: two prompts, one gene list
+## Try it: two prompts, one gene list
 
-This is the Monday-morning story from the start of the chapter, done by
-you. It takes about twenty minutes and needs nothing but a chat assistant
-you're allowed to use for work; any of them will do, because the gene list
-is made up for this course and contains nothing confidential. No assistant
-at hand? Skip to *On paper* below.
+This is the Monday-morning story from the start of the chapter, for you to
+play with if you feel like it; the chapter is complete without it. It takes
+about twenty minutes and needs nothing but a chat assistant you're allowed
+to use for work; any of them will do, because the gene list is made up for
+this course and contains nothing confidential. No assistant at hand? Skip
+to *On paper* below.
 
 The list is the one from *Bad versus good*: `Ccr7, Il12b, Cd40, Cd86,
 Fscn1, Socs3, Ldlr, Hmgcr`, of which, in our synthetic example, the last
@@ -829,8 +830,8 @@ two go down and the rest go up.
    changed, and what happened ("took out the directions: Ldlr and Hmgcr
    now described as induced").
 
-Finish by writing down, in three lines, what differed between the bad and
-the good answer. That's prompt engineering, and those three lines, with
+If you like, finish by writing down, in three lines, what differed between
+the bad and the good answer. That's prompt engineering, and those three lines, with
 the one from step 6, are the start of your own prompt log. Module 4 turns
 that log into a method.
 
@@ -844,9 +845,9 @@ tip in part 2: what would a wrong answer look like? Finally, open
 parts in it, the place where it tells the model that the input is data and
 not instructions, and the exit it offers for a gene that can't be placed.
 
-**Done when** you've run the bad and the good prompt on the demo list and
-compared them, you've checked three pathway assignments by hand, and
-you've written one line about what a single change to the prompt did.
+Either way, on screen or on paper, you'll have seen how the same model can
+give a vague answer or a checkable one, how far a few pathway assignments
+hold up against the database, and what a single change to a prompt does.
 
 ---
 

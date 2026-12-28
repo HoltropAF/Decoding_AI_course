@@ -8,7 +8,7 @@
     ]);
     var page = el("div", { class: "card prose wrapup" });
     page.appendChild(el("h2", { text: "Wrap-up" }));
-    page.appendChild(el("p", { text: "Before you move on: tick off what you've done, read back what you saved while reading, and write down anything you want to remember or bring to the group session. Everything stays in this browser." }));
+    page.appendChild(el("p", { text: "Before you move on: tick off what you can explain now, read back what you saved while reading, and write down anything you want to remember or bring to the group session. Everything stays in this browser." }));
 
     /* 1. done when */
     page.appendChild(el("h3", { text: "Done when" }));

@@ -237,7 +237,7 @@ Example: In "the cells were stimulated, and they migrated", attention lets "they
 See also: Transformer; Context window
 
 ### Baseline
-More: A baseline is the simplest reasonable alternative that an AI method has to beat. Without one, "the model got 80% right" means little: maybe a keyword search or a classical enrichment analysis gets 85%. In this course every experiment asks for a baseline, and in the hackathon a project that beats a sensible baseline is worth more than a flashy one that was never compared with anything.
+More: A baseline is the simplest reasonable alternative that an AI method has to beat. Without one, "the model got 80% right" means little: maybe a keyword search or a classical enrichment analysis gets 85%. In this course every mini-experiment asks for a baseline, and in the optional hackathon a project that beats a sensible baseline is worth more than a flashy one that was never compared with anything.
 Example: Comparing LLM pathway annotation with a classical enrichment analysis (clusterProfiler) on the same gene list.
 See also: Ground truth; Precision / recall
 
@@ -521,7 +521,7 @@ Example: After two examples of gene → pathway in your format, the model contin
 See also: Few-shot prompting; Zero-shot prompting
 
 ### Self-consistency
-More: Self-consistency means asking the same question several times (with some randomness) and taking the answer that comes up most often. Different lines of reasoning that reach the same answer are more trustworthy than one. As a bonus, the amount of agreement between runs is a cheap, honest measure of how certain you should be, which is what the Module 3 mini-experiment measures.
+More: Self-consistency means asking the same question several times (with some randomness) and taking the answer that comes up most often. Different lines of reasoning that reach the same answer are more trustworthy than one. As a bonus, the amount of agreement between runs is a cheap, honest measure of how certain you should be, which is what the optional mini-experiment of Module 3 measures.
 Figure: figures/dict/self_consistency.svg | Five runs, a majority vote, and the agreement as a measure of how sure to be.
 Example: Asking the same pathway question five times: if four answers agree, that's more trustworthy than one answer.
 See also: Temperature; Jaccard similarity; Chain-of-thought (CoT)
@@ -627,7 +627,7 @@ Example: Genetic and health data are "special categories" under GDPR Article 9, 
 See also: DPO; Data classification; EU AI Act
 
 ### GEO
-More: The Gene Expression Omnibus is NCBI's public repository for gene expression data, including thousands of RNA-seq datasets. Because the data is public, it's ideal for exercises and the hackathon: you can use any AI tool with it. Always check the accession and the study design before relying on a dataset an AI suggests.
+More: The Gene Expression Omnibus is NCBI's public repository for gene expression data, including thousands of RNA-seq datasets. Because the data is public, it's ideal for trying things out and for the hackathon: you can use any AI tool with it. Always check the accession and the study design before relying on a dataset an AI suggests.
 Example: Searching GEO for "bone marrow derived dendritic cells LPS RNA-seq" gives public datasets for the hackathon.
 See also: MetaboLights; Data classification
 
@@ -658,7 +658,7 @@ Example: 100 ng/mL LPS for 6 hours is a classic stimulus to mature BMDCs in cult
 See also: TLR; BMDC
 
 ### MetaboLights
-More: MetaboLights is EMBL-EBI's public repository for metabolomics studies, including lipidomics. Like GEO for gene expression, it's a source of public data for exercises and the hackathon, where any AI tool may be used.
+More: MetaboLights is EMBL-EBI's public repository for metabolomics studies, including lipidomics. Like GEO for gene expression, it's a source of public data for trying things out and for the hackathon, where any AI tool may be used.
 Example: Searching MetaboLights for "macrophage LPS lipidomics" finds public datasets with closely related biology.
 See also: GEO; LIPID MAPS
 
@@ -800,7 +800,7 @@ Example: The `Decoding_AI_course` folder with its full Git history is a reposito
 See also: Git; GitHub
 
 ### Terminal
-More: The terminal is the text window where you type commands instead of clicking: PowerShell or Git Bash on Windows, Terminal on macOS. You don't need it for this course: every exercise works in a chat app or on paper. It only comes up in the optional "Going further" parts, for example to run a Python script or a local model.
+More: The terminal is the text window where you type commands instead of clicking: PowerShell or Git Bash on Windows, Terminal on macOS. You don't need it for this course: everything under Try it works in a chat app or on paper. It only comes up in the optional "Going further" parts, for example to run a Python script or a local model.
 Example: Typing `ollama run llama3.1:8b` in PowerShell to chat with a local model, if you've chosen to install one.
 See also: pip; Ollama
 

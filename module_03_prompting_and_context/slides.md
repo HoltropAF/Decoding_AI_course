@@ -177,9 +177,9 @@ correctness.
 
 ---
 
-## Exercise: two prompts, one gene list
+## Try it: two prompts, one gene list
 
-About 20 minutes, in any chat assistant you may use for work. Nothing to install.
+If you feel like it: about 20 minutes, in any chat assistant you may use for work. Nothing to install.
 
 1. Ask the **bad** prompt, then the **good** prompt, each in a new chat
 2. Compare: invented genes? Ldlr and Hmgcr down? Uncertainty marked?
@@ -190,7 +190,8 @@ About 20 minutes, in any chat assistant you may use for work. Nothing to install
 <!--
 The gene list is synthetic, so any tool is fine. No assistant: do the paper
 version (mark the bad prompt against the five parts). The JSON template is
-reading material: the five-part prompt as a file.
+reading material: the five-part prompt as a file. Nobody has to have done
+this; in the session, ask what people noticed, not who did what.
 -->
 
 ---
@@ -229,7 +230,7 @@ with the context changed to "hepatocytes, fasting" and compare.
 
 # Done when
 
-Bad and good prompt compared · experiment table filled · 3 assignments checked in Reactome/KEGG · one change logged
+You can explain what the model receives each turn · the five parts of a prompt · which technique to try and how to tell whether it helped · why no prompt replaces a check against the database
 
 **Next:** Module 4 – Making it reliable
 

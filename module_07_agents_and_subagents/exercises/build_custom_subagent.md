@@ -1,10 +1,11 @@
 # Going further (optional): build a custom read-only subagent
 
-This page is optional. The exercise for Module 7 is the reading exercise in
-the chapter and needs nothing installed. Come here if you use Claude Code,
-or plan to, and want to build a helper of your own. Part 1 is a design
-exercise you can do on paper, whatever tools you use; Parts 2 to 5 need
-Claude Code.
+This page is optional, and nothing in the course depends on it. The
+chapter's own *Try it* section is about reading an agent file and needs
+nothing installed. Come here if you use Claude Code, or plan to, and feel
+like building a helper of your own to play with. Part 1 is a design sketch
+you can make on paper, whatever tools you use; Parts 2 to 5 need Claude
+Code. Take as many parts as you enjoy and stop there.
 
 **Goal:** design, write, test and share your own subagent. The worked
 example is **`script-reviewer`**: a read-only reviewer for analysis scripts
@@ -194,6 +195,9 @@ overwriting raw data, hardcoded secret). That list is your answer key.
 ---
 
 ## Done when
+
+If you went all the way through, these are the signs that your helper
+works. They are for your own satisfaction; nobody collects them.
 
 - [ ] The agent file has explicit read-only `tools`, a specific
       description, constraints, procedure and an exact output format

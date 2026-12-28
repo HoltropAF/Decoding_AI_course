@@ -25,9 +25,14 @@ style: |
 
 Kick-off
 
+An optional closing event, for those who want to build something.
+The course is complete without it.
+
 <!--
 30-minute kick-off at 09:00 on Day 1. Goal: everyone knows the rules, the
-biology, their track and the evaluation requirement.
+biology, their track and the evaluation requirement. Say it out loud once:
+the hackathon is optional, and whoever stopped after Module 7 has finished
+the course.
 -->
 
 ---

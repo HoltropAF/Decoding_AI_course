@@ -159,7 +159,7 @@ December 2026.
 
 ---
 
-## Exercise: read before you trust
+## Try it: read before you trust
 
 A colleague sends `sample_mcp_config.json`: "just drop it in your project."
 
@@ -169,12 +169,18 @@ A colleague sends `sample_mcp_config.json`: "just drop it in your project."
 4. Three questions you'd send back
 5. Same three questions for a connector in your own chat app
 
-No installation. About 20 minutes, on paper or in pairs.
+Optional. No installation. About 20 minutes, on paper or in pairs.
+
+<!--
+Nobody has to have tried this. Walk through the file together and ask what
+people noticed: what does it show, and what does it only say?
+-->
 
 ---
 
 ## Mini-experiment: does grounding help?
 
+- Optional, for those who like to measure things
 - 4 to 8 genes (DC + lipid metabolism)
 - Ground truth from reactome.org
 - Model **from memory** vs the same model **with web search on**
@@ -202,6 +208,6 @@ wrong-species pathway names. Discuss name vs identifier matching.
 
 # Done when
 
-Sample configuration read · its gap named · grounding experiment scored
+You can explain who decides: the model asks, the host executes · you know the three questions for any connector · you know read-only isn't private · you can name three risks and what limits them
 
 **Next:** Module 7 – Agents & Subagents

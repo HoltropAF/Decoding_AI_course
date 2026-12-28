@@ -16,7 +16,7 @@ Most problems have a short answer. If yours isn't here, [open an issue](https://
 
 **I want to continue on another computer.** Choose **Preferences → Download my progress** on the first, and **Load progress** on the second.
 
-**I updated to a new version of the course. Is my progress kept?** Download your progress first (**Preferences → Download my progress**), open the new version, and load it there; that works in every browser. Version 2 split two long chapters; ticks stay with their chapters, and three items that moved to the new Modules 2 and 4 need ticking again.
+**I updated to a new version of the course. Is my progress kept?** Download your progress first (**Preferences → Download my progress**), open the new version, and load it there; that works in every browser. Version 2 split two long chapters; ticks stay with their chapters. The **Done when** items were rewritten to be about what you understand, so the reworded ones, and those that moved to the new Modules 2 and 4, start unticked.
 
 **Can I keep sensitive notes in the dashboard?** Better not. Browser storage isn't protected, so keep unpublished results and anything about patients out of your notes.
 
@@ -28,15 +28,15 @@ Most problems have a short answer. If yours isn't here, [open an issue](https://
 
 **A link opens a file instead of a page.** Links to files that aren't part of the dashboard (a script, a template) open that file from the course folder. Use your browser's Back button to return.
 
-## The exercises
+## Trying things
 
-**The exercise mentions a tool I don't have.** Every exercise works in a chat assistant or on paper. Only the paragraph called **Going further** needs more, and you can skip it. [[Optional tools]] has the details if you're curious.
+**The Try it step mentions a tool I don't have.** Every Try it works in a chat assistant or on paper, and all of it is optional. Only the paragraph called **Going further** needs more, and you can skip it. [[Optional tools]] has the details if you're curious.
 
-**I'm not allowed to use any AI tool at work.** Do the *On paper* version, which most exercises have, and ask your data steward or IT which assistant is approved. Module 2 explains what to ask for.
+**I'm not allowed to use any AI tool at work.** Reading the chapters needs no AI tool at all. If you'd like to try things, most Try it sections have an *On paper* version, and you can ask your data steward or IT which assistant is approved. Module 2 explains what to ask for.
 
 **My chat assistant gave a different answer from the one in the chapter.** That is expected, and often the point. Models change, and the same question gets differently worded answers. Compare what you got with what the chapter predicted, and bring the difference to a session.
 
-**The model refused, or searched the web when the exercise said not to.** Start a new chat and say so in the first line ("answer from memory, do not search"). Some tools have a switch for web search.
+**The model refused, or searched the web when the steps said not to.** Start a new chat and say so in the first line ("answer from memory, do not search"). Some tools have a switch for web search.
 
 ## Something in the course is wrong
 

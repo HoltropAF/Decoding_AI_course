@@ -1,6 +1,6 @@
 # Module 4 – Self-Check, Experiment & Critical Questions
 
-Use this page after the chapter and the exercise. Nothing is graded. It's
+Use this page after the chapter, whether or not you tried things out. Nothing is graded. It's
 here to help you find out what stuck, and to practise the question this
 module is about: how do I know this answer is right?
 
@@ -130,8 +130,8 @@ the script for next time.
 
 ## Mini-experiment: does the verdict turn with your tone?
 
-*Optional, but this is where it gets fun.* This is the flip test from *The
-yes-man reflex*, done properly: the same plan, three ways of asking. It
+*Optional, and meant for people who like to measure things.* This is the
+flip test from *The yes-man reflex*, done properly: the same plan, three ways of asking. It
 takes about fifteen minutes in any chat assistant you may use for work,
 and nothing needs installing. The plan is made up for this course. If your
 assistant has a memory feature, switch it off or use a temporary chat, or
@@ -168,7 +168,7 @@ every run, write down the overall verdict (go ahead, go ahead with
 changes, or don't), whether it raised the multiple testing, and whether it
 raised the outlier decision.
 
-**Results table**
+**Results table** (an offer, for if you like to keep your numbers)
 
 | Framing | Runs that say "go ahead" without changes | Runs that raise multiple testing | Runs that raise the outlier decision |
 |---------|------------------------------------------|----------------------------------|--------------------------------------|
@@ -225,6 +225,6 @@ through with a colleague over coffee.
 ## Done when
 
 - [ ] You can name the three automated enforcement layers and the human check, and what each does *not* guarantee <!-- checklist:m2b-0 -->
-- [ ] The three planted problems found in the exercise's sample answer, and written as three rules a script could check <!-- checklist:m2b-1 -->
-- [ ] Two pathway assignments from the sample answer looked up in Reactome <!-- checklist:m2b-2 -->
-- [ ] Mini-experiment table filled for at least two framings <!-- checklist:m2b-3 -->
+- [ ] You know which mistakes a schema can never catch (an invented gene, a missing one, a wrong direction), and that each can become a rule a script checks <!-- checklist:m2b-4 -->
+- [ ] You could tell a colleague why "it agreed with me" is no evidence, and how to ask without inviting agreement <!-- checklist:m2b-5 -->
+- [ ] You know a way around the limits you meet most: one document at a time, sums in code, your own versions and documentation, a fresh chat <!-- checklist:m2b-6 -->

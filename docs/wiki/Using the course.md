@@ -1,10 +1,10 @@
-This page walks through the dashboard: finding your way, reading a chapter, doing the practice, checking what stuck, and keeping your notes. For an overview of everything the course holds, see [[What's inside]].
+This page walks through the dashboard: finding your way, reading a chapter, trying things if you like, checking what stuck, and keeping your notes. For an overview of everything the course holds, see [[What's inside]].
 
 ## Finding your way
 
 <img src="images/home.png" align="right" hspace="14" width="430" alt="The dashboard's start page: 1 marks the Begin with the orientation button, 2 the search field in the sidebar, 3 the Dictionary link">
 
-Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button next to it brings you back to the first module you haven't finished. The cards under **The modules** show the whole route in three parts (understand it, use it well, go further), with the time each module takes.
+Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button next to it brings you back to the first module you haven't finished. The cards under **The modules** show the whole route in three parts (understand it, use it well, go further), with the reading time of each module.
 
 The sidebar on the left is always there. Its search field (**2**) looks through every chapter, the extra reading, the references and the Dictionary at once. Under the modules you find the **Dictionary** (**3**), **Extra reading**, **Deep dives**, **My notes**, the **About** page and the **References**. On a phone the sidebar sits behind the **Menu** button.
 
@@ -12,9 +12,9 @@ The sidebar on the left is always there. Its search field (**2**) looks through 
 
 ## Reading a chapter
 
-<img src="images/module.png" align="left" hspace="14" width="430" alt="The top of Module 1: 1 marks the step bar with Chapter, Exercise, Self-check and Wrap-up, 2 the module in the sidebar, 3 the Read aloud button">
+<img src="images/module.png" align="left" hspace="14" width="430" alt="The top of Module 1: 1 marks the step bar with Chapter, Try it, Self-check and Wrap-up, 2 the module in the sidebar, 3 the Read aloud button">
 
-Every module follows the same steps, shown in the bar at the top (**1**): **Chapter**, sometimes **Extra reading** or **Examples**, then **Exercise**, **Self-check** and **Wrap-up**. The module you are in is highlighted in the sidebar (**2**), with a count of what you've ticked off.
+Every module follows the same steps, shown in the bar at the top (**1**): **Chapter**, sometimes **Extra reading** or **Examples**, then **Try it**, **Self-check** and **Wrap-up**. Reading the chapter is the course; the steps after it are there for when you want them. The module you are in is highlighted in the sidebar (**2**), with a count of what you've ticked off.
 
 A chapter is split into a few parts. Click a part's title to open it; opening one closes the one you were in, so the page stays short. Prefer listening? **Read aloud** (**3**) reads the chapter with a voice from your own computer, and highlights where it is.
 
@@ -43,11 +43,11 @@ Some boxes come back in every chapter, each in its own colour:
 
 ## Trying it
 
-<img src="images/exercise.png" align="left" hspace="14" width="400" alt="The Exercise step of Module 2, Classify before you paste: ten items to classify and a Pause and think box with the answers">
+<img src="images/exercise.png" align="left" hspace="14" width="400" alt="The Try it step of Module 2, Classify before you paste: ten items to classify and a Pause and think box with the answers">
 
-The **Exercise** step is a short practice, ten to twenty minutes, with nothing to install. You do it in whatever chat assistant you may use for work, and most have an *On paper* version too. Write down what you expect before you try: a prediction made in advance teaches you more than an answer read afterwards.
+The **Try it** step is an invitation: something to play with for ten to twenty minutes, if you feel like it, with nothing to install. The chapter is complete without it. You can do it in whatever chat assistant you may use for work, and most have an *On paper* version too. If you do try it, write down what you expect first: a prediction made in advance teaches you more than an answer read afterwards.
 
-Some exercises end with a **Going further** paragraph. That part is optional and usually needs a tool on your own computer; see [[Optional tools]].
+Some end with a **Going further** paragraph. That part is optional and usually needs a tool on your own computer; see [[Optional tools]].
 
 <br clear="all">
 
@@ -57,15 +57,15 @@ Some exercises end with a **Going further** paragraph. That part is optional and
 
 **Self-check** has five parts: the learning objectives, a **Knowledge check** with hidden answers, a **Mini-experiment**, **Critical questions** for a discussion, and common misconceptions. Nothing is graded.
 
-The mini-experiment is the part people skip and shouldn't. It asks you to measure something small, such as how many of five references a chat assistant gives you really exist, and to fill in a table. The habit of measuring a tool before trusting it is what the course is after.
+The mini-experiment is optional, for people who like to measure things. It offers something small to count, such as how many of five references a chat assistant gives you really exist, and a table to fill in if you want. Even if you only read it, it shows the habit the course is after: measuring a tool before trusting it.
 
 <br clear="all">
 
 ## Wrapping up, and your notes
 
-<img src="images/wrapup.png" align="left" hspace="14" width="400" alt="The Wrap-up step of Module 1: three Done when items, the first ticked, with the saved notes below">
+<img src="images/wrapup.png" align="left" hspace="14" width="400" alt="The Wrap-up step of Module 1: the Done when items, the first ticked, with the saved notes below">
 
-**Wrap-up** lists the module's **Done when** items. Tick them off, read back what you saved while reading, and add anything you want to bring to a group session.
+**Wrap-up** lists the module's **Done when** items. They are about what you understand now ("You can explain…", "You know…"), not about tasks you completed. Tick the ones that are true for you, read back what you saved while reading, and add anything you want to bring to a group session.
 
 To save a sentence while you read, select it and choose **Save to my notes**; **✎ Notes** at the top of a chapter opens the notebook for that module. **My notes** in the sidebar shows everything together and can copy or download it as text.
 
@@ -91,4 +91,4 @@ One thing to know about voices: those marked *online* send the text to Microsoft
 
 ## When you've finished
 
-After Module 7 the hackathon is next; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.
+After Module 7 you have finished the course. The hackathon is an optional closing event for teams who want to build something together; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.

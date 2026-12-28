@@ -18,7 +18,7 @@ does that explain the protocol above)? Which model are you allowed to use,
 and how do you find out whether it's good enough for your task?
 
 > **It's okay:** nothing on this page is needed to follow the course. No
-> module, exercise or self-check asks you to install or download anything.
+> module, Try it or self-check asks you to install or download anything.
 > You can read the page without a local model, and it still tells you what
 > to ask when a colleague says "we ran it locally".
 

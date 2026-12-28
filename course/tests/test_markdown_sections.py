@@ -16,6 +16,13 @@ class MarkdownSections(unittest.TestCase):
         self.assertTrue(section(text, r"Exercise").startswith("## Exercise: actual\n"))
         self.assertIn("## Inside tilde", section(text, r"Exercise"))
 
+    def test_try_it_section_is_found_and_not_confused_with_prose(self):
+        text = "# Chapter\n## 1. Part\nDo the Exercise if you like. Try it.\n## Try it: catch a guess\nSteps.\n"
+        pattern = r"^## (?:Try it|Exercise)\b"
+        self.assertTrue(section(text, pattern).startswith("## Try it: catch a guess\n"))
+        self.assertTrue(section("## Exercise: old name\nSteps.\n", pattern).startswith("## Exercise: old name"))
+        self.assertEqual(section("## 1. Part\nTry it.\n", pattern), "")
+
     def test_done_when_keeps_ids_when_items_move_or_labels_change(self):
         original = "## Done when\n\n- [ ] Old wording <!-- checklist:m1-0 -->\n- [ ] Another <!-- checklist:m1-1 -->"
         changed = "## Done when\n\n- [ ] Another <!-- checklist:m1-1 -->\n- [ ] New wording <!-- checklist:m1-0 -->"

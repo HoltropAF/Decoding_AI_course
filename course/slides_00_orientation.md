@@ -21,14 +21,14 @@ style: |
 <!-- _paginate: false -->
 
 # Decoding AI
-## From LLM mechanics to read-only agents and a multi-omics hackathon
+## From LLM mechanics to read-only agents, with an optional hackathon
 
 Orientation session
 
 <!--
 Welcome. This session takes about 30 minutes. Goal: everyone knows the route
-through the course, what is expected, and the privacy ground rules, before
-touching any tool.
+through the course, that it is a course you read, and the privacy ground
+rules, before touching any tool.
 -->
 
 ---
@@ -61,7 +61,7 @@ This course is about **using** AI well, not building it. By the end you can:
 4. **Use it** in your daily work: which tool, which data, which task
 5. **Prompt** so you get reliable, checkable answers
 
-No programming and no installing: every exercise works in a chat assistant or on paper.
+No programming and no installing: you read it, and anything you'd like to try works in a chat assistant or on paper.
 
 <!--
 This is the promise of the course. Modules 1 to 4 are the heart; Modules 5
@@ -82,17 +82,20 @@ skim. Ask the room which of the five they care about most.
 | 3 · Go further | 5 | Skills & Standards | Standing instructions for your own work |
 |  | 6 | MCP & Data | Knowing what a connected tool can reach |
 |  | 7 | Agents & Subagents | Being able to review what an agent may do, and did |
-| Team event | 8 | Hackathon | A team project with an honest evaluation |
+| Team event (optional) | 8 | Hackathon | A team project with an honest evaluation |
 
-Modules 1–7: 1–2 h each on your own, or read the chapter at home and
-meet for a 2-hour group session. Module 8: teams of 2–4.
+Modules 1–7: 30–70 min of reading each, on your own or followed by a
+2-hour group session. Module 8: optional, teams of 2–4.
 
 <!--
 Emphasise that every module builds on the previous one. Modules can be done
 alone, but the discussion questions work much better in a group. Suggest a
-rhythm: one module every one to two weeks, hackathon after module 7. In
-total about eleven hours before the hackathon. The longest chapters take about
-70 minutes to read; tell people in advance which ones those are.
+rhythm: one module every one to two weeks. Modules 1 to 7 are roughly five
+to six hours of reading in total, Parts 1 and 2 roughly three to four;
+more if you try things and do the self-checks. The longest chapters take
+about 70 minutes to read; tell people in advance which ones those are. The
+hackathon after Module 7 is an optional closing event, and the course is
+complete without it.
 -->
 
 ---
@@ -101,9 +104,9 @@ total about eleven hours before the hackathon. The longest chapters take about
 
 1. **Chapter**: read it like a textbook chapter, 30–70 min
 2. **Extra reading** (or **Examples**): optional, in the modules that have them
-3. **Exercise**: 10–20 min of practice, in a chat assistant or on paper
-4. **Self-check**: questions, a mini-experiment, critical questions (10–30 min)
-5. **Wrap-up**: your checklist and notes, in the dashboard
+3. **Try it**: optional, 10–20 min to play with in a chat assistant or on paper
+4. **Self-check**: questions, critical questions, an optional mini-experiment
+5. **Wrap-up**: what you understand now, and your notes, in the dashboard
 
 Slides like these are an optional recap, linked at the end of each chapter.
 Nothing is graded. The self-checks are for *you*.
@@ -113,8 +116,10 @@ Open course/dashboard.html in a browser and click through one module.
 Point out the little "Pause and think" questions in each chapter, and that
 progress is stored only in their own browser. Say it out loud: the course
 is about understanding these tools and questioning what they tell you.
-Nothing has to be installed; where an exercise can be taken further with a
-terminal or a coding tool, an optional "Going further" at its end says how.
+Reading is the course; Try it is an invitation, and the chapter is complete
+without it. Nothing has to be installed; where a Try it can be taken further
+with a terminal or a coding tool, an optional "Going further" at its end
+says how.
 -->
 
 ---
@@ -129,7 +134,7 @@ We treat an LLM like a new instrument:
 - Is it **reproducible**: same input, same output, next month?
 - Is it **documented** well enough for a methods section?
 
-Every module has a small experiment that measures one of these.
+Every module offers a small, optional experiment that measures one of these.
 
 <!--
 This is the core message of the course. Compare with introducing a new mass
@@ -151,7 +156,7 @@ QC samples and documented settings. Same here.
 | Confidential | Unpublished DEGs, lipid matrices, manuscript drafts | Only approved contracts, else **local** |
 | Restricted | Patient/donor data, DUA data | **Never** |
 
-All course exercises use **public or synthetic data**.
+Everything the course invites you to try uses **public or synthetic data**.
 
 <!--
 Non-negotiable. Ask everyone to check their AI account privacy settings
@@ -165,12 +170,12 @@ this week (Module 2's *Where does my data go?* has the checklist).
 - A browser, and the course dashboard (`course/dashboard.html`)
 - A chat assistant: ChatGPT, Claude, Gemini or Microsoft Copilot,
   whichever your work account allows
-- Pen and paper for some of the exercises
+- Pen and paper, if you'd like to try things without an assistant
 
 That's all. **Nothing to install, no programming.**
 
 Curious to go further (a model on your own laptop, a coding agent)? Each
-exercise ends with an optional "Going further", and the Extra reading page
+Try it ends with an optional "Going further", and the Extra reading page
 *Local models, one step further* has the how-to.
 
 <!--
@@ -201,8 +206,8 @@ Encourage people to start an AI use log in their current project today.
 
 - **There are no stupid questions.** Half of us are learning this as we go
 - **Break things.** Use copies and fake data, then go wild
-- **Information first, practice second.** Exercises and experiments are
-  optional, but they're where it clicks
+- **Reading is the course.** Trying things and the experiments are
+  optional: play with them if you like
 - **Bring a real problem** from your own work to each session
 - **Share what failed** as well as what worked; negative results count here too
 - **Snacks are encouraged**

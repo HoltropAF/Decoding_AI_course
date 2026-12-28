@@ -179,9 +179,9 @@ methods paragraph, panel of readers, thinking out loud) are in part 2.
 
 ---
 
-## Exercise: be the last check
+## Try it: be the last check
 
-About 15 minutes, in any chat assistant you may use for work, or on paper. Nothing to install.
+If you feel like it: about 15 minutes, in any chat assistant you may use for work, or on paper. Nothing to install.
 
 1. Predict: which mistakes can a schema never catch?
 2. Check a valid JSON answer against its input: **three planted problems**
@@ -193,7 +193,8 @@ About 15 minutes, in any chat assistant you may use for work, or on paper. Nothi
 The answer and the gene list are synthetic, so any tool is fine. The
 planted problems: an invented gene, an input gene that went missing, and a
 direction that contradicts the labels. All four confidence fields say
-"high".
+"high". Nobody has to have done this; in the session, ask what people
+noticed, not who did what.
 -->
 
 ---
@@ -227,7 +228,7 @@ test would look like, and what three runs can and cannot show.
 
 # Done when
 
-Enforcement layers explained · three planted problems found and written as rules · 2 assignments looked up · experiment table filled
+You can explain the enforcement layers and what each doesn't guarantee · what a schema can never catch · why "it agreed with me" is no evidence · a way around the common limits
 
 **Next:** Module 5 – Skills & Standards
 

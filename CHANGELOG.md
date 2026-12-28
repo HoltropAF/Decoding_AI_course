@@ -18,12 +18,15 @@ This will be version 2.0.0: the modules are renumbered.
   folders are renamed: Skills & Standards is Module 5, MCP & Data 6,
   Agents & Subagents 7 and the hackathon 8. Progress and notes saved in
   the dashboard stay with their chapters.
-- **Nothing to install.** Local models leave the main route. Every
-  exercise is now a short practice (10 to 20 minutes) in a chat assistant
-  or on paper, with at most one optional *Going further* paragraph. The
-  self-check experiments work the same way. Running a model yourself is
-  described only on the *Local models, one step further* page, and the two
-  scripts moved to `course/local_models/`.
+- **A course you read, with things to try.** Nothing has to be installed
+  and nothing has to be done: each chapter ends with a *Try it* section
+  (it used to be *Exercise*), an invitation to play for ten to twenty
+  minutes in a chat assistant or on paper. The "Done when" lists are about
+  what you understand, the mini-experiments are for those who like to
+  measure, and the hackathon is an optional closing event. Local models
+  leave the main route: running one yourself is described only on the
+  *Local models, one step further* page, and the two scripts moved to
+  `course/local_models/`.
 - **The modules come in three parts**, shown on the start page and in the
   menu: Part 1, *Understand it* (Modules 1 and 2); Part 2, *Use it well*
   (3 and 4); Part 3, *Go further* (5 to 7); then the hackathon. Parts 1 and
@@ -32,7 +35,8 @@ This will be version 2.0.0: the modules are renumbered.
   the specialists) moved to a new Extra reading page, *Which tool for
   which job?*, so the part that ages fastest is updated in one place. The
   chapter keeps how to choose: first the data, then the task.
-- Honest time estimates: Modules 1 to 7 take about eleven hours together.
+- Honest time estimates, based on reading: Modules 1 to 7 are five to six
+  hours of reading, Parts 1 and 2 three to four.
 - The facilitator guide centres on discussion and the critical questions.
 - The README follows the layout of my other projects, with new
   screenshots; the wiki's source now lives in `docs/wiki/`.

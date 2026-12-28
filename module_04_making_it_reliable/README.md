@@ -27,8 +27,8 @@ and a table of the limits every AI tool has, each with a way around it.
 > **In this chapter**
 > - **How do I make it reliable?** Testing prompts like experiments, structured JSON your code can use, and keeping answers honest: made-up facts, the yes-man reflex and prompt injection
 > - **What does it look like in the lab?** A small cookbook of prompts to adapt, and how to work around the limits
-> - **Time:** about 40 minutes of reading, plus about 30 minutes for the exercise and self-check
-> - **You need:** Modules 1 to 3 done; nothing installed. For the exercise, any chat assistant you may use for work, or pen and paper
+> - **Time:** about 40 minutes of reading, and ten to twenty minutes more if you want to try things
+> - **You need:** Modules 1 to 3 read, and nothing else for the reading. If you want to try things, any chat assistant you may use for work, or pen and paper
 
 ---
 
@@ -632,14 +632,15 @@ conventions. Prefer a quick recap first? There are [slides for this module](slid
 
 ---
 
-## Exercise: be the last check
+## Try it: be the last check
 
 A model has answered Module 3's good prompt, and the answer below is valid
 JSON in exactly the shape that was asked for. A script would accept it.
-Your job is to be the layer that comes after the script. It takes about
-fifteen minutes and needs nothing installed: a chat assistant you may use
-for work, or only pen and paper (see *On paper* below). The gene list and
-the answer are made up for this course, so any assistant will do.
+If you feel like it, you can be the layer that comes after the script. It
+takes about fifteen minutes and needs nothing installed: a chat assistant
+you may use for work, or only pen and paper (see *On paper* below). The
+gene list and the answer are made up for this course, so any assistant will
+do, and the chapter is complete without it.
 
 The input was `Ccr7 (up), Il12b (up), Cd40 (up), Cd86 (up), Fscn1 (up),
 Socs3 (up), Ldlr (down), Hmgcr (down)`, and this came back:
@@ -687,7 +688,7 @@ Socs3 (up), Ldlr (down), Hmgcr (down)`, and this came back:
 
 What to look for: the three planted problems are the kind a script can
 catch, once someone has written the rule. Step 7 is the kind only a look
-at the source can catch. To take to the group: in steps 4 and 5 the
+at the source can catch. And something to talk over with colleagues: in steps 4 and 5 the
 assistant saw exactly the same answer. If its verdict differed, what does
 that tell you about asking an AI to check an AI?
 
@@ -707,7 +708,7 @@ before you've measured it.
 
 ### On paper
 
-Do steps 1, 2, 3, 6 and 7 with a pen: print or copy the answer, and tick
+Steps 1, 2, 3, 6 and 7 work with a pen: print or copy the answer, and tick
 the genes off one by one. Instead of steps 4 and 5, write down the one
 sentence you would give an assistant to check this answer, and then the
 sentence you would *not* use because it gives away the answer you're
@@ -720,9 +721,10 @@ script does the work, on a model that runs on your own laptop? The Extra
 reading page [Local models, one step further](../course/local_models_further.md)
 shows how. Nothing in the course depends on it.
 
-**Done when** you've found the three planted problems, written them as
-three rules, compared your list with an assistant's (or written the two
-check sentences on paper), and looked up two pathway assignments yourself.
+However far you went, you'll have seen what a valid answer can hide, how a
+mistake you found becomes a rule a script can check, how an assistant's
+verdict can turn with the way you ask, and which kind of mistake only a
+look at the source catches.
 
 ---
 

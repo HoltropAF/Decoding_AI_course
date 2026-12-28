@@ -139,10 +139,11 @@ but you can't get the original numbers back. It's rounding, not zipping.
 
 ## Mini-experiment: how much help do you lose without the data?
 
-*Optional, but worth the twenty minutes.* The chapter claims that a model
-rarely needs your numbers to help you write the code that processes them.
-That is a claim you can test. It works in any chat assistant, with nothing
-to install, and it uses made-up data only.
+*Optional, and meant for people who like to measure things.* The chapter
+claims that a model rarely needs your numbers to help you write the code
+that processes them. That is a claim you can test, if you have twenty
+minutes and feel like it. It works in any chat assistant, with nothing to
+install, and it uses made-up data only.
 
 **Question.** Does a model write equally good analysis code when it is
 given only a description of a table's structure as when it is given the
@@ -169,7 +170,7 @@ values differently."
    table. If you can't, read them side by side, or paste both into a third
    chat and ask for the differences, then check those differences yourself.
 
-**Results table**
+**Results table** (an offer, for if you like to keep your numbers)
 
 | | Chat A: structure only | Chat B: table pasted |
 |---|---|---|
@@ -228,6 +229,6 @@ through with a colleague over coffee.
 ## Done when
 
 - [ ] You can explain the four data classes without looking <!-- checklist:m1b-0 -->
-- [ ] Your account privacy settings are checked and the date noted <!-- checklist:m1b-1 -->
-- [ ] Exercise done: all ten items classified, with a decision for each <!-- checklist:m1b-2 -->
-- [ ] Mini-experiment table filled for at least one model <!-- checklist:m1b-3 -->
+- [ ] You know where your text goes when you press Enter in a cloud assistant, and which account settings matter <!-- checklist:m1b-4 -->
+- [ ] You could tell a colleague why removing the identifiers doesn't lower the data class, and how to share the structure of a table instead of the data <!-- checklist:m1b-5 -->
+- [ ] You know what an AI watermark can and cannot show, and why disclosing AI use stays your responsibility <!-- checklist:m1b-6 -->

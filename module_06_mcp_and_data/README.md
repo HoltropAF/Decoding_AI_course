@@ -22,8 +22,8 @@ you let an AI *look* at things without letting it *touch* them? This is the modu
 > - **What is MCP?** How a model uses tools, what the Model Context Protocol adds (and where it came from), and why it matters for our lab
 > - **How do I set it up?** What a configuration looks like, and what a tiny server looks like on the inside
 > - **How do I keep it safe?** Least privilege, read-only access, isolation, and the less obvious risks such as tool poisoning
-> - **Time:** about 40 minutes of reading, plus about 20 minutes for the practice and 10 to 30 for the self-check
-> - **You need:** Modules 1–5. Nothing to install: the practice is reading a sample configuration and questioning it, on paper or with a colleague
+> - **Time:** about 40 minutes of reading, and about 20 minutes more if you want to try things; the self-check takes 10 to 30
+> - **You need:** nothing at all for the reading, though Modules 1–5 help. The Try it section is reading a sample configuration and questioning it, on paper or with a colleague; nothing to install
 
 > **Good to know:** you'll most likely meet this idea as a button, not as
 > code. When a chat app offers to "connect" to your Google Drive, OneDrive,
@@ -437,8 +437,8 @@ them. That's why the settings above contain deny rules for `Data/` and
 for the built-in tools. And remember the gap in the second wall: a shell
 command can still get around a file rule. The surest way to keep
 `Data/raw/` away from a cloud model is not to have it in the folder the
-agent works in. The practice at the end of this chapter asks you to find
-this gap in a sample configuration.
+agent works in. The Try it section at the end of this chapter invites you
+to find this gap in a sample configuration.
 
 </details>
 
@@ -550,31 +550,33 @@ Prefer a quick recap first? There are [slides for this module](slides.md).
 
 ---
 
-## Exercise: read a configuration before you trust it
+## Try it: read a configuration before you trust it
 
-A colleague sends you a file and says: "this is how I connected the AI to
-our ENCORE project, just drop it in yours." The file is
-`mcp_servers/sample_mcp_config.json` (it's also the *Sample MCP
-configuration* in this module's Extra reading). You don't install it. You
-read it, the way you'd read the methods of a paper you're asked to build
-on, and decide what you'd want to know first. It takes about 20 minutes,
-on paper or with a colleague, and needs nothing but the file.
+The chapter is complete without this part; it's here for when you feel
+like playing detective for twenty minutes. A colleague sends you a file
+and says: "this is how I connected the AI to our ENCORE project, just drop
+it in yours." The file is `mcp_servers/sample_mcp_config.json` (it's also
+the *Sample MCP configuration* in this module's Extra reading). You don't
+install it. You read it, the way you'd read the methods of a paper you're
+asked to build on, and see what you'd want to know first. You can do it on
+paper or with a colleague, it needs nothing but the file, and you can stop
+after any step.
 
 1. Read the comments at the top, then the four servers. For each server,
-   answer the three questions from the start of this chapter: what can it
+   try the three questions from the start of this chapter: what can it
    read, could it change anything, and where does what it reads end up?
-   Note for every answer whether the file *shows* it or only *says* it.
-   The table below the steps is for your answers.
+   Notice for every answer whether the file *shows* it or only *says* it.
+   The table below the steps is there if you like to keep notes.
 2. Hold the file against the security checklist in part 3. Which items are
    met, which are not, and which can't you judge from this file alone?
 3. Find the gap. With this file in place, could the AI application still
    read `Data/raw/`? What is missing, and where would it have to be
    written?
-4. Write down the three questions you'd send back to your colleague before
+4. Think of the three questions you'd send back to your colleague before
    saying yes.
-5. Now your own tools. Open the settings of the chat assistant you use for
-   work and look at the connectors it offers (don't switch one on). Pick
-   one and answer the same three questions. Which of them can't you answer
+5. Now your own tools, if you're curious. Open the settings of the chat
+   assistant you use for work and look at the connectors it offers (don't
+   switch one on). Pick one and try the same three questions. Which of them can't you answer
    from what the app tells you?
 
 | Server | Can read | Could change something? | Where does the data go? |
@@ -584,7 +586,7 @@ on paper or with a colleague, and needs nothing but the file.
 | `lab-metadata-api` | | | |
 | `web-fetch` | | | |
 
-<details class="think"><summary>Pause and think: what did you find? Compare with our reading once you've made your own.</summary>
+<details class="think"><summary>Pause and think: what would you expect to find? Have a guess, then compare with our reading.</summary>
 
 The filesystem server can read two folders and the project log, and the
 file shows why it can't change them: every mount ends in `readonly`, and
@@ -637,9 +639,9 @@ in December 2026 that this server starts and offers its tool with version
 2.4 of the package; we could not reach Reactome from the computer we tested
 on, so treat your first live answers as a test of the tool as well.
 
-**Done when** you can say, for each of the four servers, what it can read,
-whether it could change anything and where the data goes, and you've named
-the gap this configuration leaves open.
+If you tried it, you will have seen how much a configuration file tells
+you about what a server can read and change, how much it only claims, and
+that the gap this one leaves open sits in a file nobody sent you.
 
 ---
 

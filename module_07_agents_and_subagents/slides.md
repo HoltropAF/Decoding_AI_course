@@ -178,28 +178,30 @@ broken? Did data leave? (No; yes.)
 
 ---
 
-## Exercise: read an agent file like a reviewer
+## Try it: read an agent file like a reviewer
 
-About 20 minutes, on paper. Nothing to install.
+Optional. About 20 minutes, on paper. Nothing to install.
 
 1. Open `agents/themis.md`. What can it reach?
 2. Six constraints: which are **enforced**, which are only **instructions**?
 3. What would you change for your own project?
 4. Ten minutes left: check three claims of a research-mode report
 
-Optional, with Claude Code: run Themis; test the refusal with
+Going further, with Claude Code: run Themis; test the refusal with
 `claude --agent themis`; build your own (`exercises/build_custom_subagent.md`).
 
 <!--
-The usual surprise: "do not open data files" is only an instruction. Read
-can open anything. Also: asking the main session to "fix it" after an
-audit does not test Themis; the main agent can edit.
+Nobody has to have tried this. Read the header together and ask what
+people noticed. The usual surprise: "do not open data files" is only an
+instruction. Read can open anything. Also: asking the main session to "fix
+it" after an audit does not test Themis; the main agent can edit.
 -->
 
 ---
 
 ## Mini-experiment: how good is Themis?
 
+- Optional, for those who like to measure things
 - A small made-up project with 8 planted problems (write your answer key first!)
 - Paste Themis's instructions and the project into a chat, twice, fresh chats
 - Recall, false alarms, agreement between runs
@@ -227,6 +229,6 @@ before results, then measure.
 
 # Done when
 
-Agent file read: enforced or instruction? · three claims checked · experiment scored · your own helper designed on paper
+You can explain what an agent is, and when a script is better · you know what sets a subagent apart · you can tell an enforced limit from an instruction · you know why a few findings always get a check by hand
 
 **Next:** Module 8 – Hackathon

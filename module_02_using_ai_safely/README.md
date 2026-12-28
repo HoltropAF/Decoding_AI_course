@@ -28,8 +28,8 @@ needs checking.
 > **In this chapter**
 > - **How do I use it safely?** Where your data goes, which data may go where, which tool to choose, and everyday use
 > - **The bigger picture:** watermarks and AI detectors, and the big debates around AI
-> - **Time:** about 50 minutes of reading, plus about 30 minutes for the exercise and self-check
-> - **You need:** nothing installed. For the exercise, pen and paper and a look at the settings of an AI account you already have
+> - **Time:** about 50 minutes of reading, and ten to twenty minutes more if you want to try things
+> - **You need:** nothing at all for the reading. If you want to try things, pen and paper and a look at the settings of an AI account you already have
 
 ---
 
@@ -931,16 +931,17 @@ entirely on the prompt. Prefer a quick recap first? There are [slides for this m
 
 ---
 
-## Exercise: classify before you paste
+## Try it: classify before you paste
 
-Two small things to do, about 20 minutes together, with nothing to install.
+Two small things you can try if you feel like it, about 20 minutes
+together, with nothing to install. The chapter is complete without them.
 The first is on paper and works best with a colleague, because the
 interesting part is where you disagree. The second is a look at an account
 you already have.
 
-Start with the classification. Below are ten things someone in our lab
-might want to show an AI assistant. For each one, write down its data class
-(public, internal, confidential or restricted), and then what you would do:
+The first is a classification. Below are ten things someone in our lab
+might want to show an AI assistant. For each one, decide on its data class
+(public, internal, confidential or restricted), and then on what you would do:
 paste it into a cloud assistant as it is, send only its structure or a
 made-up example, keep it to a local model or an institution-approved tool,
 or not use AI at all.
@@ -980,22 +981,22 @@ worth arguing about: it is aggregated and carries no values, but it is
 still an unpublished result, so confidential. An approved tool, or ask the
 PI.
 
-If you and a colleague disagreed on some of these, that's the point of the
-exercise, not a failure. Note which ones, and ask the data steward.
+If you and a colleague disagreed on some of these, that's the point of
+trying it, not a failure. Those are the ones to take to the data steward.
 
 </details>
 
-Then check your own settings. Open one AI account you actually use and go
-through the checklist in *Accounts and contracts*: is training on your data
-switched off, how long are conversations kept, which account type is it,
-and which connected services does it have? Write down what you found and
-today's date, for example in your AI log. If you don't have an account, or
+The second is a look at your own settings. Open one AI account you actually
+use and go through the checklist in *Accounts and contracts*: is training on
+your data switched off, how long are conversations kept, which account type
+is it, and which connected services does it have? It's worth noting what you
+found and today's date, for example in your AI log. If you don't have an account, or
 aren't sure which assistant you may use for work, find that out instead:
 it's the more useful answer.
 
-**Done when** you have a class and a decision for all ten items, you know
-where you and a colleague (or our answers) disagreed, and you have noted
-the settings of one account with the date.
+If you tried both, you'll have seen how often the class of an everyday item
+is a judgement call, where you and a colleague (or our answers) disagree,
+and what one of your own accounts does with your conversations.
 
 ---
 

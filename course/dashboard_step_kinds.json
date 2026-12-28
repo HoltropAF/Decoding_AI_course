@@ -1,7 +1,7 @@
 {
   "phases": {
     "learn": "Learn",
-    "practice": "Practice · optional",
+    "practice": "Optional",
     "apply": "Apply",
     "extra": "Extra",
     "reflect": "Reflect"

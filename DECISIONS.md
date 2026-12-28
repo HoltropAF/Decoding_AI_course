@@ -27,14 +27,17 @@ to ask / how to check).
 
 ## 2026-12-27 · Information and questions first; nothing to install
 
-Exercises are short practice in a chat assistant or on paper. Local models
+The course is read, not done. Each chapter ends with *Try it*, an
+invitation to play in a chat assistant or on paper; the "Done when" lists
+ask what you understand, not what you completed. Local models
 and coding tools appear as ideas in the chapters and as one optional
-*Going further* per exercise; the how-to for local models lives on one
+*Going further* per chapter; the how-to for local models lives on one
 Extra reading page.
-**Why:** hardly anyone did the installs, and they weren't being checked.
-The goal of the course is judgement, and a prediction written down before
-asking a chat assistant trains that better than getting Ollama to run.
-The hackathon stays hands-on, because that is what it is for.
+**Why:** hardly anyone did the installs or the exercises, and they weren't
+being checked. The goal of the course is understanding and judgement, and
+that comes from reading it and arguing about it; trying things is a way to
+see a point for yourself, not a requirement. The hackathon stays hands-on,
+because that is what it is for, and it is optional.
 
 ## 2026-12-27 · The wiki's source lives in the repository
 

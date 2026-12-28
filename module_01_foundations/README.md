@@ -31,8 +31,8 @@ word with a dotted underline for a quick definition, or open the
 > **In this chapter**
 > - **What is AI?** Why AI is hard to define, the AI family from rules to LLMs, and the difference between predicting and creating
 > - **How does it work?** Tokens, how a model writes and learns, why it makes things up, and what it's good and bad at
-> - **Time:** about 50 minutes of reading, plus about 30 minutes for the exercise and self-check
-> - **You need:** nothing installed. For the exercise, any chat assistant you may use for work (there is a paper version too)
+> - **Time:** about 50 minutes of reading, and ten to twenty minutes more if you want to try things
+> - **You need:** nothing at all for the reading. If you want to try things, any chat assistant you may use for work (there is a paper version too)
 
 One tip before you start: bring one example from your own work where you
 used, or wanted to use, ChatGPT or Claude. We'll use those in the
@@ -880,15 +880,16 @@ quick recap first? There are [slides for this module](slides.md).
 
 ---
 
-## Exercise: catch a model guessing
+## Try it: catch a model guessing
 
 This chapter made three predictions about how a language model behaves: it
 can't see letters, it writes digits instead of calculating them, and it
-produces references by shape. Here you test them yourself. It takes about
-15 minutes, in whatever chat assistant you may use for work, and nothing has
-to be installed. Use public topics only, and write down what you expect
-*before* each step: a prediction you made in advance teaches you more than
-an answer you read afterwards.
+produces references by shape. If you feel like seeing that for yourself,
+here is a way to play with it. It takes about 15 minutes in whatever chat
+assistant you may use for work, nothing has to be installed, and the
+chapter is complete without it. Use public topics only, and it helps to
+guess what will happen *before* each step: a prediction you made in advance
+teaches you more than an answer you read afterwards.
 
 1. Ask: "How many times does the letter r occur in
    'dendritic reticular cell'? Answer straight away, without writing it
@@ -911,26 +912,27 @@ an answer you read afterwards.
    `https://doi.org/`. Does the paper exist, and is it the paper the model
    said it was?
 
-Then think about a few questions, ideally with a colleague. Which of your
+Afterwards, a few questions are worth a thought, ideally with a colleague. Which of your
 predictions were wrong, and what does that tell you about your own picture
 of these tools? If the model got the sum or the references right, was that
 because it knew, or because the app gave it a tool, and how could you tell?
 And which of these four checks would you actually repeat in daily work?
 
 **On paper.** No chat assistant at hand, or not sure yet which one you may
-use? Do it as a thought experiment. For each of these eight requests, write
-down whether you'd expect a model to do it well from memory, and how you
-would check the result: explain what a Western blot loading control is for;
+use? It works as a thought experiment too. For each of these eight requests,
+ask yourself whether you'd expect a model to do it well from memory, and how
+you would check the result: explain what a Western blot loading control is for;
 give the molecular weight of murine CCR7 to one decimal; rewrite a methods
 paragraph in the past tense; list five 2026 papers on lipid droplets in
 dendritic cells; calculate the mean of twenty numbers; turn messy notes
 into a table; say how many letters are in "sphingomyelin"; translate an
-abstract into Dutch. Compare your answers with a colleague's, and with the
-table of strengths and weaknesses in *What is it good and bad at?*
+abstract into Dutch. It's fun to compare your answers with a colleague's,
+and with the table of strengths and weaknesses in *What is it good and
+bad at?*
 
-**Done when** you have written down at least one case where the model's
-answer was fluent, confident and wrong (or where a tool saved it), and you
-can explain it from how the model works.
+If you tried it, you will probably have seen at least one answer that was
+fluent, confident and wrong (or one where a tool saved it), and you can now
+explain it from how the model works.
 
 **Going further (optional).** Curious how a much smaller model does on the
 same four steps, running on your own laptop? Nobody is expected to install

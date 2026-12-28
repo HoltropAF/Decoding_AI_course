@@ -27,8 +27,8 @@ actually enforces that?
 > - **How do I keep agents manageable?** Subagents, and which building block (script, `CLAUDE.md`, skill, hook, MCP server, subagent) you need
 > - **How do I keep agents safe?** Read-only first, human approval, circuit breakers, and what an agent sends to the cloud
 > - **What does a real one look like?** Themis, our ENCORE auditor, and a little mythology for naming your agents
-> - **Time:** about 35 minutes of reading, the *Examples* step (about 20 minutes), and about 20 minutes for the exercise
-> - **You need:** Modules 1–6 and a chat assistant you already use. Nothing to install; running an agent yourself is optional
+> - **Time:** about 35 minutes of reading, about 20 more for the *Examples* step, and another 20 if you want to try things
+> - **You need:** nothing at all for the reading, though Modules 1–6 help. If you want to try things, a chat assistant you already use is enough; nothing to install, and running an agent yourself is optional
 
 > **Good to know:** you may already be using agents without calling them
 > that. The "deep research" or "research" modes in ChatGPT, Gemini and
@@ -714,13 +714,15 @@ you go, have a look at the *Examples* step for Themis and Argus in full. Prefer 
 
 ---
 
-## Exercise: read an agent file like a reviewer
+## Try it: read an agent file like a reviewer
 
-You don't need to run an agent to judge one. Its whole character is in one
-text file, and reading that file critically is the skill that lasts: it's
-what you'll do when a colleague shares an agent, when a tool offers you a
-ready-made one, or when you write your own. This takes about twenty
-minutes, on paper or in a text file, and needs nothing installed.
+The chapter is complete without this part. If you feel like trying your
+hand at it, here is something to play with. You don't need to run an agent
+to judge one. Its whole character is in one text file, and reading that
+file critically is the skill that lasts: it's what you'll do when a
+colleague shares an agent, when a tool offers you a ready-made one, or
+when you write your own. It takes about twenty minutes, on paper or in a
+text file, needs nothing installed, and you can stop wherever you like.
 
 Open the Themis agent file. It's the last part of *Themis: the ENCORE
 auditor* in the *Examples* step, or
@@ -736,8 +738,8 @@ end up?
 Next, what it can't do, and what enforces that. The section *Absolute
 constraints* lists six rules. For each one, decide whether something in
 the software makes it impossible to break, or whether it is an instruction
-the model is asked to follow. Write "enforced" or "instruction" next to
-each before you look at the answer.
+the model is asked to follow. It's worth guessing "enforced" or
+"instruction" for each before you look at the answer.
 
 <details class="think"><summary>Pause and think: which of Themis's six constraints are enforced, and which are only instructions?</summary>
 
@@ -761,17 +763,17 @@ around it.
 
 </details>
 
-Then make it yours. Write down two or three things you would change
-before using this agent on a project of your own. Does your project follow
+Then make it yours, if you like. Think of two or three things you would
+change before using this agent on a project of your own. Does your project follow
 the ENCORE layout at all? Are there folders it must never read? Would you
 want a different report, or a check that isn't there? If you'd rather
-design a different helper altogether, fill in the design table in Part 1
-of [the build-your-own page](exercises/build_custom_subagent.md) on paper:
+design a different helper altogether, the design table in Part 1 of
+[the build-your-own page](exercises/build_custom_subagent.md) works on paper:
 one job, the minimum tools, what it must never do, and how you would know
 it's right. No need to build it.
 
-If you have ten minutes left, practise on the agent you're most likely to
-use: a research mode. Pick a **public** topic you know well, for example
+And if you have ten minutes left and are still curious, you can play the
+same game with the agent you're most likely to use: a research mode. Pick a **public** topic you know well, for example
 *"the role of CCR7 in dendritic cell migration to the lymph node"*, and
 run it through a research mode (ChatGPT, Gemini and Claude each have one)
 or a chat assistant with web search on. Look at the list of sources first:
@@ -781,9 +783,9 @@ right or wrong. Finish by asking *"What evidence argues against your
 conclusion?"* and see whether that adds anything. Would you trust this
 report for a grant introduction? For a quick orientation?
 
-**Done when** you can say, for each of Themis's constraints, what enforces
-it, you have a short list of what you'd change for your own project, and
-you've checked three claims of a research report against their sources.
+If you tried it, you will have seen that a single line in the header
+decides what an agent can do, that most of its "nevers" are only requests,
+and how a confident research report holds up once you open its sources.
 
 ### Going further (optional)
 

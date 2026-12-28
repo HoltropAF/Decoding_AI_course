@@ -135,10 +135,11 @@ it is true.
 
 ## Mini-experiment: how often are citations fabricated?
 
-*Optional, but this is where it gets fun.* You treat the AI like a new
-lab instrument and measure one of its error rates. It works in any chat
-assistant, with nothing to install. Do it in pairs if you can; comparing
-results is half the fun.
+*Optional, and meant for people who like to measure things.* Here you can
+treat the AI like a new lab instrument and measure one of its error rates.
+It works in any chat assistant, with nothing to install, and nothing later
+in the course depends on it. It's more fun in pairs; comparing results is
+half of it.
 
 **Question.** What fraction of literature references produced by an LLM
 (without search tools) are real and correctly attributed?
@@ -164,7 +165,7 @@ the titles."
 If your app insists on searching the web, that is a result too: note it,
 and check whether each paper it found really says what the model claims.
 
-**Results table**
+**Results table** (an offer, for if you like to keep your numbers)
 
 | Model (exact version) | Correct | Partial | Fabricated | Notes |
 |-----------------------|---------|---------|------------|-------|
@@ -221,6 +222,7 @@ through with a colleague over coffee.
 
 ## Done when
 
-- [ ] Mini-experiment table filled for at least one model <!-- checklist:m1-1 -->
-- [ ] Exercise done: you caught a model guessing (or a tool saving it) at least once <!-- checklist:m1-4 -->
 - [ ] You can explain in your own words why a model invents references <!-- checklist:m1-5 -->
+- [ ] You can explain why a model writes digits instead of calculating them, and what changes when the app gives it a tool <!-- checklist:m1-6 -->
+- [ ] You know where a tool sits in the AI family, and could tell a colleague why AlphaFold is not a chatbot <!-- checklist:m1-7 -->
+- [ ] You know that a model's knowledge stops at a cutoff and reflects how often something was said, not whether it is true <!-- checklist:m1-8 -->

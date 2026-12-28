@@ -1,14 +1,18 @@
 # Facilitator Guide
 
-For whoever runs a group session. Anyone who has completed the module can
+For whoever runs a group session. Anyone who has read the module can
 facilitate it; you do not need to be an AI expert, only to have read the
-chapter and done its exercise and self-check yourself the week before.
+chapter and gone through its *Try it* and self-check yourself the week
+before, so you know what you will show.
 
-A session is for talking. Everyone can read the chapter at home; what a
-group adds is the comparison of results and the argument about what they
-mean. So the plan below gives most of its time to the practice in pairs
-and to the critical questions, and none of it to installing software: the
-course needs a browser and a chat assistant, nothing else.
+A session is a conversation about the chapter. Everyone can read the
+chapter at home; what a group adds is the comparison of what people
+noticed and the argument about what it means. Some people will have tried
+things at home and some won't, and the session works either way: whatever
+the group tries, it tries together, in the room. So the plan below gives
+most of its time to trying it in pairs and to the critical questions, and
+none of it to installing software or to checking who did what: the course
+needs a browser and a chat assistant, nothing else.
 
 ---
 
@@ -16,34 +20,36 @@ course needs a browser and a chat assistant, nothing else.
 
 | Time | Block | Notes |
 |------|-------|-------|
-| 0:00 | Recap & check-in (10 min) | What did people try since last time? Any surprises or failures? |
+| 0:00 | Recap & check-in (10 min) | What stayed with people from the chapter? Did anyone run into something since last time, a surprise or a failure? Nobody has to have tried anything |
 | 0:10 | Slides (25 min) | `module_XX/slides.md` as a shared recap; speaker notes contain the talking points |
-| 0:35 | Worked example (15 min) | Do the exercise yourself, on screen, in a chat assistant, including at least one failure. Ask the room to predict the answer first |
-| 0:50 | Practice in pairs (25 min) | The exercise (10–20 min), then the mini-experiment. Chat assistant or paper; nothing to install |
-| 1:15 | Results side by side (10 min) | Collect the experiment numbers in a shared table. Where do pairs disagree? |
+| 0:35 | Worked example (15 min) | Go through the module's *Try it* yourself, on screen, in a chat assistant, including at least one failure. Ask the room to predict the answer first |
+| 0:50 | Try it in pairs (25 min) | The *Try it* (10–20 min), together, here in the room; it needs no preparation. Pairs who like to measure things can go on to the mini-experiment. Chat assistant or paper; nothing to install |
+| 1:15 | Side by side (10 min) | What did the pairs see? Put it next to each other, with any experiment numbers in a shared table. Where do pairs disagree? |
 | 1:25 | Critical questions (30 min) | Two or three questions from the self-check, discussed properly. This is the heart of the session |
 | 1:55 | Close (5 min) | Confidence re-rating in the dashboard; next session date and what to read |
 
 The two hours assume that everyone has read the chapter beforehand (30 to
 70 minutes, depending on the module; the chapter's opening box gives its
-time). Say so in the invitation. Self-paced learners read the chapter
-first, then do the exercise and self-check, between one and two hours per
-module in all; the slides are an optional recap. In a group session the slides work well as the shared
-summary.
+time). Say so in the invitation; the reading is the only thing a session
+asks for. Self-paced learners read the chapter, and can then try things
+and do the self-check if they like; the slides are an optional recap. In
+a group session the slides work well as the shared summary.
 
 If time runs short, cut the slides, not the discussion.
 
 ## Preparation checklist (one week before)
 
-- [ ] Read the chapter and do the exercise and mini-experiment yourself, in
-      the chat assistant you will show on screen
+- [ ] Read the chapter and go through its *Try it* yourself, in the chat
+      assistant you will show on screen; run the mini-experiment too if
+      you plan to offer it
 - [ ] Check that the links in the module still work and that the facts in
       its *AI-researched* boxes are still right (models and policies change
       quickly; update the module if needed)
-- [ ] Prepare a shared results table (whiteboard or spreadsheet) for the
-      mini-experiment
+- [ ] If you offer the mini-experiment, prepare a shared table for it
+      (whiteboard or spreadsheet)
 - [ ] Tell participants what to read, and to bring a laptop or tablet with
-      a chat assistant their work account allows. Nothing to install
+      a chat assistant their work account allows. Nothing to install, and
+      nothing to prepare beyond the reading
 - [ ] Choose which two or three critical questions to discuss, and think of
       one example from the lab's own work for each
 - [ ] If you'd like the slides as a file, export them:
@@ -53,7 +59,7 @@ If time runs short, cut the slides, not the discussion.
 
 ## Per-module notes
 
-Each module's exercise ends with an optional "Going further" for people
+Each module's *Try it* ends with an optional "Going further" for people
 who want to try the same thing with a terminal, a coding tool or a model
 on their own laptop. Leave that for after the session, or for a separate
 evening with the people who are interested. Don't spend group time on
@@ -71,15 +77,17 @@ Module 1.
   five references on a public topic, then look each one up live.
 - **Pitfall:** the discussion drifts into "which model is best". Steer back
   to "how would we measure that?"
-- **Experiment pooling:** combine everyone's citation counts into one
-  table; the pooled n makes the point about small samples concrete.
+- **Experiment pooling:** if pairs counted citations, combine the counts
+  into one table; the pooled n makes the point about small samples
+  concrete.
 
 ### Module 2 – Using AI safely
 
-- **Practice that gets people talking:** classifying example data into the
-  four classes. The value is in the cases where pairs disagree.
-- **Discussion:** what did people find in their own account settings, and
-  what would they no longer paste?
+- **What gets people talking:** classifying example data into the four
+  classes, in pairs. The value is in the cases where pairs disagree.
+- **Discussion:** what would people no longer paste? Anyone who has looked
+  at their own account settings can say what they found; looking them up
+  together, on the spot, works too.
 - **Pitfall:** treating the four classes as official policy. They are
   sensible defaults; the data steward has the last word.
 - **Optional demo:** if you happen to have a local model on your own
@@ -93,17 +101,17 @@ Module 1.
   bare prompt and as a full briefing, in two fresh chats, side by side.
 - **Discussion starter:** change the context to "hepatocytes, fasting" and
   compare the pathways. What changed, and should it have?
-- **Experiment pooling:** let pairs take one condition each and repeat it a
-  few times, then pool. Disagreement between runs is the result, not a
+- **Experiment pooling:** if the group likes to measure, let pairs take one
+  condition each and repeat it a few times, then pool. Disagreement between runs is the result, not a
   nuisance.
 - **Pitfall:** hunting for a magic phrase. Steer back to "what did the
   model not know, and how would we test this prompt?"
 
 ### Module 4 – Making it reliable
 
-- **Worked example:** the exercise's sample answer on screen. Give the room
+- **Worked example:** the sample answer from the module's *Try it* on screen. Give the room
   two minutes to find what is wrong with it before anyone speaks.
-- **Practice that gets people talking:** the flip test. Pairs give a chat
+- **What gets people talking:** the flip test. Pairs give a chat
   assistant the same plan under a neutral and a leading framing and count
   how often it finds the flaws.
 - **Discussion:** which of our own checks could a script do, and which
@@ -121,8 +129,8 @@ Module 1.
   ones).
 - **Discussion:** which of our lab's habits are worth writing down, and
   which rule would we need a check for because a model may ignore it?
-- **Output to collect:** rules people wrote; candidates for a lab master
-  template.
+- **Worth keeping:** rules people come up with during the session;
+  candidates for a lab master template.
 
 ### Module 6 – MCP & Data
 
@@ -140,7 +148,7 @@ Module 1.
 - **Worked example:** read an agent file together
   (`module_07_agents_and_subagents/agents/themis.md`): what may this agent
   do, what can it not do, and what is only a request in its instructions?
-- **Practice:** take a report an agent produced and check three of its
+- **To try together:** take a report an agent produced and check three of its
   findings by hand. Were any wrong, and how would you have known?
 - **Pitfall:** over-enthusiasm for autonomy. Keep returning to "how would
   you know it is right?"
@@ -149,6 +157,9 @@ Module 1.
 
 ### Module 8 – Hackathon
 
+- The hackathon is an optional closing event. The course is complete after
+  Module 7, so decide as a group whether you hold one, and let people join
+  or not as they like.
 - See `module_08_hackathon_and_projects/README.md` for timing, rules and
   judging.
 - **Mentors:** at least one per 3 teams. At the plan review, approve a

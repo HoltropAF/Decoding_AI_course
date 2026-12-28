@@ -12,9 +12,11 @@ prompting. Eight modules (seven chapters and a team hackathon) plus an orientati
   `CONTRIBUTING.md`.
 - Course text follows `course/chapter_recipe.md`: running prose like a
   textbook chapter by a colleague, no paragraphs opening with a bold label,
-  few bullet lists, one "In short" box per main part. Every exercise is a
-  short practice that needs nothing installed (a chat assistant or paper),
-  with at most one optional "Going further" paragraph.
+  few bullet lists, one "In short" box per main part. The course is
+  informational: every chapter ends with a `## Try it: …` section, an
+  invitation that needs nothing installed (a chat assistant or paper), with
+  at most one optional "Going further" paragraph. "Done when" items are
+  about what the reader understands, never about tasks completed.
 - Run `python -m unittest discover -s course/tests` before committing.
 - A module's `id` in `course/build_dashboard.py` is a storage key, not its
   number; never change an existing id (see `DECISIONS.md`).

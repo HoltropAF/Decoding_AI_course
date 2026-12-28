@@ -20,7 +20,7 @@ The course is Markdown: a `README.md` chapter, a `self_check.md` and a `slides.m
 You need Python 3.10 or newer and Git. The build uses only Python's standard library.
 
 1. Work on the `development` branch. `main` holds released versions only.
-2. Edit the Markdown. Chapters follow [`course/chapter_recipe.md`](https://github.com/HoltropAF/Decoding_AI_course/blob/main/course/chapter_recipe.md): running prose, an *In short* box per part, a short no-install exercise at the end.
+2. Edit the Markdown. Chapters follow [`course/chapter_recipe.md`](https://github.com/HoltropAF/Decoding_AI_course/blob/main/course/chapter_recipe.md): running prose, an *In short* box per part, a no-install `## Try it: …` section at the end, written as an invitation.
 3. Rebuild and check:
 
 ```bash
@@ -37,9 +37,9 @@ The same checks run on GitHub for every push to `development` and `main`.
 
 ## Things that are easy to break
 
-**The parts of a chapter.** The build reads each chapter's `## 1. …` headings as its parts and takes the last `## Exercise: …` section out to show it in the Exercise step. Keep that shape.
+**The parts of a chapter.** The build reads each chapter's `## 1. …` headings as its parts and takes the last `## Try it: …` section out to show it in the Try it step. Keep that shape.
 
-**The self-check.** `## Learning objectives`, `## Done when`, `## Mini-experiment` and `## Critical questions` are read by name. Every **Done when** item ends with a hidden marker such as `<!-- checklist:m3-1 -->`; readers' ticks are stored under it, so reword an item freely but never reuse a marker for something else.
+**The self-check.** `## Learning objectives`, `## Done when`, `## Mini-experiment` and `## Critical questions` are read by name. **Done when** items say what the reader understands ("You can explain…", "You know…"), never which tasks were completed, and the mini-experiment is presented as optional. Every **Done when** item ends with a hidden marker such as `<!-- checklist:m3-1 -->`; readers' ticks are stored under it, so reword an item freely but never reuse a marker for something else.
 
 **Module ids are not module numbers.** In `course/build_dashboard.py` each module has an `id` and a `num`. The number is what readers see; the id is what their progress is saved under. When two long chapters were split in version 2, the new modules got the ids `m1b` and `m2b` and the others kept theirs, so that nobody's notes moved to another chapter.
 

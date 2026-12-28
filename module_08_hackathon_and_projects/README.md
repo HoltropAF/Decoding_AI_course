@@ -21,6 +21,12 @@ lab cares about. Expect some things to work beautifully and others to fall
 apart in instructive ways. Both are good results, as long as you can show
 which is which.
 
+One thing before you read on: the hackathon is an optional closing event,
+for those who want to build something. The course is complete without it.
+If you read Modules 1 to 7 and stop here, you have everything the course
+set out to give you, and you're welcome to read this chapter just to see
+what the teams get up to.
+
 > **In this chapter**
 > - The biological story the build tracks share: dendritic cells sensing, maturing and migrating
 > - How each module comes back in the hackathon

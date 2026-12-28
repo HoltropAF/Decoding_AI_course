@@ -101,10 +101,12 @@ agent's folder, and let scripts print summaries, not rows.
 
 ## Mini-experiment: how good is Themis?
 
-*Optional, but this is where it gets fun.* You treat the AI like a new
-lab instrument and find out how well it actually performs. It takes about
-twenty minutes in any chat assistant, with nothing to install. Do it in
-pairs if you can; comparing results is half the fun.
+*Optional, for people who like to measure things.* You treat the AI like a
+new lab instrument and find out how well it actually performs. Nothing
+later in the course depends on it; the results table below is an offer,
+not a form to fill in. It takes about twenty minutes in any chat
+assistant, with nothing to install. If you try it, pairs work well:
+comparing results is half the fun.
 
 **Question.** What are Themis's recall and precision on known ENCORE
 problems, and is it consistent between runs?
@@ -256,7 +258,7 @@ through with a colleague over coffee.
 
 ## Done when
 
-- [ ] Themis's agent file read; for each constraint you can say what enforces it <!-- checklist:m5-0 -->
-- [ ] Three claims of a research-mode report (or three Themis findings) checked by hand <!-- checklist:m5-1 -->
-- [ ] Mini-experiment scored for at least one run <!-- checklist:m5-2 -->
-- [ ] A helper of your own designed on paper (Part 1 of `exercises/build_custom_subagent.md`); building it is optional <!-- checklist:m5-3 -->
+- [ ] You can explain what makes something an agent (a model in a loop with tools), and when a plain script is the better choice <!-- checklist:m5-4 -->
+- [ ] You know what sets a subagent apart: a scoped task, its own memory, fixed instructions and restricted tools <!-- checklist:m5-5 -->
+- [ ] You can look at an agent's constraints and say, for each one, what enforces it: the tool list, a permission rule, or only an instruction <!-- checklist:m5-0 -->
+- [ ] You could tell a colleague why a few findings of an agent, or a few claims of a research-mode report, deserve a check by hand before you rely on them <!-- checklist:m5-6 -->

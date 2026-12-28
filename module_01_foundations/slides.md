@@ -27,8 +27,9 @@ What AI is, how a language model writes, and why it makes things up
 
 <!--
 Session plan (about 90 min): 10 min recap/orientation, 30 min slides,
-20 min exercise ("catch a model guessing", in any chat assistant or on
-paper), 15 min mini-experiment start, 15 min discussion.
+20 min to try it together ("catch a model guessing", in any chat assistant
+or on paper; watching along is fine), 15 min mini-experiment for those who
+like to measure, 15 min discussion of what people noticed.
 -->
 
 ---
@@ -226,11 +227,12 @@ Pick two for group discussion (10 min). The others are in self_check.md.
 
 # Done when
 
-Experiment table filled · caught a model guessing · you can explain why it invents references
+You can explain why it invents references · why it writes digits instead of calculating · where a tool sits in the AI family · why its knowledge follows frequency, not truth
 
 **Next:** Module 2 – Using AI safely
 
 <!--
-Ask for the confidence re-rating in the dashboard. Homework: finish the
-mini-experiment if not done.
+Ask for the confidence re-rating in the dashboard. The Try it section and
+the mini-experiment are there for whoever is curious; next time, ask what
+people noticed, not who did what.
 -->

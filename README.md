@@ -12,14 +12,14 @@
 
 <p align="center">
   A course about using AI well in research, and about questioning what it tells you.<br>
-  From what a token is to what an agent may touch, with a team hackathon at the end.
+  From what a token is to what an agent may touch: a course you read, with things to try if you like.
 </p>
 
 <p align="center">
   <img src="docs/img/readme-mobile-home.png" alt="The dashboard on a phone: the module cards grouped in parts, with Orientation under Start here, then Part 1, Understand it, and Part 2, Use it well" width="150">
   <img src="docs/img/readme-mobile-chapter.png" alt="A figure in Module 1 showing how a model scores every possible next token, picks one and repeats" width="150">
   <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary's entry for Attention: a short definition, a longer explanation and a drawing" width="150">
-  <img src="docs/img/readme-mobile-practice.png" alt="The Module 1 exercise, catch a model guessing: four small checks to run in any chat assistant" width="150">
+  <img src="docs/img/readme-mobile-practice.png" alt="The Try it step of Module 1, catch a model guessing: four small checks you can run in any chat assistant" width="150">
   <img src="docs/img/readme-mobile-selfcheck.png" alt="The Module 2 self-check: knowledge questions with hidden answers" width="150">
 </p>
 
@@ -28,11 +28,11 @@
 - **Know what it's doing**: what a language model does when you press Enter, and why the same mechanism writes a good summary and an invented reference
 - **Know where your data goes**: four data classes, which tool for which, and what to check in your own account
 - **Ask better**: brief it with context, let it ask you questions first, and test a prompt before you trust it
-- **Check the answers**: every chapter has *Pause and think* questions, a self-check and a small experiment you can run in a chat window
+- **Check the answers**: every chapter has *Pause and think* questions and a self-check, and ends with a *Try it*: ten to twenty minutes to play with in a chat window, if you like
 - **Join the debates**: watermarks and the EU rules, authorship, what journals and funders allow, bias, energy
 - **Read what a tool may reach**: standing instructions, connected data and agents, taught by reading and judging real example files
 - **Look things up fast**: a Dictionary of 145 terms with drawings, a Prompt cookbook, a Timeline and a searchable list of every source
-- **Build something together**: a two-day team hackathon with five tracks, one of them without any coding
+- **Build something together, if you like**: an optional two-day team hackathon to close with, five tracks, one of them without any coding
 
 ## Start the course
 
@@ -40,9 +40,9 @@ All you need is a browser. There is nothing to install and no account to make.
 
 1. On GitHub, choose **Code → Download ZIP** and extract it (or clone the repository)
 2. Double-click `course/dashboard.html`
-3. Choose **Begin with the orientation**, then follow Modules 1 to 7 in order
+3. Choose **Begin with the orientation**, then read Modules 1 to 7 in order
 
-The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. The exercises are short and run in whatever chat assistant you may use for work, or on paper.
+The dashboard works offline, contacts no other website, and keeps your progress and notes in your own browser. Reading is the course. Each chapter ends with a *Try it* you can play with in whatever chat assistant you may use for work, or on paper; it is optional, and the chapter is complete without it.
 
 > **Privacy first.** Treat pre-publication data, patient-derived material and unpublished manuscripts as confidential. [Module 2](module_02_using_ai_safely/README.md) explains what may go where; read it before you use a cloud tool with lab data, and read part 3 of [Module 7](module_07_agents_and_subagents/README.md) before you let an agent near your files.
 
@@ -61,16 +61,16 @@ The dashboard works offline, contacts no other website, and keeps your progress 
 | 5 | [Skills & Standards](module_05_skills_and_standards/README.md) | Write your instructions once, for every chat and every colleague |
 | 6 | [MCP & Data](module_06_mcp_and_data/README.md) | How AI tools look things up, and what a connection can reach |
 | 7 | [Agents & Subagents](module_07_agents_and_subagents/README.md) | Letting AI do small jobs, and checking its work |
-| | **Team event** | |
+| | **Team event (optional)** | |
 | 8 | [Hackathon](module_08_hackathon_and_projects/README.md) | Two days, small teams, an honest evaluation |
 
-Each module is a chapter to read (30 to 70 minutes), a short practice, a self-check and a wrap-up. Modules 1 to 7 take about eleven hours together.
+Each module is a chapter to read (30 to 70 minutes), followed by a *Try it* and a self-check for those who want them, and a wrap-up. Modules 1 to 7 are roughly five to six hours of reading together, more if you try things and do the self-checks. The hackathon is an optional closing event; the course is complete without it.
 
-New to AI? Parts 1 and 2 are a complete course of about six hours: after Module 4 you know how it works, what is safe, how to ask and how to check. Part 3 shows what is possible beyond a chat window, and you can read it just to know what exists.
+New to AI? Parts 1 and 2 are a complete course of roughly three to four hours of reading: after Module 4 you know how it works, what is safe, how to ask and how to check. Part 3 shows what is possible beyond a chat window, and you can read it just to know what exists.
 
 ## How far do you want to take it?
 
-1. **Read it.** Open the dashboard and work through the chapters at your own pace. This is the whole course; nothing else is required.
+1. **Read it.** Open the dashboard and read the chapters at your own pace. This is the whole course; nothing else is required.
 2. **Do it together.** Read a chapter at home and meet for a session around its questions. The [facilitator guide](course/facilitator_guide.md) has a plan per module, and every chapter comes with slides.
 3. **Tinker.** Optional and clearly marked: run a model on your own laptop, try the example skills, connections and agents in a coding tool, or change the course itself. The wiki's [Optional tools](https://github.com/HoltropAF/Decoding_AI_course/wiki/Optional-tools) page and the [Developer guide](https://github.com/HoltropAF/Decoding_AI_course/wiki/Developer-guide) take it from there.
 

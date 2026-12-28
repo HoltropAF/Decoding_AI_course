@@ -53,7 +53,7 @@ today: that good prompt disappears when the chat closes.
 
 <!--
 Ask: what do you find yourself telling the AI over and over? Collect three
-answers; they become candidate rules for the exercise.
+answers; they are candidate rules for anyone who wants to try the Try it section.
 -->
 
 ---
@@ -160,20 +160,26 @@ Prompts are code: version them, review them, test them.
 
 ---
 
-## Exercise
+## Try it, if you like
 
-1. Read `templates/CLAUDE.md`: put three rules to the thirty-second test; sharpen one
+1. Read `templates/CLAUDE.md`: put three rules to the thirty-second test; would you sharpen one?
 2. Which rule is a request but should be a guarantee?
 3. Write five to ten standing instructions in your own chat assistant
 4. New chat: "What instructions will you follow?" Then a task the rules should affect
-5. Check rule by rule; share your best two with a colleague
+5. Look rule by rule; share your best two with a colleague
 
-No installation. About 20 minutes.
+Optional. No installation. About 20 minutes.
+
+<!--
+Nobody has to have tried this. Ask what people noticed, whether they tried
+it or only read it: which rules would a fresh session drop?
+-->
 
 ---
 
 ## Mini-experiment: does it change behaviour?
 
+- Optional, for those who like to measure things
 - Same 3 coding tasks, fresh chats, **with** vs **without** standing instructions
 - Score a 6-item rubric (paths, raw data, seeds, dependencies, tests, docs)
 - Rules followed without the instructions → delete them
@@ -196,6 +202,6 @@ Rubric in `self_check.md`.
 
 # Done when
 
-Your own standing instructions · three rules followed in a fresh session · rubric scored
+You can explain why sessions start from zero · you know which layer fits which job · you can tell a checkable rule from a vague one · you know an instruction is only a request
 
 **Next:** Module 6 – MCP & Data

@@ -18,39 +18,42 @@ modules are the course; you can stop there and know what you're doing.
 **Part 3, Go further**, Modules 5 to 7, shows what is possible beyond a
 chat window: making tools follow your rules, letting them look things up,
 and letting them do small jobs for you. Read it to know what exists; it has
-technical parts that you're welcome to skim. **Module 8** is a two-day hackathon in small
-teams, where we put it all together, with a track that needs no programming
-at all. A comfortable pace is one module every week or two, alone or in a
-small group session; groups are more fun, because you can both compare your
-results and discuss any uncertainties on the spot. A module takes between
-one and two hours: 30 to 70 minutes of reading, depending on the chapter,
-and about half an hour for the exercise and the self-check together. All
-of it together, before the hackathon, comes to roughly eleven hours.
+technical parts that you're welcome to skim. **Module 8** is an optional
+closing event: a two-day hackathon in small teams, with a track that needs
+no programming at all. The course is complete without it. A comfortable
+pace is one module every week or two, alone or in a small group session;
+groups are more fun, because you can compare what you noticed and discuss
+any uncertainties on the spot. A chapter takes 30 to 70 minutes to read,
+depending on the module. Modules 1 to 7 together are roughly five to six
+hours of reading, and Parts 1 and 2 roughly three to four; more if you try
+things and do the self-checks.
 
 Every module works the same way. You start with the **chapter**, which reads
 like a chapter of a friendly textbook: an opening story, parts that each
 end with a short recap, little "pause and think" questions with the answer
 hidden until you click, and a summary at the end. Some modules add a page
-or two of **extra reading**. After that come a short **exercise**, a
-**self-check** with a small experiment, and, linked at the end of each
-chapter, **slides** if you'd like a quick recap. The exercise is a practice
-moment of ten to twenty minutes, done in a chat assistant or on paper,
-with nothing to install; the course is about understanding these tools and
-questioning what they tell you, more than about operating them. Where an
-exercise can be taken further with a terminal or a coding tool, a short
-"Going further" at its end says how, and you can skip it without missing
-anything. Under
-**Wrap-up** you tick off what you've done and read back and add to your
-notes. Stuck on a word? Hover over anything with a dotted underline, or open
+or two of **extra reading**. After that come **Try it**, a
+**self-check**, and, linked at the end of each chapter, **slides** if
+you'd like a quick recap. Try it is an invitation: something to play with
+for ten to twenty minutes in a chat assistant or on paper, if you feel
+like it, with nothing to install. The chapter is complete without it,
+because this is a course you read: it is about understanding these tools
+and questioning what they tell you, more than about operating them. Where
+a Try it can be taken further with a terminal or a coding tool, a short
+"Going further" at its end says how, and you can skip that too. The
+self-check has questions with hidden answers and, for those who like to
+measure things, an optional mini-experiment. Under
+**Wrap-up** you tick off what you understand now and read back and add to
+your notes. Stuck on a word? Hover over anything with a dotted underline, or open
 the **Dictionary**. Prefer listening? Press **Read aloud**.
 
 There's one ground rule we ask everyone to keep from day one: **think before
 you paste**. Anything you type into a cloud AI tool leaves your computer and
 goes to the company that runs it. Published papers and public datasets are
 fine; unpublished results, drafts and anything from patients or donors are
-not, unless your institution has approved a tool for that. All course
-exercises use public or made-up data, so you never have to take that risk
-here. Module 2 explains the details. And please check the privacy settings
+not, unless your institution has approved a tool for that. Everything the
+course invites you to try uses public or made-up data, so you never have
+to take that risk here. Module 2 explains the details. And please check the privacy settings
 of any AI account you already use this week: whether your chats may be used
 for training, and how long they are kept.
 

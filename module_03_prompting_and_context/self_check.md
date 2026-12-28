@@ -132,11 +132,12 @@ something to check against the PDF.
 
 ## Mini-experiment: does it say the same thing twice?
 
-*Optional, but this is where it gets fun.* You treat the AI like a new
-lab instrument and find out how repeatable it is. It takes about fifteen
-minutes in any chat assistant you may use for work, and nothing needs
-installing; the gene list is the made-up one from the exercise. Do it in
-pairs if you can: one of you takes the bad prompt, the other the good one.
+*Optional, and meant for people who like to measure things.* Here you can
+treat the AI like a new lab instrument and find out how repeatable it is.
+It takes about fifteen minutes in any chat assistant you may use for work,
+and nothing needs installing; the gene list is the made-up one from the
+chapter's Try it section. It's more fun in pairs: one of you takes the bad
+prompt, the other the good one.
 
 **Question.** If you ask the same pathway question several times, how
 similar are the answers, and does a better briefing make them more
@@ -147,7 +148,7 @@ similar pathway lists between runs than the bad prompt, and never adds a
 gene."
 
 **Method.** Run the **bad** prompt from *Bad versus good* three times, each
-time in a new chat (the runs from the exercise count). Do the same with the
+time in a new chat (if you tried the Try it section, those runs count). Do the same with the
 **good** prompt. If you have time, add a third condition: the good prompt
 without the "(up)" and "(down)" labels. For every run, write down the names
 of the pathways it gave, whether it mentioned a gene that isn't in the
@@ -159,7 +160,7 @@ number of different pathways you saw in that condition. Three runs that
 name exactly the same pathways score 1; three runs with nothing in common
 score 0.
 
-**Results table**
+**Results table** (an offer, for if you like to keep your numbers)
 
 | Condition | Runs with an invented gene | Runs with Ldlr and Hmgcr down | Stable pathways / all pathways seen |
 |-----------|---------------------------|-------------------------------|-------------------------------------|
@@ -210,7 +211,7 @@ through with a colleague over coffee.
 
 ## Done when
 
-- [ ] Bad and good prompt run on the demo gene list, and the differences written down in three lines <!-- checklist:m2-0 -->
-- [ ] Mini-experiment table filled for at least two conditions <!-- checklist:m2-1 -->
-- [ ] Three pathway assignments checked by hand in Reactome or KEGG <!-- checklist:m2-2 -->
-- [ ] One thing changed in the good prompt, and one line written about what happened <!-- checklist:m2-4 -->
+- [ ] You can explain what the model receives each turn, and why that makes long chats worse and answers vary from run to run <!-- checklist:m2-5 -->
+- [ ] You know the five parts of a good prompt, and what the model has to guess when one is missing <!-- checklist:m2-6 -->
+- [ ] You know a few techniques (few-shot, chain-of-thought, self-consistency) and how you would find out whether one helped <!-- checklist:m2-7 -->
+- [ ] You could tell a colleague why no prompt, however good, replaces checking a pathway assignment against the database <!-- checklist:m2-8 -->

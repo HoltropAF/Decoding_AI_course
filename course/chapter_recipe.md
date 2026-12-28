@@ -148,7 +148,7 @@ the same, a new or substantially different statement gets a new marker,
 and a marker is never reused for a different statement, not even one that
 was retired.
 
-How the file appears on screen: each bold question with its `<details>` answer becomes a flashcard, and so does each row of the misconceptions table (as "True or not?"). The critical questions are listed under the deck, three at first. The learning objectives are not shown on this page, and the mini-experiment appears in the Try it step as "Measure it (optional)". So keep answers short enough to fit a card, and write each misconception as something a person would say.
+How the file appears on screen: each bold question with its `<details>` answer becomes a flashcard, and so does each row of the misconceptions table (as "True or not?"). The critical questions are listed under the deck. The learning objectives are not shown on this page, and the mini-experiment appears in the Try it step as "Measure it (optional)". So keep answers short enough to fit a card, and write each misconception as something a person would say.
 
 The `## Mini-experiment` section stays in every self-check (the build
 reads the heading and its `**Question.**` line), and it is optional: an

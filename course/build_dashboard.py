@@ -473,15 +473,13 @@ def self_check_page(text: str) -> str:
     questions = _section_body(sections, "critical questions")
     numbered = re.split(r"(?m)^(?=\d+\. )", questions)
     lead, items = numbered[0].strip(), numbered[1:]
-    shown, rest = "".join(items[:3]).rstrip(), "".join(items[3:]).rstrip()
+    shown = "".join(items).rstrip()
     out = ["# Self-check", "",
            "Nothing is graded. Go through the cards; any you get wrong point to the part of the chapter worth reading again.", "",
            "### Check yourself", "", cards, "", *sum(([card, ""] for card in extra), []),
            "### To talk over", "",
            lead or "These have no single right answer. Pick one and talk it through with a colleague.", "",
            shown, ""]
-    if rest:
-        out += ["<details class=\"more\"><summary>More questions</summary>", "", rest, "", "</details>", ""]
     return "\n".join(out) + "\n"
 
 

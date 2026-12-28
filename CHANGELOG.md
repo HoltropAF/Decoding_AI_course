@@ -4,6 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## [2.2.1] - 2026-12-28
+
+- Self-check: all questions to talk over are shown; the "More questions" fold is gone.
+
 ## [2.2.0] - 2026-12-28
 
 - Self-check: a deck of cards and a short list to talk over. The common misconceptions joined the deck as "True or not?" cards, the deck has a Start over button, and the mini-experiment moved to the Try it step as "Measure it (optional)".

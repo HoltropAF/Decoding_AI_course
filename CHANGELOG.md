@@ -47,6 +47,9 @@ This will be version 2.0.0: the modules are renumbered.
   time, including "General". Returning visitors get a Continue button,
   and the "made with AI" note sits at the bottom of the page instead of
   over it.
+- The self-check is one page that talks you through it in three steps
+  (what should have stuck, check yourself, talk about it or try it)
+  instead of six separate toggles.
 - The facilitator guide centres on discussion and the critical questions.
 - The README follows the layout of my other projects, with new
   screenshots; the wiki's source now lives in `docs/wiki/`.

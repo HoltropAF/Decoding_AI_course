@@ -433,6 +433,47 @@ def examples_page(d: str, cfg: dict) -> dict:
     return {"title": cfg.get("materials_label", "Examples"), "path": f"{d}/README.md", "md": md, "parts": True}
 
 
+def self_check_page(text: str) -> str:
+    """The self-check as one page that talks the reader through it.
+
+    The source file keeps its six '## ' sections, because the build reads objectives, the
+    experiment question and the "Done when" items from them by name. On screen they become
+    three groups, without a toggle per section; "Done when" is shown in the Wrap-up step only.
+    """
+    sections = dict((title.split(":")[0].strip().lower(), (title, body.strip())) for title, body in h2_sections(text))
+    needed = ("learning objectives", "knowledge check", "critical questions")
+    if any(name not in sections for name in needed):
+        return text
+    lines = text.splitlines()
+    first = next((i for i, line in enumerate(lines) if line.startswith("## ")), len(lines))
+    intro = re.sub(r"\n-{3,}\s*$", "", "\n".join(lines[:first]).rstrip())
+    intro = re.sub(r"(?m)^# .*$", "# Self-check", intro, count=1)
+
+    def body(name: str) -> str:
+        part = re.sub(r"\n-{3,}\s*$", "", sections[name][1]).strip()
+        return re.sub(r"(?m)^(#{3,5}) ", lambda m: "#" + m.group(1) + " ", part)   # one level down
+
+    out = [intro, "",
+           "### First: what should have stuck", "",
+           "Before any questions, this is what the chapter was trying to leave you with. Read the list and be honest with yourself: could you explain each point to a colleague over coffee?", "",
+           body("learning objectives"), ""]
+    if "common misconceptions" in sections:
+        out += ["And these are the ideas people most often walk away with instead. If one of them still sounds right to you, that is the part of the chapter to read again.", "",
+                body("common misconceptions"), ""]
+    out += ["### Then: check yourself", "", body("knowledge check"), "",
+            "### Last: talk about it, or try it", ""]
+    questions = body("critical questions")
+    if re.match(r"\d+\. ", questions):   # no lead-in of its own
+        out += ["These questions have no single right answer. They work best with a colleague, or at the start of a group session.", ""]
+    out += [questions, ""]
+    if "mini-experiment" in sections:
+        title = sections["mini-experiment"][0]
+        label = title.split(":", 1)[1].strip() if ":" in title else ""
+        out += ["#### If you like to measure things" + (": " + label if label else ""), "", body("mini-experiment"), ""]
+    out += ["---", "", "That's all. The **Wrap-up** step has the short list of what you can now explain; tick what holds."]
+    return "\n".join(out) + "\n"
+
+
 def build_module(cfg: dict) -> dict:
     if "steps" in cfg:  # orientation: fully configured
         steps = []
@@ -478,7 +519,8 @@ def build_module(cfg: dict) -> dict:
         steps.append({"key": "exercise", "label": "Try it", "kind": "docs", "phase": "practice", "docs": parts})
     steps.append({"key": "selfcheck", "label": cfg.get("selfcheck_label", "Self-check"), "kind": "doc",
                   "phase": "apply" if hackathon else "practice",
-                  "doc": doc(f"{d}/self_check.md", cfg.get("selfcheck_label", "Self-check"))})
+                  "doc": doc(f"{d}/self_check.md", cfg.get("selfcheck_label", "Self-check"),
+                             text=None if hackathon else self_check_page(read(f"{d}/self_check.md")))})
     # Slides come last, as an optional recap of the chapter.
     steps.append({"key": "slides", "label": "Kick-off slides" if hackathon else "Slides", "kind": "slides",
                   "phase": "extra", "recap": not hackathon, "path": f"{d}/slides.md", "md": embed_figures(read(f"{d}/slides.md"), f"{d}/slides.md")})

@@ -3,7 +3,7 @@
     var kids = Array.prototype.slice.call(prose.children);
     var h2s = kids.filter(function (k) { return k.tagName === "H2"; }).length;
     var words = prose.textContent.split(/\s+/).length;
-    if (h2s < 2 || (!force && (h2s < 4 || words < 700))) return null;
+    if (h2s < 2 || (!force && (h2s < 3 || words < 700))) return null;   /* three: a chapter can be two parts and a summary */
     var secs = [], cur = { title: "Introduction", nodes: [] }, part = null;
     kids.forEach(function (k) {
       if (k.classList && k.classList.contains("partmark")) { part = k.textContent; return; }

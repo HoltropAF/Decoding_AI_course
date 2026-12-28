@@ -23,6 +23,18 @@ class MarkdownSections(unittest.TestCase):
         self.assertTrue(section("## Exercise: old name\nSteps.\n", pattern).startswith("## Exercise: old name"))
         self.assertEqual(section("## 1. Part\nTry it.\n", pattern), "")
 
+    def test_every_chapter_has_enough_parts_to_fold(self):
+        """The dashboard folds a chapter into parts only from three '## ' sections up."""
+        from pathlib import Path
+        from course.build_dashboard import MODULES, ROOT
+        for module in MODULES:
+            if "dir" not in module:
+                continue
+            text = (Path(ROOT) / module["dir"] / "README.md").read_text(encoding="utf-8")
+            chapter = [title for title, _ in h2_sections(text) if not title.startswith(("Try it", "Exercise"))]
+            with self.subTest(module=module["dir"]):
+                self.assertGreaterEqual(len(chapter), 3, chapter)
+
     def test_done_when_keeps_ids_when_items_move_or_labels_change(self):
         original = "## Done when\n\n- [ ] Old wording <!-- checklist:m1-0 -->\n- [ ] Another <!-- checklist:m1-1 -->"
         changed = "## Done when\n\n- [ ] Another <!-- checklist:m1-1 -->\n- [ ] New wording <!-- checklist:m1-0 -->"

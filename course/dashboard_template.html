@@ -687,7 +687,7 @@ __MARKED__</script>
   .partcard .bar span { display: block; height: 100%; background: var(--well-on); }
   .partmods { margin-top: 10px; }
   .partmods .mods7[hidden] { display: none; }
-  .partcard > .meta { white-space: normal; }
+  .partcard > .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .partcard { min-width: 0; }
   .partmods .mods7 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
   @media (max-width: 700px) { .partmods .mods7 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
@@ -1692,8 +1692,9 @@ __MARKDOWN_VIEW__
       var mins = 0, other = false;
       mods.forEach(function (m) { var t = /(\d+)\s*min/.exec(m.time || ""); if (t) mins += parseInt(t[1], 10); else other = true; });
       if (other && !mins) return "2 days";
-      var h = Math.floor(mins / 60), r = mins % 60;
-      return "about " + (h ? h + " h" + (r ? " " + r + " min" : "") : r + " min");
+      if (mins < 60) return "~" + mins + " min";
+      var half = Math.round(mins / 30) / 2;
+      return "~" + half + " h";
     }
     function pickPart(id) {
       partTabs.forEach(function (t) {
@@ -1712,7 +1713,6 @@ __MARKDOWN_VIEW__
       var btn = el("button", { type: "button", class: "partcard" + (part.id === "close" ? " team" : ""), role: "tab", title: part.blurb || "" }, [
         el("span", { class: "top" }, [el("span", { class: "kick", text: kicker || "\u00a0" }), el("span", { class: "meta", text: n + "/" + total })]),
         el("strong", { text: title }),
-        el("span", { class: "tag", text: part.blurb || "" }),
         el("span", { class: "meta", text: (mods.length === 1 ? "1 module" : mods.length + " modules") + " \u00b7 " + partTime(mods) }),
         el("span", { class: "bar", title: n + " of " + total + " done" }, [el("span", { style: "width:" + (total ? Math.round(100 * n / total) : 0) + "%" })])
       ]);
@@ -1738,7 +1738,7 @@ __MARKDOWN_VIEW__
       ]));
     });
     page.appendChild(el("section", { class: "card block", "aria-label": "The modules" }, [
-      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Four parts, in order. Pick a part to see its modules; the one you are in is already chosen." })]),
+      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Pick a part to see its modules." })]),
       journey
     ]));
 

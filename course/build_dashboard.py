@@ -364,6 +364,14 @@ def add_glossary_details(entries: list[dict], rel: str = "course/glossary_detail
         print(f"  note: {len(missing)} dictionary terms have no example yet: {', '.join(missing[:8])}" + (" ..." if len(missing) > 8 else ""))
 
 
+# Scenes (figures/scenes) are pictures, not diagrams: this type tells the page to keep their colours.
+SCENE_TYPE = "image/svg+xml;charset=utf-8"
+
+
+def scene(name: str) -> str:
+    return f"data:{SCENE_TYPE};base64," + base64.b64encode(read(f"figures/scenes/{name}.svg").encode("utf-8")).decode("ascii")
+
+
 def embed_figures(md: str, rel: str) -> str:
     """Inline SVG figures as data URIs so the dashboard works without other files."""
     def repl(m: re.Match) -> str:
@@ -374,7 +382,8 @@ def embed_figures(md: str, rel: str) -> str:
         alt = re.sub(r"\s*\b(?:w|h|width|height):\S+", "", alt).strip()
         data = base64.b64encode(path.read_text(encoding="utf-8").encode("utf-8")).decode("ascii")
         title = m.group(3) or ""
-        return f"![{alt}](data:image/svg+xml;base64,{data}{title})"
+        kind = SCENE_TYPE if path.parent.name == "scenes" else "image/svg+xml"
+        return f"![{alt}](data:{kind};base64,{data}{title})"
     return re.sub(r"!\[([^\]]*)\]\(([^)\s]+\.svg)(\s+\"[^\"]*\")?\)", repl, md)
 
 
@@ -734,7 +743,7 @@ def main() -> None:
     dict_figs = {e["fig"]: "data:image/svg+xml;base64," + base64.b64encode(read(e["fig"]).encode("utf-8")).decode("ascii")
                  for e in dictionary if e.get("fig")}
     data = {"version": VERSION, "modules": modules, "resources": resources, "step_contract": STEP_CONTRACT,
-            "dictionary": dictionary, "dictionary_path": "course/glossary.md", "dict_figs": dict_figs,
+            "dictionary": dictionary, "dictionary_path": "course/glossary.md", "dict_figs": dict_figs, "scenes": {"start": scene("art-whisperer"), "finish": scene("art-the-whole-lab")},
             "contact": CONTACT_EMAIL, "legacy_ticks": json.loads(read("course/legacy_checklist_ticks.json")), "parts": PARTS}
 
     template = TEMPLATE.read_text(encoding="utf-8")

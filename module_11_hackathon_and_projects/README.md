@@ -114,6 +114,8 @@ agreement in the way.
 
 ## 2. How the hackathon brings the course together
 
+![Bring the team. Four cells with a hard hat, a flask, a checklist and a laurel wreath, and a robot.](../figures/scenes/bring-the-team.svg)
+
 The word itself is younger than many of us: ["hackathon"](https://en.wikipedia.org/wiki/Hackathon), a blend of
 *hack* and *marathon*, was first used in 1999, when developers of the
 OpenBSD operating system and, within the same month, the company Sun

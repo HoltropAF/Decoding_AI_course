@@ -49,6 +49,8 @@ Some boxes come back in every chapter, each in its own colour. **In short** clos
 
 ## Trying it, and checking what stuck
 
+<p align="center"><img src="../../figures/scenes/next-word.svg" width="100%" alt="Guess the next word. A slot machine rolls past moon, beach, gym and pub, and stops at lymph."></p>
+
 <p align="center">
   <img src="images/exercise.png" align="top" width="32%" alt="The Try it step: catch a model guessing">
   <img src="images/selfcheck.png" align="top" width="32%" alt="A flashcard with a question about an invented reference">

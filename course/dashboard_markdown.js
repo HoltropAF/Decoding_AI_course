@@ -71,6 +71,7 @@
     box.querySelectorAll("p > img:only-child").forEach(function (img) {
       var p = img.parentNode;
       if (p.textContent.trim()) return;
+      if (/^data:image\/svg\+xml;charset/.test(img.getAttribute("src"))) { p.className = "scene"; return; }   // a drawing for fun: no number, no Enlarge
       var fig = el("figure", { class: "fig" });
       var ratio = figureRatio(img.getAttribute("src"));
       if (ratio > 3.6) fig.classList.add("wide");

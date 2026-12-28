@@ -1,4 +1,4 @@
-<p align="center"><img src="../img/readme-banner.png" width="100%" alt="Decoding AI, a course for researchers"></p>
+<p align="center"><img src="../img/headers/whisperer.svg" width="100%" alt="Decoding AI, a course for researchers: a little cell whispers to a robot through a tin can phone"></p>
 
 You ask a chat assistant for a paper about your favourite receptor. It gives you a title, three authors, a journal and a year. It looks perfect, and it doesn't exist.
 

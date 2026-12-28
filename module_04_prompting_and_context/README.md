@@ -31,6 +31,8 @@ rely on is the job of the next chapter, Module 5.
 
 ## 1. Why does the way you ask matter?
 
+![Say it well. A cell whispers some context to a robot through a tin can phone.](../figures/scenes/say-it-well.svg)
+
 ### Why does the wording change the answer?
 
 When something goes wrong with a lab instrument, we don't usually blame the

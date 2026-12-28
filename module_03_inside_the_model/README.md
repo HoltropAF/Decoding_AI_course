@@ -30,6 +30,8 @@ model's explanations, and that is useful every day.
 
 ## 1. Why look inside at all?
 
+![What’s in there? A cell shines a torch into a dark model full of numbers.](../figures/scenes/look-inside.svg)
+
 ### Isn't the model just a pile of numbers?
 
 It is. Module 1 described a model as a stack of layers holding billions of

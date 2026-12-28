@@ -19,6 +19,8 @@ If you're new to AI, Parts 1 and 2 are the course. After Module 6 you know how i
 
 ### Part 1 · Understand it
 
+<p align="center"><img src="../../figures/scenes/look-inside.svg" width="100%" alt="What’s in there? A cell shines a torch into a dark model full of numbers."></p>
+
 **1 · Foundations.** What we mean by AI and where language models sit in the family, how a model writes one token at a time, how it learned, why it invents things, and seven myths. *To try, if you like:* catch a model guessing, with four small checks in a chat window.
 
 **2 · Using AI safely.** Where your data goes when you press Enter, four data classes and what each may be used with, which tool suits which job, and the debates: watermarks and the EU rules, authorship, bias, energy. *To try, if you like:* classify ten everyday items before you paste them, and check the settings of one account.
@@ -26,6 +28,8 @@ If you're new to AI, Parts 1 and 2 are the course. After Module 6 you know how i
 **3 · Inside the model.** What researchers find when they look inside a model (features, circuits, a model that plans its rhymes, a mechanism behind invented facts), and why a model's account of its own reasoning isn't a readout. The most technical chapter of Part 1, and safe to skim; an optional last part reads the key papers closely. *To try, if you like:* ask a model for a sum, then ask how it did it, and compare an explanation with rows you can check.
 
 ### Part 2 · Use it well
+
+<p align="center"><img src="../../figures/scenes/say-it-well.svg" width="100%" alt="Say it well. A cell whispers some context to a robot through a tin can phone."></p>
 
 **4 · Prompting & Context.** Why the way you ask matters, what goes into a good prompt, which techniques help, and how to let the AI ask its questions first. *To try, if you like:* the same gene list with a bare prompt and a full briefing, side by side.
 
@@ -43,9 +47,13 @@ If you're new to AI, Parts 1 and 2 are the course. After Module 6 you know how i
 
 ### Part 4 · In biology
 
+<p align="center"><img src="../../figures/scenes/spot-the-robot.svg" width="100%" alt="Cells, meet AI. Four cells under a microscope, and a robot in disguise."></p>
+
 **10 · AI built for biology.** Protein and single-cell language models, AI for spectra and antigens, what independent tests made of them, and five questions for reading the next "foundation model" paper. An optional last part reads four key papers closely. *To try, if you like:* put a made-up abstract to the five questions, then see whether a chat assistant is as critical as you were.
 
 ## The hackathon
+
+<p align="center"><img src="../../figures/scenes/bring-the-team.svg" width="100%" alt="Bring the team. Four cells with a hard hat, a flask, a checklist and a laurel wreath, and a robot."></p>
 
 <p align="center">
   <img src="images/hackathon.png" align="top" width="32%" alt="Module 11, the hackathon">
@@ -87,6 +95,8 @@ The **Dictionary** explains 145 terms, from *attention* to *zero-shot*. Each has
 The **Timeline** tells the history behind the course, from 1948 to today, with a source for every event. **References** lists every paper, policy and source, searchable, with a star on the ones worth reading first. **About this course** says who made it and how, where its limits are, and which parts age fastest, with the date each was last checked.
 
 ## Slides and templates
+
+<p align="center"><img src="../../figures/scenes/says-who.svg" width="100%" alt="Last check. A robot shows a source from 2093, a cell looks through a magnifier, and a stamp says: says who?"></p>
 
 Every module has a slide deck that recaps its chapter. You can show it from the course itself, or export it to PowerPoint or PDF; [[Running a group]] explains how.
 

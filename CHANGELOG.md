@@ -4,6 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## [2.3.0] - 2026-12-28
+
+- Moving drawings with the cell from the logo and a robot: on the start and finish pages, in Modules 1, 3, 4, 5, 10 and 11, in the wiki and on the README
+
 ## [2.2.6] - 2026-12-28
 
 - Smaller picture files, same pictures

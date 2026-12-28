@@ -882,6 +882,8 @@ quick recap first? There are [slides for this module](slides.md).
 
 ## Try it: catch a model guessing
 
+![Guess the next word. A slot machine rolls past moon, beach, gym and pub, and stops at lymph.](../figures/scenes/next-word.svg)
+
 This chapter made three predictions about how a language model behaves: it
 can't see letters, it writes digits instead of calculating them, and it
 produces references by shape. If you feel like seeing that for yourself,

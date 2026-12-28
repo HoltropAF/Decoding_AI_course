@@ -636,6 +636,8 @@ you write a paper, apply for a grant or review with AI. Prefer a quick recap fir
 
 ## Try it: be the last check
 
+![Last check. A robot shows a source from 2093, a cell looks through a magnifier, and a stamp says: says who?](../figures/scenes/says-who.svg)
+
 A model has answered Module 4's good prompt, and the answer below is valid
 JSON in exactly the shape that was asked for. A script would accept it.
 If you feel like it, you can be the layer that comes after the script. It

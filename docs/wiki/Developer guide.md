@@ -52,6 +52,21 @@ The same checks run on GitHub for every push to `development` and `main`.
 
 Versions follow `MAJOR.MINOR.PATCH`: a restructure is a major version, a new chapter or feature a minor one, a correction a patch. The number lives in the `VERSION` file. The steps, from changelog to tag, are in [CONTRIBUTING.md](https://github.com/HoltropAF/Decoding_AI_course/blob/main/CONTRIBUTING.md), along with the commit convention.
 
+## The headers
+
+The cell in the logo has a face, and a robot for a friend. The six headers are in `docs/img/headers`. They are SVG files that move by themselves, with their fonts inside, and they stand still for people who have motion turned off.
+
+| Header | What it shows | In the course | On GitHub |
+|---|---|---|---|
+| `lights-on.svg` | A torch finds the name in scrambled letters | Module 3, part 1 | The README, and [[What's inside]] |
+| `whisperer.svg` | The cell whispers through two tin cans | The start page, and Module 4, part 1 | [[Home]] and [[What's inside]] |
+| `next-word.svg` | A slot machine guesses the next word | Module 1, *Try it* | [[Using the course]] |
+| `says-who.svg` | A stamp on an invented source | Module 5, *Try it* | [[What's inside]] |
+| `spot-the-robot.svg` | Four cells and a robot under a microscope | Module 10, part 2 | [[What's inside]] |
+| `the-whole-lab.svg` | Four cells with jobs, and the robot | Module 11, part 2, and the finish page | [[What's inside]] |
+
+The versions with their own words are in `figures/scenes`. In a chapter they work like any other picture, but the dashboard keeps their colours and gives them no figure number.
+
 ## This wiki
 
 The pages are written in `docs/wiki/`, so they change together with the course, and the wiki on GitHub is a copy. When they change on `main`, `.github/workflows/wiki.yml` copies them over with `docs/wiki_tools/publish.py`. Don't edit the wiki itself: the next copy overwrites it. Every picture is linked by the commit that last changed it, so that nobody keeps seeing an old one.

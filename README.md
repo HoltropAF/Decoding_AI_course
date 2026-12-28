@@ -1,4 +1,4 @@
-# Decoding AI · v2.2.4
+# Decoding AI · v2.2.5
 
 <p align="center">
   <img src="docs/img/readme-banner.png" alt="Decoding AI. The AI whisperer’s guide to intelligence." width="760">
@@ -89,7 +89,7 @@ Found a mistake or a broken example? [Open an issue](https://github.com/HoltropA
 
 I put Decoding AI together with AI assistance, drawing on published sources and practical experience. Feel free to work through the course, share the link, or use it to guide a group session. If you do, please credit **Decoding AI, compiled by HoltropAF** and link back to the [course repository](https://github.com/HoltropAF/Decoding_AI_course).
 
-When you use material from a [cited source](course/references.md), credit the source directly and follow its reuse terms. The course has been checked against its sources (the latest full pass is in [`audit/`](audit/README.md)) and it will still contain mistakes: AI tools change faster than any course can.
+When you use material from a [cited source](course/references.md), credit the source directly and follow its reuse terms. The course has been checked against its sources, last in December 2026, and it will still contain mistakes: AI tools change faster than any course can.
 
 ---
 

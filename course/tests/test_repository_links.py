@@ -18,9 +18,7 @@ def tracked_markdown() -> list[Path]:
     listed = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=False)
     names = listed.stdout.split("\n") if listed.returncode == 0 else []
     paths = [ROOT / name for name in names if name] or sorted(ROOT.rglob("*.md"))
-    # audit/ and the dated reviews are records of an earlier state; their links are not maintained.
-    return [p for p in paths if p.exists() and ".git" not in p.parts and "audit" not in p.parts
-            and not p.name.startswith("DECODING_AI_COMBINED_REVIEW")]
+    return [p for p in paths if p.exists() and ".git" not in p.parts]
 
 
 class RepositoryLinks(unittest.TestCase):

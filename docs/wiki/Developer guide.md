@@ -14,8 +14,7 @@ The course is Markdown: a `README.md` chapter, a `self_check.md` and a `slides.m
 | `course/` | Orientation, Dictionary, references, extra reading, templates, and the dashboard's build script, template and tests |
 | `course/local_models/` | The two optional scripts for a local model |
 | `figures/` | The drawings, as SVG |
-| `docs/` | Images for the README, this wiki's source, and notes for maintainers |
-| `audit/` | The full check of the course against its sources, December 2026 |
+| `docs/` | Images for the README, and this wiki's source and scripts |
 
 ## Make a change
 
@@ -57,7 +56,7 @@ Versions follow `MAJOR.MINOR.PATCH`: a restructure is a major version, a new cha
 
 The pages are written in `docs/wiki/`, so they change together with the course, and the wiki on GitHub is a copy. When they change on `main`, `.github/workflows/wiki.yml` copies them over with `docs/wiki_tools/publish.py`. Don't edit the wiki itself: the next copy overwrites it. Every picture is linked by the commit that last changed it, so that nobody keeps seeing an old one.
 
-`docs/wiki_tools/pictures.mjs` takes all the screenshots, at one size, and `docs/wiki_tools/headers.mjs` draws the page headers. The top of each says how to run it.
+`docs/wiki_tools/pictures.mjs` takes all the screenshots, at one size. Its first lines say how to run it.
 
 ---
 

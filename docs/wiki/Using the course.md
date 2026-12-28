@@ -1,94 +1,106 @@
-This page walks through the dashboard: finding your way, reading a chapter, trying things if you like, checking what stuck, and keeping your notes. For an overview of everything the course holds, see [[What's inside]].
+<p align="center"><img src="images/header-using.png" width="100%" alt="Using the course: reading, trying, and keeping your notes"></p>
+
+This page follows Module 1, from opening the chapter to ticking off what you understand. Every other module works the same way.
 
 ## Finding your way
 
-<img src="images/home.png" align="right" hspace="14" width="430" alt="The dashboard's start page: 1 marks the Begin with the orientation button, 2 the search field in the sidebar, 3 the Dictionary link">
+<p align="center">
+  <img src="images/start.png" align="top" width="32%" alt="The start page: 1 Begin with the orientation, 2 the Menu button">
+  <img src="images/menu.png" align="top" width="32%" alt="The menu, with search on top, the parts of the course and General opened">
+  <img src="images/search.png" align="top" width="32%" alt="Search results for hallucination">
+  <br><i>The start page, the menu, and a search through everything</i>
+</p>
 
-Everything starts on the start page. **Begin with the orientation** (**1**) takes you to the Welcome page; on a later visit the button says **Continue** and takes you back to where you stopped. Under **The route** there is one card per part, with its reading time and your progress. Click a card and it opens the first module in that part you haven't read yet; the part you are in is highlighted.
+Everything begins on the start page. **Begin with the orientation** **(1)** takes you to the Welcome page. On a later visit the button says **Continue**, and takes you back to where you stopped. Below it is **The route**, with one card per part. Click a card and it opens the first module in that part you haven't read yet.
 
-The sidebar on the left is always there, and follows the same idea: one group is open at a time. The part you are in is open, and clicking another part, or **General** at the bottom, opens that one and folds the rest. Its search field (**2**) looks through every chapter, the extra reading, the references and the Dictionary at once. **General** (**3**) holds the **Dictionary**, **Extra reading**, **My notes**, the **About** page and the **References**. On a phone the sidebar sits behind the **Menu** button.
+The pictures here show the course on a phone, where the menu sits behind **Menu** **(2)**. On a computer it's always there, on the left, and there's more room to read:
 
-<br clear="all">
+<p align="center">
+  <img src="images/wide-start.png" align="top" width="49%" alt="The start page on a computer, with the menu on the left">
+  <img src="images/wide-chapter.png" align="top" width="49%" alt="A chapter on a computer">
+  <br><i>The same course on a computer</i>
+</p>
+
+One group in the menu is open at a time, starting with the part you're in. **General**, at the bottom, holds the **Dictionary**, **Extra reading**, **My notes**, the **About** page and the **References**. The search field looks through all of it at once. It shows the sentence that matched, and takes you to the right place.
 
 ## Reading a chapter
 
-<img src="images/module.png" align="left" hspace="14" width="430" alt="The top of Module 1: 1 marks the step bar with Chapter, Try it, Self-check and Wrap-up, 2 the module in the sidebar, 3 the Read aloud button">
-
-Every module follows the same steps, shown in the bar at the top (**1**): **Chapter**, sometimes **Extra reading** or **Examples**, then **Try it**, **Self-check** and **Wrap-up**. Reading the chapter is the course; the steps after it are there for when you want them. The module you are in is highlighted in the sidebar (**2**), with a count of what you've ticked off.
-
-A chapter is split into a few parts. Click a part's title to open it; opening one closes the one you were in, so the page stays short. Prefer listening? **Read aloud** (**3**) reads the chapter with a voice from your own computer, and highlights where it is.
-
-<br clear="all">
-
-<img src="images/chapter.png" align="right" hspace="14" width="400" alt="Part 2 of Module 1 open, with the figure of the next-token loop and an Enlarge link under it">
-
-Inside a part you'll meet figures (click **Enlarge** for a closer look) and words with a dotted underline. Hover over one, or tap it, for its definition from the Dictionary.
-
-Some boxes come back in every chapter, each in its own colour:
-
-- **In short** closes each part with three or four points to remember.
-- **Pause and think** asks a question and hides the answer until you ask for it.
-- **In practice** describes a situation from lab life, what to do, and what to check.
-- **Tip**, **Watch out** and **It's okay** do what their names say.
-
-<br clear="all">
-
 <p align="center">
-  <img src="images/pause-and-think.png" width="640" alt="A Pause and think box in Module 1, opened: the question whether a cell-type annotation tool is AI, with the answer shown below it">
+  <img src="images/module.png" align="top" width="32%" alt="The top of Module 1: 1 the chapter, 2 Try it, 3 Notes, 4 Read aloud">
+  <img src="images/parts.png" align="top" width="32%" alt="The three parts of Module 1 with their reading times">
+  <img src="images/chapter.png" align="top" width="32%" alt="Part 2 of Module 1, opened">
+  <br><i>The top of a module, its parts, and one part opened</i>
 </p>
 
+Every module follows the same steps, shown in the bar at the top: **Chapter** **(1)**, sometimes **Extra reading** or **Examples**, then **Try it** **(2)**, **Self-check** and **Wrap-up**. Reading the chapter is the course. The steps after it are there for when you want them.
+
+A chapter is split into a few parts. Click a title to open one; the part you were in closes, so the page stays short. Prefer listening? **Read aloud** **(4)** reads the chapter with a voice from your own computer, and shows where it is.
+
 <p align="center">
-  <img src="images/in-practice.png" width="700" alt="The In practice box Plan before you build from Module 4">
+  <img src="images/word.png" align="top" width="32%" alt="The word Token in the Dictionary">
+  <img src="images/pause-and-think.png" align="top" width="32%" alt="A Pause and think box, opened">
+  <img src="images/in-practice.png" align="top" width="32%" alt="The In practice box Plan before you build">
+  <br><i>A word explained, a question to think about, and a tip from lab life</i>
 </p>
 
-## Trying it
+Along the way you'll meet words with a dotted underline. Hover over one, or tap it, for its definition. Figures have an **Enlarge** link for a closer look.
 
-<img src="images/exercise.png" align="left" hspace="14" width="400" alt="The Try it step of Module 2, Classify before you paste: ten items to classify and a Pause and think box with the answers">
+Some boxes come back in every chapter, each in its own colour. **In short** closes a part with three or four points to remember. **Pause and think** asks a question, and hides the answer until you ask for it. **In practice** describes a situation from lab life, what to do and what to check. **Tip**, **Watch out** and **It's okay** do what their names say.
 
-The **Try it** step is an invitation: something to play with for ten to twenty minutes, if you feel like it, with nothing to install. The chapter is complete without it. You can do it in whatever chat assistant you may use for work, and most have an *On paper* version too. If you do try it, write down what you expect first: a prediction made in advance teaches you more than an answer read afterwards.
+## Trying it, and checking what stuck
 
-Some end with a **Going further** paragraph. That part is optional and usually needs a tool on your own computer; see [[Optional tools]].
+<p align="center">
+  <img src="images/exercise.png" align="top" width="32%" alt="The Try it step: catch a model guessing">
+  <img src="images/selfcheck.png" align="top" width="32%" alt="A flashcard with a question about an invented reference">
+  <img src="images/selfcheck-back.png" align="top" width="32%" alt="The same card, turned over">
+  <br><i>Something to try, a flashcard, and its answer</i>
+</p>
 
-<br clear="all">
+**Try it** is an invitation: something to play with for ten to twenty minutes, with nothing to install. In Module 1 you catch a model guessing. You can use whatever chat assistant you may use for work, and most have an *On paper* version too. Write down what you expect before you start, because a prediction made in advance teaches you more than an answer read afterwards.
 
-## Checking what stuck
+**Self-check** is a deck of flashcards. Say your answer, turn the card, and move on. The next one might be a question, or a statement people often make ("True or not?"). Below the deck are a few questions **to talk over** with a colleague. Nothing is graded.
 
-<img src="images/selfcheck.png" align="right" hspace="14" width="400" alt="The Self-check step of Module 1: a flashcard with a question, the piles to go and done, and questions to talk over below it">
+<details>
+<summary><b>For people who like numbers</b></summary>
+<br>
 
-**Self-check** is a deck of flashcards and a short list of questions. Each card shows a question, or a statement people often make ("True or not?"). Say your answer, turn the card, and move on to the next; the pile still to go is on the left, the pile you have done on the right, and **Start over** puts them all back. Under the deck are a few questions **to talk over** with a colleague. Nothing is graded.
+The **Try it** step has a second tab, **Measure it (optional)**, with something to count. In Module 1: how many of ten references that a chat assistant gives you really exist?
 
-Each chapter also has something to measure, for people who like numbers: how many of ten references a chat assistant gives you really exist, for example. That sits in the **Try it** step, on the second tab, **Measure it (optional)**.
+Some Try it steps end with a **Going further** paragraph. That part is optional too, and usually needs a tool on your own computer; see [[Optional tools]].
 
-<br clear="all">
+</details>
 
 ## Wrapping up, and your notes
 
-<img src="images/wrapup.png" align="left" hspace="14" width="400" alt="The Wrap-up step of Module 1: the Done when items, the first ticked, with the saved notes below">
+<p align="center">
+  <img src="images/wrapup.png" align="top" width="32%" alt="The Done when list, with the first item ticked">
+  <img src="images/notes.png" align="top" width="32%" alt="My notes, with a note in the general notebook">
+  <img src="images/preferences.png" align="top" width="32%" alt="Preferences: text size and page size">
+  <br><i>What you understand now, what you wrote down, and how it looks</i>
+</p>
 
-**Wrap-up** lists the module's **Done when** items. They are about what you understand now ("You can explain…", "You know…"), not about tasks you completed. Tick the ones that are true for you, read back what you saved while reading, and add anything you want to bring to a group session.
+**Wrap-up** lists the module's **Done when** items. They're about what you understand now ("You can explain…", "You know…"), not about tasks you completed. Tick the ones that are true for you.
 
-To save a sentence while you read, select it and choose **Save to my notes**; **✎ Notes** at the top of a chapter opens the notebook for that module. **My notes** in the sidebar shows everything together and can copy or download it as text.
+To save a sentence while you read, select it and choose **Save to my notes**. **✎ Notes** at the top of a chapter opens the notebook for that module, and **My notes** in the menu shows everything together. From there you can copy it, or download it as text.
 
-<br clear="all">
-
-## Keeping your progress
-
-Ticks, notes and what you've read live in your browser, on your own computer. Nothing is sent anywhere, which also means another browser or computer starts empty.
-
-To take your progress with you, open **Preferences** at the bottom of the sidebar and choose **Download my progress**. On the other computer, choose **Load progress** and pick that file. **Reset progress** starts over but keeps your preferences.
-
-Please don't put confidential material in your notes: browser storage is not a safe place for unpublished results.
+Please don't put confidential material in your notes. Browser storage is not a safe place for unpublished results.
 
 ## Making it comfortable
 
-<img src="images/preferences.png" align="right" hspace="14" width="380" alt="The Preferences page: text size, page size, colours and read-aloud voice and speed">
-
 **Preferences** sets the text size, the page size, the colours (light, dark or Solarized dark), and the voice and speed of Read aloud. You can also switch off the reading progress bar, the ticks for parts you've read, and the reading times.
 
-One thing to know about voices: those marked *online* send the text to Microsoft or Google to be spoken. That is fine for the course text, and not for your own unpublished documents.
+One thing to know about voices: those marked *online* send the text to Microsoft or Google to be spoken. That's fine for the course text, and not for your own unpublished documents.
 
-<br clear="all">
+## Keeping your progress
+
+Ticks, notes and what you've read live in your browser, on your own computer. Nothing is sent anywhere, which also means that another browser or computer starts empty.
+
+To take your progress with you, open **Preferences** and choose **Download my progress**. On the other computer, choose **Load progress** and pick that file. **Reset progress** starts over, but keeps your preferences.
 
 ## When you've finished
 
-After Module 10 you have finished the course. The hackathon is an optional closing event for teams who want to build something together; [[What's inside]] describes its five tracks. The dashboard's last page counts what you ticked and leaves you with one piece of advice about choosing the smallest tool that does the job.
+After Module 10 you have finished the course. The hackathon is an optional closing event for teams who want to build something together. The last page counts what you ticked, and leaves you with one piece of advice about choosing the smallest tool that does the job.
+
+---
+
+**Next:** [[What's inside]], for everything the course holds. Stuck? Try [[Troubleshooting]].

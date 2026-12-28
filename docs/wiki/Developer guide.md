@@ -1,8 +1,10 @@
+<p align="center"><img src="images/header-developer.png" width="100%" alt="Developer guide: how it is built, and how to change it"></p>
+
 This page is for anyone who edits a chapter, updates a fact, or wants to understand how the dashboard is put together. To take the course, start with [[Using the course]].
 
 ## How it fits together
 
-![System map: the course files go through build_dashboard.py into one HTML file that opens offline in a browser](https://raw.githubusercontent.com/HoltropAF/Decoding_AI_course/main/docs/img/system_map.svg)
+![System map: the course files go through build_dashboard.py into one HTML file that opens offline in a browser](../img/system_map.svg)
 
 The course is Markdown: a `README.md` chapter, a `self_check.md` and a `slides.md` in each module folder, plus the shared pages in `course/`. A Python script packs all of it, with the figures, a page template and a Markdown renderer, into one file, `course/dashboard.html`. That file is what participants open. It needs no server and contacts no other website; progress and notes stay in the reader's browser.
 
@@ -53,4 +55,10 @@ Versions follow `MAJOR.MINOR.PATCH`: a restructure is a major version, a new cha
 
 ## This wiki
 
-The wiki's pages and pictures are kept in the main repository under `docs/wiki/`, so they change together with the course. After a release, copy that folder's contents to the wiki.
+The pages are written in `docs/wiki/`, so they change together with the course, and the wiki on GitHub is a copy. When they change on `main`, `.github/workflows/wiki.yml` copies them over with `docs/wiki_tools/publish.py`. Don't edit the wiki itself: the next copy overwrites it. Every picture is linked by the commit that last changed it, so that nobody keeps seeing an old one.
+
+`docs/wiki_tools/pictures.mjs` takes all the screenshots, at one size, and `docs/wiki_tools/headers.mjs` draws the page headers. The top of each says how to run it.
+
+---
+
+Back to [[Home]].

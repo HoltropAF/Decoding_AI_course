@@ -1,3 +1,5 @@
+<p align="center"><img src="images/header-tools.png" width="100%" alt="Optional tools: for the curious, none of it required"></p>
+
 Nothing on this page is needed for the course. Every chapter, Try it and self-check works with a browser and a chat assistant. This page is for the curious, and for teams preparing a hackathon track that needs software.
 
 | If you want to | You need | Start here |
@@ -35,3 +37,7 @@ These tools change quickly. The steps above were checked in December 2026; if so
 ## Preparing a hackathon track
 
 Tracks A to D each start with a **Before the day** list of what must run on at least one laptop in the team. Check it the week before, not on the morning. Track E needs none of it.
+
+---
+
+Want to change the course itself? Read the [[Developer guide]]. Back to [[Home]].

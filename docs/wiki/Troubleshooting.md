@@ -2,7 +2,7 @@ Most problems have a short answer. If yours isn't here, [open an issue](https://
 
 ## Opening the course
 
-**GitHub shows a page of code instead of the course.** GitHub displays `dashboard.html` as text. Download the course (**Code → Download ZIP**), extract it, and open `course/dashboard.html` from your own computer.
+**GitHub shows a page of code instead of the course.** GitHub displays `dashboard.html` as text. Download `dashboard.html` from the [latest release](https://github.com/HoltropAF/Decoding_AI_course/releases/latest), under **Assets**, and open it from your own computer.
 
 **I double-clicked the file inside the ZIP and half of it is missing.** Extract the ZIP first. Opened from inside the archive, the links to the other course files don't work.
 

@@ -3,6 +3,15 @@
 Why the course is the way it is. Newest first; one entry per choice, with
 the reason.
 
+## 2026-12-28 · The version goes up with every change
+
+A fix or a change raises the third number, a new feature the second, a
+restructure the first, on `development`, each with its own dated line in
+the changelog. `course/bump_version.py` does the bookkeeping.
+**Why:** the dashboard shows its version, so two people can tell at a
+glance whether they are looking at the same course, and the changelog
+stays a list of small, dated steps instead of one long "unreleased" pile.
+
 ## 2026-12-28 · Four parts, eleven modules
 
 Understand it (Modules 1–3), Use it well (4–6), Go further (7–9), In

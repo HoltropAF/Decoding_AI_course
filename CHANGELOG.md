@@ -4,9 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-28
 
-This will be version 2.0.0: the modules are renumbered.
+The course restructured: eleven modules in four parts, a course you read
+with things to try, and a full check against its sources.
 
 ### Changed
 - **Eleven modules in four parts**, shown on the start page and in the
@@ -93,7 +94,7 @@ ones that mattered most:
 - Moved the course review and unverified background notes into `docs/`
   and removed the old dashboard mockups and repository generation prompt.
 
-### Added
+### Added earlier, before the restructure
 - `CHANGELOG.md` and `CONTRIBUTING.md` with the commit convention and
   release steps.
 - "In practice" box type for use cases: a real situation, what to do and
@@ -167,7 +168,7 @@ ones that mattered most:
 - Step bars that are wider than the screen get arrow buttons at both
   ends, scroll with the mouse wheel, and fade on the side with more steps.
 
-### Changed
+### Changed earlier, before the restructure
 - Improved dashboard keyboard focus, reduced-motion scrolling and the
   contrast of destructive actions. Failed report saves keep the draft.
 - The offline build now stops on missing SVG figures and the Windows

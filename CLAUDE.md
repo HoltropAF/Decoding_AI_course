@@ -17,6 +17,10 @@ prompting. Eleven modules in four parts (ten chapters and an optional team hacka
   invitation that needs nothing installed (a chat assistant or paper), with
   at most one optional "Going further" paragraph. "Done when" items are
   about what the reader understands, never about tasks completed.
+- Every change raises the version: `python course/bump_version.py patch
+  "<what changed>"` for a fix or a change, `minor` for a new feature,
+  `major` for a restructure. It updates `VERSION`, the README title and
+  `CHANGELOG.md` and rebuilds the dashboard; commit those with the change.
 - Run `python -m unittest discover -s course/tests` before committing.
 - A module's `id` in `course/build_dashboard.py` is a storage key, not its
   number; never change an existing id (see `DECISIONS.md`).

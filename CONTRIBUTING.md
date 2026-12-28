@@ -45,12 +45,26 @@ The scope is optional: use a module (`module_03`), `course`, `dashboard`,
 
 ## Versions
 
-Versions follow `MAJOR.MINOR.PATCH`:
+Versions follow `MAJOR.MINOR.PATCH`, and the number goes up with every
+change on `development`, not only at a release:
 
-- **MAJOR** (`2.0.0`): course restructure, such as modules added, removed
-  or reordered.
-- **MINOR** (`1.1.0`): new chapter, exercise or dashboard feature.
-- **PATCH** (`1.0.1`): typos, broken links, small fixes.
+- **PATCH** (`2.0.1`): a fix, or a change to what is already there.
+- **MINOR** (`2.1.0`): a new feature, such as a chapter, a page or something
+  new in the dashboard.
+- **MAJOR** (`3.0.0`): the course is restructured, such as modules added,
+  removed or reordered.
+
+One command does it:
+
+```bash
+python course/bump_version.py patch "Fixed the link to the Timeline in Module 2"
+```
+
+It raises the number in `VERSION` and in the title line of `README.md`,
+adds a dated section with your line to `CHANGELOG.md`, and rebuilds the
+dashboard. Commit those together with the change itself. Several changes
+that belong together can share one version: run it once and add the other
+lines to the new section by hand.
 
 The `VERSION` file in the repository root is the single source. The build
 puts it in the dashboard title, menu, footer and every export.
@@ -122,12 +136,15 @@ after changing the parser, link rewriting, checklist behavior, or formatting.
 
 ## Releasing
 
-1. On `development`, set the new number in `VERSION` and in the title line
-   of `README.md`.
-2. In `CHANGELOG.md`, rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD` and
-   start a new empty `[Unreleased]` section above it.
+A release publishes whatever version `development` is at; the number and
+the changelog are already up to date, because every change raised them.
+
+1. On `development`, check that `VERSION`, the title line of `README.md`
+   and the top section of `CHANGELOG.md` show the same number.
+2. Read the changelog sections since the last release once more; they are
+   the release notes.
 3. Rebuild the dashboard with `python course/build_dashboard.py` and commit
-   the release inputs as `chore(release): vX.Y.Z`.
+   anything it changed as `chore(release): vX.Y.Z`.
 4. Pin the source as described above, commit the generated files, and push
    `development`.
 5. Open a pull request from `development` to `main` and merge it with a

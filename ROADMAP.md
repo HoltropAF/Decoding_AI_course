@@ -16,10 +16,12 @@ Finished items move to `CHANGELOG.md`; the reasons behind choices go in
 - [x] Full check against sources (`audit/`), two chapters split, three
       pages promoted to modules, four parts, a course you read with things
       to try, README and wiki source rewritten.
-- [ ] Review the changes of the December 2026 round, then release v2.0.0:
-      merge into `development`, then `development` into `main`, and tag.
-- [ ] After the release, copy `docs/wiki/` to the wiki and delete the five
-      old wiki pictures (`docs/img/a_home.png` to `e_in_practice.png`).
+- [x] Release version 2 to `main` (28 December 2026) and publish
+      `docs/wiki/` to the wiki.
+- [ ] Read the text that was written in the December 2026 round with your
+      own eyes: the new Module 2 and Module 5 openings, the summaries,
+      Try it sections, self-checks and slides of Modules 3, 6 and 10, and
+      the reworded "Done when" lists.
 - [ ] Run the optional pieces once on a real machine: the two scripts in
       `course/local_models/` and `local_agent.py` against Ollama, and the
       Module 8 look-up server against Reactome. They were tested against

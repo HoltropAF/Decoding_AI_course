@@ -130,7 +130,7 @@ is an optional closing event, and the course is complete without it.
 1. **Chapter**: read it like a textbook chapter, 15–60 min
 2. **Extra reading** (or **Examples**): optional, in the modules that have them
 3. **Try it**: optional, 10–20 min to play with in a chat assistant or on paper
-4. **Self-check**: questions, critical questions, an optional mini-experiment
+4. **Self-check**: a deck of flashcards, and a few questions to talk over
 5. **Wrap-up**: what you understand now, and your notes, in the dashboard
 
 Slides like these are an optional recap, linked at the end of each chapter.

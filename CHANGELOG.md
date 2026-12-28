@@ -4,6 +4,10 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## [2.2.3] - 2026-12-28
+
+- Documentation brought up to date for the release: the orientation, About page, course README and slides describe the flashcard self-check and the "Measure it" tab.
+
 ## [2.2.2] - 2026-12-28
 
 - Self-check: a short paragraph above the cards says what the chapter was about and invites you to try without the text.

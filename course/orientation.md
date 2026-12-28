@@ -48,9 +48,11 @@ like it, with nothing to install. The chapter is complete without it,
 because this is a course you read: it is about understanding these tools
 and questioning what they tell you, more than about operating them. Where
 a Try it can be taken further with a terminal or a coding tool, a short
-"Going further" at its end says how, and you can skip that too. The
-self-check has questions with hidden answers and, for those who like to
-measure things, an optional mini-experiment. Under
+"Going further" at its end says how, and you can skip that too. For
+those who like to measure things, the same step has a small experiment
+under *Measure it*. The self-check is a deck of flashcards: a question on
+the front, the answer on the back, and a few questions to talk over
+underneath. Under
 **Wrap-up** you tick off what you understand now and read back and add to
 your notes. Stuck on a word? Hover over anything with a dotted underline, or open
 the **Dictionary**. Prefer listening? Press **Read aloud**.

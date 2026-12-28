@@ -128,11 +128,11 @@ Every module takes you through the same steps, in this order:
 |------|-----------|
 | **Chapter** | The story of the topic. Read this first. |
 | **Extra reading** | Optional pages that go deeper, plus templates and reference files, in the modules that have them. In Modules 7 and 9 this step is called *Examples*: ready-made skills and agents to read. |
-| **Try it** | An invitation: something to play with for ten to twenty minutes in a chat assistant or on paper, always on public or made-up data. Nothing to install, and the chapter is complete without it. |
-| **Self-check** | Questions with hidden answers, critical questions, and an optional mini-experiment for those who like to measure things. |
+| **Try it** | An invitation: something to play with for ten to twenty minutes in a chat assistant or on paper, always on public or made-up data. Nothing to install, and the chapter is complete without it. A second tab, *Measure it*, has a small experiment for those who like numbers. |
+| **Self-check** | A deck of flashcards to go through, and a few questions to talk over with a colleague. |
 | **Wrap-up** | Tick off what you understand now, read back your saved notes, add new ones. |
 
-<!-- speak: A table of the steps in every module. The chapter tells the story; read it first. Extra reading has optional pages that go deeper, and templates and reference files. Try it is an invitation: something to play with for ten to twenty minutes in a chat assistant or on paper, on public or made-up data, with nothing to install, and the chapter is complete without it. The self-check has questions with hidden answers, critical questions and an optional mini-experiment. And the wrap-up is where you tick off what you understand now and read back and add to your notes. -->
+<!-- speak: A table of the steps in every module. The chapter tells the story; read it first. Extra reading has optional pages that go deeper, and templates and reference files. Try it is an invitation: something to play with for ten to twenty minutes in a chat assistant or on paper, on public or made-up data, with nothing to install, and the chapter is complete without it. A second tab there, Measure it, has a small experiment for those who like numbers. The self-check is a deck of flashcards to go through, with a few questions to talk over. And the wrap-up is where you tick off what you understand now and read back and add to your notes. -->
 
 Some Try it sections end with a short "Going further" for those who'd like to
 try the same thing with a terminal, a coding tool or a model on their own

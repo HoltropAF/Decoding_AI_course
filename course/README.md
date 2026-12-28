@@ -74,8 +74,8 @@ end. The recipe is in [`chapter_recipe.md`](chapter_recipe.md).
 |------|------|------|
 | Chapter (read this first) | `README.md` | 15–60 min reading |
 | Extra reading (called *Examples* in Modules 7 and 9) | `docs/`, `templates/`, `skills/`, `agents/`, and the Extra reading pages in `course/` | optional |
-| Try it: an invitation to play with one idea in a chat assistant or on paper, nothing to install | the `## Try it: …` section at the end of the README | optional, 10–20 min |
-| Self-check: objectives, knowledge check, critical questions, and an optional mini-experiment | `self_check.md` | optional, 10–30 min |
+| Try it: an invitation to play with one idea in a chat assistant or on paper, nothing to install; its second tab, *Measure it*, is the mini-experiment | the `## Try it: …` section at the end of the README, and `## Mini-experiment` in `self_check.md` | optional, 10–20 min |
+| Self-check: a deck of flashcards (the knowledge check and the common misconceptions) and a few questions to talk over | `self_check.md` | optional, 10–15 min |
 | Wrap-up: the "done when" list of what you understand now, and your notes | in the dashboard | a few minutes |
 | Slides with speaker notes (optional recap, or for a group session) | `slides.md` | ~25 min |
 
@@ -97,8 +97,9 @@ Double-click `course/dashboard.html`; it opens in your browser. Everything
 is inside: pick a module in the sidebar and follow its steps.
 
 - **Read:** the chapter, then extra reading
-- **Try (optional):** the Try it step, and the self-check with its
-  optional mini-experiment
+- **Try (optional):** the Try it step, with a mini-experiment under
+  *Measure it* for those who like numbers, and the self-check, a deck of
+  flashcards
 - **Extra:** the slides, as a recap
 - **Reflect:** the Wrap-up step, where you tick off what you understand
   now (the "done when" items), read back your saved notes, and add new ones

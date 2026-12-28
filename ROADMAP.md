@@ -17,10 +17,8 @@ Finished items move to `CHANGELOG.md`; the reasons behind choices go in
       pages promoted to modules, four parts, a course you read with things
       to try, README and wiki source rewritten.
 - [x] Merge version 2.2.3 into `main` (28 December 2026).
-- [ ] Tag `v2.2.3` on `main` and create the GitHub release (the cloud
-      session that did the merge was not allowed to).
-- [ ] Copy `docs/wiki/` to the wiki, then delete the five old wiki
-      pictures (`docs/img/a_home.png` to `e_in_practice.png`).
+- [x] Release it on GitHub (tag `V2`) and publish `docs/wiki/` to the
+      wiki; the five old wiki pictures are removed.
 - [ ] Read the text that was written in the December 2026 round with your
       own eyes: the new Module 2 and Module 5 openings, the summaries,
       Try it sections, self-checks and slides of Modules 3, 6 and 10, and

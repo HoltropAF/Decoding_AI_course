@@ -6,17 +6,20 @@ sources for the parts that describe current events. Each entry says *why*
 it is worth reading and which module it belongs to, and links straight to
 the source. Use the search box to find a paper, an author or a topic.
 
-> **How these were checked.** Every DOI below was verified against
-> Crossref and every arXiv ID against the arXiv API (8 October 2026):
-> the paper exists, with this title and year. Still, practise what
-> Module 1 teaches: open the paper before you cite it. arXiv versions can
-> differ slightly from the published conference or journal version.
+> **How these were checked.** The DOIs and arXiv IDs of the papers were
+> verified against Crossref and the arXiv API on 8 October 2026: the paper
+> exists, with this title and year. The biomedical papers were checked
+> again against PubMed on 27 December 2026, and the papers added for the
+> Extra reading pages by web search on the same day. That check covers the
+> papers, not the plain web links (news, vendor pages, policies): those
+> were opened on the date shown above each group, and they move more
+> often. The one-line summaries are ours. So practise what Module 1
+> teaches: open the paper before you cite it. arXiv versions can differ
+> slightly from the published conference or journal version.
 
 The list follows the course: Module 1 first, then the later modules, then
 biology, policy and law. Within each part, the ★ marks the ones to read if
 you read only a few.
-
----
 
 ---
 
@@ -33,8 +36,8 @@ you read only a few.
   About seventy definitions of intelligence side by side, and the authors'
   own summary: an agent's ability to achieve goals in a wide range of
   environments.
-- **Russell S, Norvig P.** *Artificial Intelligence: A Modern Approach.*
-  Pearson (4th edition 2020). [aima.cs.berkeley.edu](https://aima.cs.berkeley.edu)
+- **Russell S, Norvig P (2020).** *Artificial Intelligence: A Modern
+  Approach*, 4th edition. Pearson. [aima.cs.berkeley.edu](https://aima.cs.berkeley.edu)
   The standard AI textbook; defines AI as the study of agents that perceive
   their environment and act on it.
 - **OECD (2024).** Explanatory memorandum on the updated OECD definition of
@@ -45,8 +48,8 @@ you read only a few.
   representations by back-propagating errors. *Nature* 323:533–536.
   [doi:10.1038/323533a0](https://doi.org/10.1038/323533a0)
   The classic paper on backpropagation, the method that still trains
-  every neural network today (see "So what is a neural network?" in AI
-  basics). Short, and surprisingly readable.
+  every neural network today (see Module 1, *How did it learn?*, and
+  "Neural network" in the Dictionary). Short, and surprisingly readable.
 - **Hochreiter S, Schmidhuber J (1997).** Long short-term memory.
   *Neural Computation* 9(8):1735–1780.
   [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735)
@@ -73,8 +76,10 @@ you read only a few.
   behaviour without retraining.
 - **Kaplan J, et al. (2020).** Scaling laws for neural language models.
   [arXiv:2001.08361](https://arxiv.org/abs/2001.08361)
-  Why bigger models and more data help, and why small local models lag on
-  complex reasoning.
+  Shows that a language model's error falls predictably as parameters,
+  data and computing power grow: the measured basis for "bigger is usually
+  better". That small local models are weaker follows from it, but the
+  paper itself doesn't test that.
 
 ## Module 1 · How language models behave
 
@@ -103,11 +108,53 @@ you read only a few.
   Anthropic's approach of training with written principles and AI
   feedback instead of only human ratings.
 - **Sharma M, et al. (2023).** Towards understanding sycophancy in language
-  models. [arXiv:2310.13548](https://arxiv.org/abs/2310.13548)
+  models. *ICLR 2024.* [arXiv:2310.13548](https://arxiv.org/abs/2310.13548)
   Why assistants tend to agree with you, even when you're wrong: a side
   effect of training on human preferences.
 
-## Module 1 · Watermarks and detecting AI output
+## Module 3 · Inside the model
+
+- ★ **Lindsey J, et al. (2025).** On the biology of a large language
+  model. *Transformer Circuits Thread.*
+  [transformer-circuits.pub](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) ·
+  [short summary](https://www.anthropic.com/research/tracing-thoughts-language-model)
+  Circuits inside Claude 3.5 Haiku: two-step reasoning, rhymes planned
+  ahead, and the "known entity" switch behind hallucinations.
+- **Templeton A, et al. (2024).** Scaling monosemanticity: extracting
+  interpretable features from Claude 3 Sonnet. *Transformer Circuits
+  Thread.* [transformer-circuits.pub](https://transformer-circuits.pub/2024/scaling-monosemanticity/)
+  Millions of interpretable features, and the basis of Golden Gate Claude.
+- **Elhage N, et al. (2022).** Toy models of superposition.
+  [arXiv:2209.10652](https://arxiv.org/abs/2209.10652)
+  Why single neurons mean many things at once.
+- **Bricken T, et al. (2023).** Towards monosemanticity: decomposing
+  language models with dictionary learning. *Transformer Circuits Thread.*
+  [transformer-circuits.pub](https://transformer-circuits.pub/2023/monosemantic-features/)
+  The first sparse-autoencoder features, in a one-layer model.
+- **Ameisen E, et al. (2025).** Circuit tracing: revealing computational
+  graphs in language models. *Transformer Circuits Thread.*
+  [transformer-circuits.pub](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)
+  The method behind the "biology" paper, with its limitations.
+- **Turpin M, et al. (2023).** Language models don't always say what they
+  think: unfaithful explanations in chain-of-thought prompting. *NeurIPS.*
+  [arXiv:2305.04388](https://arxiv.org/abs/2305.04388)
+- **Peng K, et al. (2025).** Position: use sparse autoencoders to discover
+  unknowns. *ICML 2026.* [arXiv:2506.23845](https://arxiv.org/abs/2506.23845)
+  First posted as "Use sparse autoencoders to discover unknown concepts,
+  not to act on known concepts". Argues what the method is, and isn't,
+  good for.
+- **Lanham T, et al. (2023).** Measuring faithfulness in chain-of-thought
+  reasoning. [arXiv:2307.13702](https://arxiv.org/abs/2307.13702)
+  Truncating and corrupting the reasoning to see whether the answer depends
+  on it.
+- ★ **Chen Y, et al. (2025).** Reasoning models don't always say what they
+  think. [arXiv:2505.05410](https://arxiv.org/abs/2505.05410)
+  Reasoning models used hints they mentioned only 25–39% of the time.
+- **Korbak T, et al. (2025).** Chain of thought monitorability: a new and
+  fragile opportunity for AI safety.
+  [arXiv:2507.11473](https://arxiv.org/abs/2507.11473)
+
+## Module 2 · Watermarks and detecting AI output
 
 - ★ **Dathathri S, et al. (2024).** Scalable watermarking for identifying
   large language model outputs. *Nature* 634:818–823.
@@ -118,7 +165,10 @@ you read only a few.
   models. *ICML.* [arXiv:2301.10226](https://arxiv.org/abs/2301.10226)
   The first widely used open text-watermarking method.
 - **Kirchenbauer J, et al. (2023).** On the reliability of watermarks for
-  large language models. [arXiv:2306.04634](https://arxiv.org/abs/2306.04634)
+  large language models. *ICLR 2024.*
+  [arXiv:2306.04634](https://arxiv.org/abs/2306.04634)
+  How much of a watermark is left after a person or a model rewrites the
+  text.
 - **Sadasivan VS, et al. (2023).** Can AI-generated text be reliably
   detected? [arXiv:2303.11156](https://arxiv.org/abs/2303.11156)
   Shows how paraphrasing defeats both watermarks and detectors.
@@ -130,17 +180,24 @@ you read only a few.
   verification: AI text watermarking after the EU AI Act.
   [arXiv:2609.09604](https://arxiv.org/abs/2609.09604)
   A first look at the deployed systems, and why nobody can check them yet.
-- **Watermark under Fire (2024).** A robustness evaluation of LLM watermarking.
+- **Liang J, et al. (2025).** Watermark under fire: a robustness
+  evaluation of LLM watermarking. *Findings of EMNLP.*
   [arXiv:2411.13425](https://arxiv.org/abs/2411.13425)
   How well watermarks survive paraphrasing and other attacks.
 
-### Current sources: watermarks and EU rules (checked 8 October 2026)
+### Current sources: watermarks and EU rules (checked 8 October 2026; the dates of the EU rules rechecked 27 December 2026)
 
 **Regulation**
+
+Article 50 applies from 2 August 2026. An amendment adopted in the summer
+of 2026 (the "AI Omnibus") gave generative systems that were already on
+the market until 2 December 2026 to start marking their output; the
+law-firm summaries below explain it.
 
 - European Commission: [Code of Practice on Transparency of AI-Generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content) and [news on its signatories](https://digital-strategy.ec.europa.eu/en/news/strong-backing-code-practice-transparency-ai-generated-content)
 - [Article 50 of the EU AI Act](https://artificialintelligenceact.eu/article/50/) (AI Act Explorer)
 - Morrison Foerster: [Organizations sign EU Code of Practice on AI transparency](https://www.mofo.com/resources/insights/260911-full-transparency-organizations-sign-eu-code) (Sept 2026)
+- Goodwin: [EU AI Act transparency obligations are now in force](https://www.goodwinlaw.com/en/insights/publications/2026/08/alerts-technology-dpc-eu-ai-act-transparency-obligations-now-in-force) (Aug 2026) and Cuatrecasas: [Digital Omnibus on AI has been published](https://www.cuatrecasas.com/en/global/intellectual-property/art/digital-omnibus-ai-has-been-published): the extra time until 2 December 2026 for systems already on the market
 
 **Companies (primary sources)**
 
@@ -152,11 +209,11 @@ you read only a few.
 
 **Independent coverage**
 
-- TechCrunch: [Anthropic says it will watermark text generated by its AI models](https://techcrunch.com/2026/08/11/anthropic-says-it-will-watermark-text-generated-by-its-ai-models/) (Aug 2026)
+- TechCrunch: [Anthropic says it will watermark text generated by its AI models](https://techcrunch.com/2026/08/11/anthropic-says-it-will-watermark-text-generated-by-its-ai-models/) (Aug 2026; Anthropic's own post, above, is dated 14 August)
 - BleepingComputer: [How Anthropic plans to watermark Claude's AI-generated text](https://www.bleepingcomputer.com/news/artificial-intelligence/how-anthropic-plans-to-watermark-claudes-ai-generated-text/)
 - Maginative: [Meta releases Video Seal](https://www.maginative.com/article/meta-releases-video-seal-an-open-source-watermarking-tool-for-ai-video/); The Decoder: [Meta's "Imagined with AI" labels](https://the-decoder.com/meta-introduces-imagined-with-ai-labels-for-ai-generated-content-on-its-social-media-platforms/)
 
-## Module 1 · The AI tools you'll meet
+## Extra reading · Which tool for which job?
 
 ### Current sources: the AI tools (checked 8 October 2026)
 
@@ -170,9 +227,16 @@ you read only a few.
 
 **Journal policy**
 
-- Nature Portfolio: [Editorial policy on artificial intelligence](https://www.nature.com/nature-portfolio/editorial-policies/ai); coverage: [The Decoder, "Nature bans AI images and videos"](https://the-decoder.com/nature-bans-ai-images-and-videos-citing-lack-of-transparency/)
+- Nature Portfolio: [Editorial policy on artificial intelligence](https://www.nature.com/nature-portfolio/editorial-policies/ai); coverage: [The Decoder, "Nature bans AI images and videos"](https://the-decoder.com/nature-bans-ai-images-and-videos-citing-lack-of-transparency/) (2023; the policy page itself is the current version, and it lists exceptions)
 
 **Comparisons and coverage (secondary; they don't always agree)**
+
+These are blog posts and overview articles, not vendor documentation or
+independent measurements. They were used to get a picture of what each tool
+is known for, and they date quickly. For anything that matters, and
+certainly for privacy and GDPR, go to the company's own privacy and
+data-use pages and to your institution's agreement with it, not to a
+comparison site.
 
 - [TeamDay: Best AI models 2026](https://www.teamday.ai/blog/best-ai-models-2026)
 - [Fello AI: Best AI models in October 2026](https://felloai.com/best-ai-models/)
@@ -183,7 +247,7 @@ you read only a few.
 - [Waimakers: Mistral AI and GDPR](https://www.waimakers.com/en/resources/gdpr-compliance/mistral-ai)
 - [FreeAcademy: What NotebookLM is and why it is different](https://freeacademy.ai/lessons/what-is-notebooklm)
 
-## Module 2 · Prompting and structured output
+## Modules 4 and 5 · Prompting and structured output
 
 - ★ **Schulhoff S, et al. (2024).** The Prompt Report: a systematic survey of
   prompt engineering techniques.
@@ -214,20 +278,20 @@ you read only a few.
   reasoning in language models. *ICLR.*
   [arXiv:2203.11171](https://arxiv.org/abs/2203.11171)
   Sampling several answers and taking the majority; related to the
-  consistency measurements in the Module 2 experiment.
+  consistency measurements in the Module 4 experiment.
 - **Zhou D, et al. (2023).** Least-to-most prompting enables complex
   reasoning in large language models. *ICLR.*
   [arXiv:2205.10625](https://arxiv.org/abs/2205.10625)
   Break a problem into simpler sub-questions first; the idea behind prompt chaining.
 - **Dhuliawala S, et al. (2023).** Chain-of-verification reduces
-  hallucination in large language models.
+  hallucination in large language models. *Findings of ACL 2024.*
   [arXiv:2309.11495](https://arxiv.org/abs/2309.11495)
   Draft, ask verification questions, answer them independently, revise.
 - **Zhou Y, et al. (2023).** Large language models are human-level prompt
   engineers. *ICLR.* [arXiv:2211.01910](https://arxiv.org/abs/2211.01910)
   Automatic Prompt Engineer: letting a model search for better prompts.
 - **Khattab O, et al. (2023).** DSPy: compiling declarative language model
-  calls into self-improving pipelines.
+  calls into self-improving pipelines. *ICLR 2024.*
   [arXiv:2310.03714](https://arxiv.org/abs/2310.03714)
   A framework that optimises prompts against a test set and a metric.
 - ★ **Greshake K, et al. (2023).** Not what you've signed up for:
@@ -237,12 +301,46 @@ you read only a few.
 - **DAIR.AI Prompt Engineering Guide.**
   [promptingguide.ai](https://www.promptingguide.ai/)
   Practical reference for techniques.
+- **White J, et al. (2023).** A prompt pattern catalog to enhance prompt
+  engineering with ChatGPT. *PLoP 2023.*
+  [arXiv:2302.11382](https://arxiv.org/abs/2302.11382)
+  Reusable prompting patterns, including the flipped interaction, where
+  the model interviews you.
+- **Yin Z, et al. (2024).** Should we respect LLMs? A cross-lingual study
+  on the influence of prompt politeness on LLM performance.
+  [arXiv:2402.14531](https://arxiv.org/abs/2402.14531)
+  Rude prompts made answers worse; extra politeness didn't make them
+  better.
+- **Dobariya O, Kumar A (2025).** Mind your tone: investigating how prompt
+  politeness affects LLM accuracy.
+  [arXiv:2510.04950](https://arxiv.org/abs/2510.04950)
+  On ChatGPT-4o, blunt prompts scored slightly higher than polite ones;
+  one model and 50 questions.
+- **Hong K, Troynikov A, Huber J (2025).** Context rot: how increasing input
+  tokens impacts LLM performance. *Chroma technical report.*
+  [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
+  Eighteen models get worse as the input grows, even on simple tasks.
+  Written by a company that sells retrieval tools, so read it with that in
+  mind.
+- **Davis K, Mahmoud Q (2026).** Citation constraints and reference
+  hallucinations in large language models. *PMLR* 318:464–475.
+  [proceedings.mlr.press](https://proceedings.mlr.press/v318/davis26a.html)
+  Stricter citation demands went with more invalid references.
+- **The Transmitter.** Boost your writing with AI personas.
+  [thetransmitter.org](https://www.thetransmitter.org/from-bench-to-bot/boost-your-writing-with-ai-personas/)
+  Practical guide for scientists to getting feedback from AI readers.
 
-## Modules 3 and 5 · Reproducibility and research software
+### Current sources: dictation tools (checked 13 October 2026; the free-tier limits rechecked 27 December 2026)
+
+- Wispr Flow: [pricing and plans](https://wisprflow.ai/pricing) (official)
+- [Zack Proser: Wispr Flow pricing guide 2026](https://zackproser.com/blog/wisprflow-pricing-guide-2026) (secondary)
+- [Voibe: Wispr Flow pricing 2026](https://www.getvoibe.com/resources/wispr-flow-pricing/) (secondary; written by a competitor)
+
+## Modules 7 and 9 · Reproducibility and research software
 
 - ★ **van Kampen AHC, et al. (2024).** ENCORE: a practical implementation
   to improve reproducibility and transparency of computational research.
-  *Nature Communications* 15.
+  *Nature Communications* 15:8117.
   [doi:10.1038/s41467-024-52446-8](https://doi.org/10.1038/s41467-024-52446-8)
   The project structure audited by Themis.
 - **Sandve GK, Nekrutenko A, Taylor J, Hovig E (2013).** Ten simple rules
@@ -255,7 +353,7 @@ you read only a few.
   scientific data management and stewardship. *Scientific Data* 3:160018.
   [doi:10.1038/sdata.2016.18](https://doi.org/10.1038/sdata.2016.18)
 
-## Modules 4 and 5 · Tools, retrieval and agents
+## Modules 8 and 9 · Tools, retrieval and agents
 
 - ★ **Lewis P, et al. (2020).** Retrieval-augmented generation for
   knowledge-intensive NLP tasks. *NeurIPS.*
@@ -292,6 +390,18 @@ you read only a few.
   bibliographic citations generated by ChatGPT. *Scientific Reports*
   13:14045. [doi:10.1038/s41598-023-41032-5](https://doi.org/10.1038/s41598-023-41032-5)
   Measured fabricated references; the model for the Module 1 experiment.
+- **Hsieh WY, et al. (2020).** Toll-like receptors induce signal-specific
+  reprogramming of the macrophage lipidome. *Cell Metabolism* 32:128–143.
+  [doi:10.1016/j.cmet.2020.05.003](https://doi.org/10.1016/j.cmet.2020.05.003)
+  Why "what LPS does to cholesterol synthesis" has no single answer: the
+  MyD88 and TRIF–interferon arms pull in opposite directions, and it
+  changes over time (hackathon Track D).
+- **Helft J, et al. (2015).** GM-CSF mouse bone marrow cultures comprise a
+  heterogeneous population of CD11c(+)MHCII(+) macrophages and dendritic
+  cells. *Immunity* 42:1197–1211.
+  [doi:10.1016/j.immuni.2015.05.018](https://doi.org/10.1016/j.immuni.2015.05.018)
+  "BMDCs" are a mixture of cell types, which matters when you read a
+  bulk result from them (hackathon Track D).
 - **Singhal K, et al. (2023).** Large language models encode clinical
   knowledge. *Nature* 620:172–180.
   [doi:10.1038/s41586-023-06291-2](https://doi.org/10.1038/s41586-023-06291-2)
@@ -299,14 +409,72 @@ you read only a few.
   harms.
 - **Jin Q, et al. (2024).** GeneGPT: augmenting large language models with
   domain tools for improved access to biomedical information.
-  *Bioinformatics* 40(2).
+  *Bioinformatics* 40(2):btae075.
   [doi:10.1093/bioinformatics/btae075](https://doi.org/10.1093/bioinformatics/btae075)
-  LLMs calling NCBI APIs; tool use vs memory (Module 4 experiment).
+  LLMs calling NCBI APIs; tool use vs memory (Module 8 experiment).
 - **Hou W, Ji Z (2024).** Assessing GPT-4 for cell type annotation in
-  single-cell RNA-seq analysis. *Nature Methods* 21.
+  single-cell RNA-seq analysis. *Nature Methods* 21(8):1462–1465.
   [doi:10.1038/s41592-024-02235-4](https://doi.org/10.1038/s41592-024-02235-4)
   An example of evaluating LLM annotation against expert labels; read the
   evaluation design as much as the results.
+- **Lin Z, et al. (2023).** Evolutionary-scale prediction of atomic-level
+  protein structure with a language model. *Science* 379:1123–1130.
+  [doi:10.1126/science.ade2574](https://doi.org/10.1126/science.ade2574)
+  ESM-2 and ESMFold (Module 10, *AI built for biology*).
+- **Hayes T, et al. (2025).** Simulating 500 million years of evolution
+  with a language model. *Science* 387:850–858.
+  [doi:10.1126/science.ads0018](https://doi.org/10.1126/science.ads0018)
+  ESM3 and the designed fluorescent protein esmGFP.
+- **Theodoris CV, et al. (2023).** Transfer learning enables predictions in
+  network biology. *Nature* 618:616–624.
+  [doi:10.1038/s41586-023-06139-9](https://doi.org/10.1038/s41586-023-06139-9)
+  Geneformer, a single-cell foundation model.
+- **Cui H, et al. (2024).** scGPT: toward building a foundation model for
+  single-cell multi-omics using generative AI. *Nature Methods*
+  21(8):1470–1480.
+  [doi:10.1038/s41592-024-02201-0](https://doi.org/10.1038/s41592-024-02201-0)
+  A single-cell foundation model trained on more than 33 million cells.
+- ★ **Kedzierska KZ, et al. (2025).** Zero-shot evaluation reveals
+  limitations of single-cell foundation models. *Genome Biology* 26:101.
+  [doi:10.1186/s13059-025-03574-x](https://doi.org/10.1186/s13059-025-03574-x)
+  Used without extra training, Geneformer and scGPT are in some cases
+  less reliable than, and beaten by,
+  simpler methods.
+- ★ **Ahlmann-Eltze C, Huber W, Anders S (2025).** Deep-learning-based gene
+  perturbation effect prediction does not yet outperform simple linear
+  baselines. *Nature Methods* 22:1657–1661.
+  [doi:10.1038/s41592-025-02772-6](https://doi.org/10.1038/s41592-025-02772-6)
+  Seven deep-learning models, none better than deliberately simple
+  baselines. A model for honest benchmarking.
+- **Huber F, et al. (2021).** Spec2Vec: improved mass spectral similarity
+  scoring through learning of structural relationships. *PLoS Comput Biol*
+  17(2):e1008724.
+  [doi:10.1371/journal.pcbi.1008724](https://doi.org/10.1371/journal.pcbi.1008724)
+  Borrows a trick from language processing (Word2Vec) to compare mass
+  spectra.
+- **Huber F, et al. (2021).** MS2DeepScore: a novel deep learning similarity
+  measure to compare tandem mass spectra. *J Cheminform* 13:84.
+  [doi:10.1186/s13321-021-00558-4](https://doi.org/10.1186/s13321-021-00558-4)
+- **Dührkop K, et al. (2019).** SIRIUS 4: a rapid tool for turning tandem
+  mass spectra into metabolite structure information. *Nature Methods*
+  16:299–302.
+  [doi:10.1038/s41592-019-0344-8](https://doi.org/10.1038/s41592-019-0344-8)
+- **Li Y, et al. (2021).** Spectral entropy outperforms MS/MS dot product
+  similarity for small-molecule compound identification. *Nature Methods*
+  18:1524–1531.
+  [doi:10.1038/s41592-021-01331-z](https://doi.org/10.1038/s41592-021-01331-z)
+  A simple, well-chosen measure beating the standard score.
+- **Reynisson B, et al. (2020).** NetMHCpan-4.1 and NetMHCIIpan-4.0:
+  improved predictions of MHC antigen presentation. *Nucleic Acids
+  Research* 48(W1):W449–W454. [doi:10.1093/nar/gkaa379](https://doi.org/10.1093/nar/gkaa379)
+  Long-established AI for peptide–MHC presentation.
+- **Liebisch G, et al. (2020).** Update on LIPID MAPS classification,
+  nomenclature, and shorthand notation for MS-derived lipid structures.
+  *J Lipid Res* 61(12):1539–1555.
+  [doi:10.1194/jlr.S120001025](https://doi.org/10.1194/jlr.S120001025)
+  The current way to write lipid names (`Cer 18:1;O2/16:0`, where older
+  papers write `Cer d18:1/16:0`); what to check an AI-written lipid name
+  against.
 
 ## Policy, ethics and law
 
@@ -320,13 +488,39 @@ you read only a few.
 - **Regulation (EU) 2024/1689 (EU AI Act).**
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
   Risk-based regulation of AI systems in the EU. Article 50
-  (transparency and marking of AI output) applies from 2 August 2026; see
-  Module 1, part 4.
+  (transparency and marking of AI output) applies from 2 August 2026;
+  under the 2026 "AI Omnibus" amendment, generative systems that were
+  already on the market had until 2 December 2026 to start marking. This
+  link is the original 2024 text; the
+  [consolidated version](https://eur-lex.europa.eu/eli/reg/2024/1689)
+  includes later amendments. See Module 2, *Can you tell what AI made?*
 - **European Commission (2026).** Code of Practice on Transparency of
   AI-Generated Content.
   [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
 - **Regulation (EU) 2016/679 (GDPR)**, in particular Art. 9 (special
-  categories, including health and genetic data).
+  categories, including health and genetic data) and Art. 4(5) with
+  Recital 26 (pseudonymised data is still personal data; Module 2,
+  *Sharing the minimum*).
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- **Nature (2023).** Tools such as ChatGPT threaten transparent science;
+  here are our ground rules for their use.
+  [doi:10.1038/d41586-023-00191-1](https://doi.org/10.1038/d41586-023-00191-1)
+- **Elsevier.** [Generative AI policies for journals](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals).
+  Disclosure for authors; no uploading manuscripts or review reports for
+  reviewers.
+- **NWO.** [Policy on the use of generative artificial intelligence](https://www.nwo.nl/en/nwo-policy-on-the-use-of-generative-artificial-intelligence-gai).
+  AI allowed for applicants, forbidden for referees; no hidden prompts.
+- **European Research Council (2026).** [ERC clarifies limits on AI use in
+  grant evaluation](https://erc.europa.eu/news-events/news/erc-clarifies-limits-ai-use-grant-evaluation).
+  Reviewers may not let AI summarise or judge a proposal, or upload one to
+  an online tool (March 2026).
+- **European Commission (2026).** [Living guidelines on the responsible use
+  of generative AI in research](https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en?filename=ec_rtd_ai-guidelines.pdf)
+  (third version, May 2026).
+- **NIH.** [NOT-OD-25-132](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html)
+  (July 2025: no applications substantially developed by AI, and at most
+  six applications per investigator per year) and
+  [NOT-OD-23-149](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-23-149.html)
+  (no AI in NIH peer review).
 - Your institution's research data management and AI-use policy (ask your
   data steward or DPO for the current version).

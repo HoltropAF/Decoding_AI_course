@@ -14,19 +14,26 @@ Each module in the dashboard follows the same route:
 | Step | What it is | Where it lives |
 |------|-----------|----------------|
 | 1. **Chapter** | The story: background, ideas, examples. Read this first. | `module_XX/README.md` |
-| 2. **Extra reading** *(only if needed)* | Templates and reference files. Information everyone needs belongs in the chapter itself, not here | `module_XX/docs/`, `templates/`, … |
-| 3. **Exercise** | Hands-on work, always on public or synthetic data | The `## Exercise` section of the README, plus `exercises/` |
-| 4. **Self-check** | Questions with hidden answers, a mini-experiment, critical questions | `module_XX/self_check.md` |
+| 2. **Extra reading** *(only if needed; called* Examples *in Modules 7 and 9)* | Optional pages that go deeper, templates and reference files, example skills and agents. Information everyone needs belongs in the chapter itself, not here | `module_XX/docs/`, `templates/`, `course/*.md` pages, … |
+| 3. **Try it** | An invitation, not an assignment: something to play with for 10–20 minutes in a chat assistant or on paper, nothing to install, always on public or synthetic data. The chapter is complete without it | The `## Try it: <title>` section of the README |
+| 4. **Self-check** | A deck of flashcards (the knowledge check and the misconceptions) and a few questions to talk over | `module_XX/self_check.md` |
 | *(Slides, optional)* | The same ideas in slide form. Not a step in the bar: linked from "Looking ahead" | `module_XX/slides.md` |
-| 5. **Wrap-up** | The done-when checklist, your saved notes, and new notes | Saved in your browser |
+| 5. **Wrap-up** | The done-when checklist of what you understand now, your saved notes, and new notes | Saved in your browser |
 
 Module 1's chapter opens with the plain-language foundations (what AI is, how
 an LLM is made, why it makes things up) for anyone who's new to all of it.
 The basics each later module needs are explained right where it needs them.
 
-The dashboard takes the `## Exercise…` section out of the chapter and shows it
-in the Exercise step, so reading and doing stay separate. On GitHub you still
+The dashboard takes the `## Try it: …` section out of the chapter and shows it
+in the Try it step, so reading and trying stay separate. On GitHub you still
 see the whole README.
+
+The course is informational: people read it to understand AI and to
+question it, not to learn to operate tools. Reading is the course; trying
+things is welcome and never required. A reader with nothing but a browser
+must be able to follow every chapter, and one with a chat assistant, or
+pen and paper, every Try it. So when you're unsure whether to add a task
+or a question, add the question.
 
 ---
 
@@ -37,6 +44,12 @@ see the whole README.
    that this chapter is about. No bullet points yet.
 3. **"In this chapter" box**: a blockquote starting with `**In this chapter**`:
    what you'll learn (3–5 points), how long it takes, and what you need.
+   Reading needs nothing at all beyond the dashboard, plus earlier modules
+   where that matters; say so, and never ask for an installation. Give an
+   honest reading time: count the words (150 to 200 a minute for this kind
+   of text). Mention the Try it as an optional extra ("and ten to twenty
+   minutes more if you want to try things"), and time it by going through
+   it yourself.
 4. **Parts and subsections.** A few main parts (`## 1. What is AI?`,
    `## 2. How does it work?`, …) are the toggles in the dashboard and the
    entries in the sidebar. Inside each part, subsections (`### …`) carry
@@ -60,11 +73,92 @@ see the whole README.
    the key points as a list. `### Looking ahead` is one paragraph on how the
    next module builds on this one, and a link to the slides: "Prefer a quick
    recap first? There are [slides for this module](slides.md)."
-6. **Exercise**: `## Exercise: …`, at the very end, like the exercises at the
-   end of a textbook chapter.
+6. **Try it**: `## Try it: <title>`, the last `## ` section of the README.
+   See *Try it*, below.
 
-Aim for 3,000–6,000 words per chapter. That's 20–40 minutes of reading.
+Aim for 3,000–6,000 words per chapter. That's 20–40 minutes of reading
+at 150 words a minute.
 Long is fine, as long as it reads like a story and not like a list of facts.
+When a chapter grows well past that, split it into two modules instead of
+asking for a longer sitting.
+
+---
+
+## Try it
+
+Every chapter README ends with a section headed `## Try it: <title>`. It
+must be the last `## ` section of the file, because the build takes it out
+of the chapter and shows it in the Try it step. It is an invitation, not
+an assignment: something the reader can play with for 10 to 20 minutes, if
+they feel like it, in whatever chat assistant they may use for work, or on
+paper, with nothing installed. Its job is to let the reader see one idea
+from the chapter happen, or to try out one judgement the chapter taught.
+The chapter has to be complete without it, so nothing the reader needs to
+understand may live only here.
+
+A good Try it asks the reader to look critically at something: critique a
+prompt and improve it, read a sample configuration file and say what it
+could reach, review an agent's instructions and its report, sort ten
+examples into the data classes, find the invented citation among five. Ask
+for a prediction before each step ("write down what you expect"), because
+a prediction made in advance teaches more than an answer read afterwards.
+
+Write it like this:
+
+- Open with a sentence or two that invites: what the reader can play with,
+  that it takes ten to twenty minutes, that nothing has to be installed,
+  and that the chapter is complete without it.
+- Give a handful of numbered steps. Include the exact text to type, and
+  the material to work on (a gene list, a config file, a sample report) in
+  the section itself or in a file the dashboard shows, so nothing has to
+  be downloaded or run.
+- Use public or made-up data only, and say so.
+- Offer a way to do it without any assistant (*On paper*), for readers who
+  have no approved tool at hand.
+- End with a sentence about what the reader will have seen, or one or two
+  questions to take to the group. No "Done when" line, nothing to hand in,
+  and no wording that sounds like homework ("you must", "complete all
+  four").
+
+Anything that needs a terminal, Python, Node.js, Docker, a coding agent
+such as Claude Code, an MCP server or a model on the reader's own computer
+does not belong in the steps. If it is worth offering, put it in one short
+paragraph at the very end, under the bold words **Going further**, and
+make clear that it is optional. Keep it to what to try and where the files
+are; point to the Extra reading page *Local models, one step further*
+(`course/local_models_further.md`) for running a model locally, and don't
+repeat install instructions in the module. Check every command in it
+against the vendor's current documentation and date it, because this is
+the part of a module that goes out of date first. At most one such pointer
+per module.
+
+## The self-check
+
+The self-check is for the reader, and it follows the same idea. Its
+`## Done when` list says what the reader understands now, not which tasks
+they completed: three or four items of the form "You can explain …", "You
+know …" or "You could tell a colleague why …", drawn from the module's
+learning objectives and key points. No item may require having tried the
+Try it, filled in a table or installed anything. Every item ends with a
+hidden marker, `<!-- checklist:ID -->`, whose ID starts with the prefix
+the file already uses (for example `<!-- checklist:m3-4 -->`; the prefix
+is the module's storage id, which is not always its number). Readers' ticks are stored under that
+marker, so an item keeps its marker when you reword it and the idea stays
+the same, a new or substantially different statement gets a new marker,
+and a marker is never reused for a different statement, not even one that
+was retired.
+
+How the file appears on screen: each bold question with its `<details>` answer becomes a flashcard, and so does each row of the misconceptions table (as "True or not?"). The critical questions are listed under the deck. The learning objectives are not shown on this page, and the mini-experiment appears in the Try it step as "Measure it (optional)". So keep answers short enough to fit a card, and write each misconception as something a person would say.
+
+The `## Mini-experiment` section stays in every self-check (the build
+reads the heading and its `**Question.**` line), and it is optional: an
+offer for people who like to measure things. Say so in its first sentence.
+It keeps its shape (a question, a hypothesis written down first, a small
+number of runs, a table to fill in if you like, and what the numbers can
+and can't show), and the runs are prompts in a chat assistant, counted by
+hand. The learning objectives, the knowledge check, the critical questions
+and the misconceptions must make sense to someone who only read the
+chapter.
 
 ---
 
@@ -81,6 +175,7 @@ the bold label shown here and it is styled automatically.
 | Coffee note | `> **Coffee note:** …` | A light aside, an anecdote, a bit of honesty |
 | It's okay | `> **It's okay:** …` | Reassurance: "it's okay if this feels like a lot" |
 | Watch out | `> **Watch out:** …` | A common mistake or a risk |
+| In practice | `> **In practice: <title>.** …` | A use case: a real situation, what to do, and what to check before you accept the result |
 | In short | `> **In short**` followed by bullets | The end of each section |
 | AI-researched | `> **AI-researched · current information (checked <date>)**` | Facts that change quickly and were found by an AI search |
 
@@ -132,8 +227,9 @@ Escape `<` and `&` in labels (`&lt;`, `&amp;`), or the figure won't load.
 - Be honest about uncertainty: "the evidence is mixed", "we don't know yet".
 - Cite papers with a link when a claim matters ([Author et al. year](link)),
   and add them to `course/references.md`.
-- Check facts that change quickly (prices, model names, policies) and mark
-  them with the AI-researched box and a date.
+- Check facts that change quickly (prices, model names, policies) against
+  the company's own page, and mark them with the AI-researched box and a
+  date. If you can't confirm one, say so, or leave the specific out.
 - No real data, secrets or internal hostnames in examples.
 
 ---

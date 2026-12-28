@@ -44,7 +44,8 @@ needs little; a methods section needs all of it.
 
 - [ ] Model name and exact version recorded
 - [ ] Prompt/template/skill/agent version recorded (git reference)
-- [ ] Temperature and other parameters recorded
+- [ ] Temperature and other settings recorded, where the tool lets you
+      set them
 - [ ] Re-run gives the same or an equivalent result (or variation is
       measured and reported)
 - [ ] Entry added to the project's AI use log

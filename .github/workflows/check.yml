@@ -1,0 +1,24 @@
+name: check
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the optional clients the script tests use
+        run: python -m pip install -r requirements-dev.txt
+      - name: Dashboard is up to date with its sources
+        run: python course/build_dashboard.py --check
+      - name: Tests
+        run: python -m unittest discover -s course/tests -v

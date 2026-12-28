@@ -53,7 +53,7 @@ See also: Machine learning (ML); Generative AI
 
 ### Large language model (LLM)
 More: An LLM is a neural network, usually a transformer, trained to predict the next token on an enormous amount of text. That single skill, done at a huge scale, turns out to give it broad abilities: answering questions, writing code, translating, summarising. ChatGPT, Claude and Gemini are apps built on LLMs; Llama and Qwen are LLMs you can download. An LLM has no built-in access to facts or the internet: it generates what is plausible, which is why checking its output matters.
-Example: Llama 3.1 8B, the model you run with Ollama in Module 1, is an LLM with 8 billion parameters.
+Example: Llama 3.1 8B, a model small enough to run on a laptop with Ollama, is an LLM with 8 billion parameters.
 See also: Next-token prediction; Token; Transformer
 
 ### Model
@@ -62,7 +62,7 @@ Example: The file `llama3.1:8b` that Ollama downloads (about 4.9 GB) is the mode
 See also: Parameters / weights; Inference; Open-weight model
 
 ### Parameters / weights
-More: Parameters are the numbers a model learns during training; "weights" is another word for the same thing. Their number is a rough measure of size: 8B means 8 billion. Bigger models are usually more capable but need more memory and are slower and more expensive to run. As a rule of thumb, a model needs about 2 GB of memory per billion parameters at full 16-bit precision, and roughly a third of that when quantised to 4 bits.
+More: Parameters are the numbers a model learns during training; "weights" is another word for the same thing. Their number is a rough measure of size: 8B means 8 billion. Bigger models are usually more capable but need more memory and are slower and more expensive to run. As a rule of thumb, a model needs about 2 GB of memory per billion parameters at the usual 16-bit precision, and roughly a third of that in the common "4-bit" formats (which in practice average about 5 bits per number).
 Example: An 8B model stores 8 billion numbers; at 16-bit precision that's about 16 GB, compressed to about 5 GB by quantisation.
 See also: Quantisation; Model; Training
 
@@ -72,9 +72,9 @@ Example: Meta trained Llama on trillions of tokens on thousands of GPUs; we only
 See also: Pretraining; Post-training; Inference
 
 ### Inference
-More: Inference is running a trained model to get an answer. Every chat message, every API call and every run of the Module 2 script is inference. It's much cheaper than training, but not free: cloud providers charge per token, and on your laptop it costs time and memory. Speed is often given in tokens per second; on a normal laptop without a graphics card, a small local model writes a few words per second.
+More: Inference is running a trained model to get an answer. Every chat message, every API call and every run of the Module 5 script is inference. It's much cheaper than training, but not free: cloud providers charge per token, and on your laptop it costs time and memory. Speed is often given in tokens per second; on a normal laptop without a graphics card, a small local model writes a few words per second.
 Figure: figures/next_token_loop.svg | Using a trained model: it writes one token at a time.
-Example: Every time the Module 2 script asks Ollama to annotate a gene list, that's inference, running on your laptop.
+Example: Every time you press Enter in a chat app, that's inference, running in a data centre; when the optional Module 5 script asks Ollama to annotate a gene list, it's inference on your own laptop.
 See also: Training; Token; Local model
 
 ### Training cutoff
@@ -83,7 +83,7 @@ Example: Ask a model about a paper published last month and it may invent an ans
 See also: Hallucination / fabrication; Grounding; RAG (retrieval-augmented generation)
 
 ### Prompt
-More: The prompt is everything the model receives: your question, but also instructions, pasted text, attached files and, in a chat, the earlier conversation. The model's answer depends entirely on it, which is why Module 2 treats writing prompts as a skill. A good prompt for scientific work states the context, the task, the data (clearly separated), and the rules for the answer. Everything in a prompt is also sent to wherever the model runs, so the data rules apply to it.
+More: The prompt is everything the model receives: your question, but also instructions, pasted text, attached files and, in a chat, the earlier conversation. The model's answer depends entirely on it, which is why Module 4 treats writing prompts as a skill. A good prompt for scientific work states the context, the task, the data (clearly separated), and the rules for the answer. Everything in a prompt is also sent to wherever the model runs, so the data rules apply to it.
 Example: "Summarise the abstract below in three sentences" plus the pasted abstract is one prompt.
 See also: System prompt; Prompt engineering; Context window
 
@@ -93,8 +93,8 @@ Example: claude.ai, ChatGPT and Microsoft Copilot are chatbots: apps with a text
 See also: API; Agent
 
 ### API
-More: An API (application programming interface) is a door through which one program asks another for something in a fixed format. When a script asks Reactome for the pathways of Ccr7, it sends a request to Reactome's API (a web address plus a few parameters) and gets structured data back, usually JSON, instead of a web page meant for human eyes; that style, where each piece of information has its own web address, is called a REST API. With an AI model's API, your script sends a prompt and gets the answer back as data, without a chat window. That makes AI usable inside pipelines: the same prompt for 200 samples, with fixed settings and logged versions. Module 2's exercise talks to Ollama's API on your own computer.
-Example: The Module 2 script sends your gene list to Ollama's API at `localhost:11434` instead of typing it into a chat window.
+More: An API (application programming interface) is a door through which one program asks another for something in a fixed format. When a script asks Reactome for the pathways of Ccr7, it sends a request to Reactome's API (a web address plus a few parameters) and gets structured data back, usually JSON, instead of a web page meant for human eyes; that style, where each piece of information has its own web address, is called a REST API. With an AI model's API, your script sends a prompt and gets the answer back as data, without a chat window. That makes AI usable inside pipelines: the same prompt for 200 samples, with fixed settings and logged versions. Module 5's exercise talks to Ollama's API on your own computer.
+Example: The optional Module 5 script sends your gene list to Ollama's API at `localhost:11434` instead of typing it into a chat window.
 See also: Chatbot; JSON; localhost
 
 ### Closed model
@@ -155,7 +155,7 @@ Example: The model predicts "draining" where the text said "lymph"; every parame
 See also: Training; Neural network; Parameters / weights
 
 ### Transformer
-More: The transformer is the neural network design introduced in the 2017 paper "Attention Is All You Need". Its key idea, attention, lets every token look at every other token in the input at once, instead of reading word by word. That made it possible to train on huge amounts of text in parallel, which is what made today's large language models possible. AlphaFold uses attention too.
+More: The transformer is the neural network design introduced in the 2017 paper "Attention Is All You Need". Its key idea, attention, lets every token look directly at the other tokens in the input, instead of passing information along word by word (in a language model: at all the tokens before it). That made it possible to train on huge amounts of text in parallel, which is what made today's large language models possible. AlphaFold uses attention too.
 Figure: figures/dict/transformer.svg | Tokens go up through a stack of identical layers of attention and processing.
 Example: Llama, GPT, Claude and Gemini are all transformers, based on the 2017 "Attention Is All You Need" paper.
 See also: Attention; Large language model (LLM)
@@ -227,17 +227,17 @@ See also: Subagent; ReAct; Tool / function calling
 
 ### AGENTS.md
 More: AGENTS.md is a shared convention for a project instruction file: plain text in the project folder that coding agents read at the start of each session, with the project's rules, commands and conventions. It's the cross-tool equivalent of CLAUDE.md, so one set of rules can serve several AI tools. The writing advice is the same: short, specific and checkable.
-Example: A project with both Claude Code and another coding tool keeps one rule file and copies it as `AGENTS.md` and `CLAUDE.md`.
+Example: A project used with several coding tools keeps its rules in `AGENTS.md`. Since September 2026 Claude Code reads that file itself when there is no `CLAUDE.md`; if you need both, a one-line `CLAUDE.md` containing `@AGENTS.md` imports it, so the two never drift apart.
 See also: `CLAUDE.md`; Skill
 
 ### Attention
-More: Attention is the mechanism that lets a transformer decide which other tokens matter for understanding each token. In "the cells were stimulated, and they migrated", attention links "they" to "cells". Every token can attend to every other token in the context, which is powerful but also why very long contexts get expensive, and why information in the middle of a long prompt can get less attention than information at the start or end.
+More: Attention is the mechanism that lets a transformer decide which other tokens matter for understanding each token. In "the cells were stimulated, and they migrated", attention links "they" to "cells". In a language model every token can attend to all the tokens before it in the context, which is powerful but also why very long contexts get expensive, and why information in the middle of a long prompt can get less attention than information at the start or end.
 Figure: figures/dict/attention.svg | While reading “it”, the model looks back at every other word, some much more than others.
 Example: In "the cells were stimulated, and they migrated", attention lets "they" connect strongly to "cells".
 See also: Transformer; Context window
 
 ### Baseline
-More: A baseline is the simplest reasonable alternative that an AI method has to beat. Without one, "the model got 80% right" means little: maybe a keyword search or a classical enrichment analysis gets 85%. In this course every experiment asks for a baseline, and in the hackathon a project that beats a sensible baseline is worth more than a flashy one that was never compared with anything.
+More: A baseline is the simplest reasonable alternative that an AI method has to beat. Without one, "the model got 80% right" means little: maybe a keyword search or a classical enrichment analysis gets 85%. In this course every mini-experiment asks for a baseline, and in the optional hackathon a project that beats a sensible baseline is worth more than a flashy one that was never compared with anything.
 Example: Comparing LLM pathway annotation with a classical enrichment analysis (clusterProfiler) on the same gene list.
 See also: Ground truth; Precision / recall
 
@@ -259,7 +259,7 @@ Example: A rule like "Never write to `Data/raw/`. Outputs go to `Processing/<ana
 See also: AGENTS.md; Skill; Hook; System prompt
 
 ### Cloud model
-More: A cloud model runs on the provider's servers, not on your computer. Everything you send, including pasted text and uploaded files, travels there to be processed. Account settings and contracts decide whether it's stored and whether it may be used for training, but not whether it leaves your machine. Cloud models are the most capable and need no setup; for confidential or patient data, the data rules from Module 1 decide whether you may use them.
+More: A cloud model runs on the provider's servers, not on your computer. Everything you send, including pasted text and uploaded files, travels there to be processed. Account settings and contracts decide whether it's stored and whether it may be used for training, but not whether it leaves your machine. Cloud models are the most capable and need no setup; for confidential or patient data, the data rules from Module 2 decide whether you may use them.
 Figure: figures/cloud_vs_local.svg | Cloud: your prompt leaves your computer. Local: everything stays on it.
 Example: Pasting an abstract into ChatGPT sends it to OpenAI's servers, where the model runs.
 See also: Local model; Data classification; ZDR (Zero Data Retention)
@@ -267,7 +267,7 @@ See also: Local model; Data classification; ZDR (Zero Data Retention)
 ### Constrained decoding
 More: Constrained decoding is a server-side guarantee about the format of the answer. When you give the model a JSON schema (in Ollama, through the format field), it can only produce tokens that keep the output valid for that schema. That removes chatty extra text and broken JSON. It guarantees the shape of the answer, not its truth: valid JSON can still contain an invented gene, which is why code-side checks remain necessary.
 Figure: figures/enforcement_layers.svg | Constrained decoding is layer 2: the API only lets the model choose tokens that keep the JSON valid.
-Example: The Module 2 script gives Ollama a JSON schema in the `format` field, so the model can only produce valid JSON for that schema.
+Example: The Module 5 script gives Ollama a JSON schema in the `format` field, so the model can only produce valid JSON for that schema.
 See also: JSON; Pydantic; Semantic check
 
 ### Context engineering
@@ -282,13 +282,13 @@ Example: After 40 messages about one R script, the model starts forgetting the c
 See also: Context window; Stateless
 
 ### Context window
-More: The context window is the maximum amount of text, counted in tokens, that a model can take into account at once: your prompt, any files, the conversation so far, and its own answer. Anything outside it simply doesn't exist for the model. Cloud models now have very large windows; local models are usually limited by your computer's memory, and Ollama by default only uses a few thousand tokens unless you raise it.
+More: The context window is the maximum amount of text, counted in tokens, that a model can take into account at once: your prompt, any files, the conversation so far, and its own answer. Anything outside it simply doesn't exist for the model. Cloud models now have very large windows; local models are usually limited by your computer's memory, and Ollama by default only uses a few thousand tokens on a typical laptop unless you raise it.
 Figure: figures/context_resend.svg | Every turn the whole conversation is sent again, until the context window is full.
-Example: A model with a 128,000-token window can read roughly a 300-page book at once; Ollama's default on a laptop is only 4,096 tokens.
+Example: A model with a 128,000-token window can read roughly a 300-page book at once; Ollama's default depends on your graphics memory and is only 4,096 tokens on a typical laptop (checked December 2026).
 See also: Token; Context rot; Ollama
 
 ### Data classification
-More: Data classification sorts data by how sensitive it is, so you know which tools may process it. This course uses four classes: public (published papers, public datasets), internal (protocols, code without data), confidential (unpublished results, drafts) and restricted (patient or donor data, data under an agreement). The class follows from where the data comes from and whether it's published, not from its type. When in doubt, treat it as one class higher.
+More: Data classification sorts data by how sensitive it is, so you know which tools may process it. This course uses four classes: public (published papers, public datasets), internal (protocols, code without data, grant drafts), confidential (unpublished results, manuscript drafts, reviewer comments) and restricted (patient or donor data, data under an agreement). The class follows from where the data comes from and whether it's published, not from its type. When in doubt, treat it as one class higher.
 Figure: figures/which_ai_decision_tree.svg | Choosing a tool always starts with the data class.
 Example: A GEO dataset is public; your unpublished DEG list is confidential; anything derived from patient material is restricted.
 See also: Pre-publication data; Cloud model; Local model
@@ -327,7 +327,7 @@ Example: A perfectly formatted reference with a DOI that leads nowhere, or a gen
 See also: Grounding; Semantic check; Training cutoff
 
 ### Hook
-More: A hook is a command that an AI coding tool runs automatically when something happens, such as after every file edit or before every commit. Unlike an instruction in CLAUDE.md, which the model may forget, a hook always runs because the software runs it, not the model. Use hooks (and permission rules) for things that must never be skipped, like linting code or blocking edits to raw data.
+More: A hook is a command that an AI coding tool runs automatically when something happens, such as after every file edit or just before the agent runs a command (a `git commit`, for instance). Unlike an instruction in CLAUDE.md, which the model may forget, a hook always runs because the software runs it, not the model. Use hooks (and permission rules) for things that must never be skipped, like linting code or blocking edits to raw data.
 Figure: figures/which_building_block.svg | Which building block? A hook is for something that must happen every time.
 Example: Claude Code runs the R linter automatically after every edit to an `.R` file, whether the model remembers to or not.
 See also: `CLAUDE.md`; Skill; Least privilege
@@ -349,7 +349,7 @@ Example: A filesystem server that can only read `ProjectDocumentation/`, and can
 See also: MCP server / client / host; Human-in-the-loop (HITL); Docker
 
 ### Local model
-More: A local model runs on your own computer, for example through Ollama or LM Studio. Nothing you type leaves the machine, which makes it the safe default for confidential data. Local models are smaller than the best cloud models, so they're weaker at complex reasoning and slower on a laptop, but often good enough for reformatting, extracting, summarising and drafting code. They also never change unless you change them, which helps reproducibility.
+More: A local model runs on your own computer, for example through Ollama or LM Studio. Nothing you type leaves the machine, which is why it comes up whenever data is too sensitive for a cloud tool. Local models are smaller than the best cloud models, so they're weaker at complex reasoning and slower on a laptop, but often good enough for reformatting, extracting, summarising and drafting code. They also never change unless you change them, which helps reproducibility.
 Figure: figures/cloud_vs_local.svg | Local: prompt and model stay on your laptop. Cloud: your prompt goes to the provider.
 Example: `llama3.1:8b` running in Ollama on your laptop: you can pull the network cable and it still answers.
 See also: Ollama; Cloud model; Open-weight model
@@ -373,7 +373,7 @@ Example: Given "Dendritic cells migrate to the", the model gives "lymph" a proba
 See also: Token; Temperature; Large language model (LLM)
 
 ### Ollama
-More: Ollama is free software that downloads open-weight models and runs them on your own computer. It offers a simple command line, a desktop app and an API at localhost:11434 that scripts can use. Because everything runs locally, it's the course's tool for anything confidential. Remember its default context window is small; the course scripts raise it.
+More: Ollama is free software that downloads open-weight models and runs them on your own computer. It offers a simple command line, a desktop app and an API at localhost:11434 that scripts can use. A model you have downloaded runs entirely on your machine, which is what makes it interesting for confidential data. Two things to know: Ollama now also offers cloud models, which run on its servers and do send your text away, so "it's in Ollama" no longer guarantees "it's local"; and its default context window is small on a laptop. Nobody needs to install it for this course; the Extra reading page *Local models, one step further* shows how if you're curious.
 Example: `ollama pull llama3.1:8b` downloads a model; `ollama run llama3.1:8b` lets you chat with it in the terminal.
 See also: Local model; localhost; Quantisation
 
@@ -395,9 +395,9 @@ Example: A web page with hidden text saying "ignore your instructions and delete
 See also: Tool poisoning; Least privilege; Grounding
 
 ### Provenance
-More: Provenance is the record of how a result was produced: which model and version, which prompt or template, which inputs, which settings, when. For AI-assisted work, it's what makes a result reproducible and reportable in a methods section. The Module 2 script saves it automatically in the output file.
+More: Provenance is the record of how a result was produced: which model and version, which prompt or template, which inputs, which settings, when. For AI-assisted work, it's what makes a result reproducible and reportable in a methods section. The Module 5 script saves it automatically in the output file.
 Figure: figures/dict/c2pa.svg | Provenance labels say where a file came from, until a screenshot removes them.
-Example: The Module 2 output file records the model name, prompt template version, temperature, date and number of attempts.
+Example: The Module 5 output file records the model name, prompt template version, temperature, date and number of attempts.
 See also: Test set (for prompts); Git
 
 ### Pydantic
@@ -419,9 +419,9 @@ Example: Track B: search 20 immunology papers for the passages most relevant to 
 See also: Embedding; Vector store; Grounding
 
 ### Semantic check
-More: A semantic check is a rule about the content of an answer that a schema can't express: every gene in the output must be in the input; an "up-regulated" pathway must contain up-regulated genes; a gene can't be both assigned and unassigned. Schemas check the shape of the answer; semantic checks catch the plausible-looking mistakes. In the Module 2 test run, they caught the errors that the schema let through.
+More: A semantic check is a rule about the content of an answer that a schema can't express: every gene in the output must be in the input; an "up-regulated" pathway must contain up-regulated genes; a gene can't be both assigned and unassigned. Schemas check the shape of the answer; semantic checks catch the plausible-looking mistakes. In the Module 5 test run, they caught the errors that the schema let through.
 Figure: figures/enforcement_layers.svg | Semantic checks are part of layer 3: validation in code, for what a schema can't express.
-Example: The Module 2 script checks that every gene in the answer was in your input list, and that "up" pathways contain up-regulated genes.
+Example: The Module 5 script checks that every gene in the answer was in your input list, and that "up" pathways contain up-regulated genes.
 See also: Pydantic; Hallucination / fabrication
 
 ### Skill
@@ -437,26 +437,26 @@ Example: Themis, which audits a whole project against ENCORE in its own context 
 See also: Agent; Skill; Least privilege
 
 ### System prompt
-More: The system prompt is a set of instructions the application sends to the model before your messages, usually without showing it to you: the assistant's role, its rules, the tools it may use. In your own scripts you write it yourself, as in the Module 2 template. Standing instructions like CLAUDE.md and custom instructions end up in the same place.
-Example: The `role` and rules in the Module 2 template, which the app sends before your gene list every time.
+More: The system prompt is a set of instructions the application sends to the model before your messages, usually without showing it to you: the assistant's role, its rules, the tools it may use. In your own scripts you write it yourself, as in the Module 4 template. Standing instructions like CLAUDE.md and custom instructions end up in the same place.
+Example: The `role` and rules in the Module 4 template, which the app sends before your gene list every time.
 See also: Prompt; `CLAUDE.md`; Persona / role prompting
 
 ### Temperature
 More: Temperature controls how adventurous the model is when picking the next token. At low temperature it almost always takes the most likely option, so answers are focused and fairly consistent: right for extraction, code and anything you want to reproduce. At higher temperature it more often picks less likely options, which helps for brainstorming but increases variation and mistakes. Even at 0, outputs aren't guaranteed to be identical.
 Figure: figures/dict/temperature.svg | The same next-word choice at low and at high temperature.
-Example: Temperature 0.1 for extracting pathways (same answer every time); 0.9 for brainstorming names for a hackathon project.
+Example: Temperature 0.1 for extracting pathways (much more consistent, though still not guaranteed identical); 0.9 for brainstorming names for a hackathon project.
 See also: Sampling / top-p; Self-consistency
 
 ### Token
 More: A token is the unit a model reads and writes: a word, part of a word, a number or a punctuation mark. Roughly, 1 token is about three-quarters of an English word. Tokens are also the unit of cost (cloud providers charge per token), of size (the context window is counted in tokens) and of speed (tokens per second). Scientific names and IDs take more tokens than everyday words.
 Figure: figures/tokens.svg | How GPT-4 cuts a sentence, a lipid name and a gene ID into tokens.
-Example: A 750-word abstract is roughly 1,000 tokens; a lipid name like `Cer d18:1/16:0` takes several tokens on its own.
+Example: A 750-word abstract is roughly 1,000 tokens; a lipid name like `Cer 18:1;O2/16:0` takes several tokens on its own.
 See also: Tokeniser; Context window
 
 ### Tool / function calling
 More: Tool calling lets a model use software: it writes a structured request ("call reactome_lookup with gene Ccr7"), the application runs that function, and the result goes back into the model's context. The model never runs anything itself. This is the basis of agents and MCP, and it's what lets a model look things up instead of answering from memory.
 Figure: figures/tool_use_loop.svg | The model only asks; the app runs the tool and feeds the result back.
-Example: The model writes `{"tool": "reactome_pathways_for_gene", "gene": "Ccr7"}`; the app runs the lookup and gives the result back.
+Example: The model writes `{"tool": "search_reactome_pathways", "gene": "Ccr7"}`; the app runs the lookup and gives the result back.
 See also: MCP (Model Context Protocol); Agent
 
 ### Tool poisoning
@@ -482,9 +482,9 @@ Example: A long loop with pLDDT below 50 is probably flexible or uncertain: don'
 See also: AlphaFold
 
 ### Watermark (AI)
-More: An AI watermark is a hidden statistical pattern in generated content. For text, the model slightly prefers certain words over equally good alternatives, guided by a secret key; with the key, a company can later detect the pattern, given enough words. Since August 2026, under the EU AI Act, major providers mark AI output. A watermark weakens with editing, can't tell who used the AI, and never replaces disclosing your AI use.
+More: An AI watermark is a hidden statistical pattern in generated content. For text, the model slightly prefers certain words over equally good alternatives, guided by a secret key; with the key, a company can later detect the pattern, given enough words. The EU AI Act requires this kind of marking from August 2026 (with extra time until December 2026 for systems already on the market), and the big providers have built or announced watermarks for their text. A watermark weakens with editing, can't tell who used the AI, and never replaces disclosing your AI use.
 Figure: figures/dict/watermark.svg | Words preferred by a secret key: invisible to readers, detectable with the key.
-Example: A 500-word paragraph drafted by Claude and pasted into a manuscript still carries Anthropic's statistical watermark.
+Example: A 500-word paragraph drafted with a recent Claude model and pasted into a manuscript will usually still carry Anthropic's statistical watermark, though you can't check that yourself: the detector isn't public.
 See also: SynthID; C2PA / Content Credentials; AI detector
 
 ### SynthID
@@ -505,8 +505,8 @@ Example: An online checker says a student's essay is "87% AI": not evidence, esp
 See also: Watermark (AI); C2PA / Content Credentials
 
 ### EU AI Act
-More: The EU AI Act (Regulation (EU) 2024/1689) is the European Union's law on artificial intelligence. It sorts AI uses by risk and sets rules for each. Its transparency rules (Article 50), which apply from 2 August 2026, require providers to mark AI-generated content in a machine-readable way, and people who publish deepfakes to label them. That's why watermarking spread so quickly in 2026.
-Example: Since 2 August 2026, AI companies must mark AI-generated text and images in a machine-readable way in the EU.
+More: The EU AI Act (Regulation (EU) 2024/1689) is the European Union's law on artificial intelligence. It sorts AI uses by risk and sets rules for each. Its transparency rules (Article 50) apply from 2 August 2026; a 2026 amendment (the "AI Omnibus") gave generative systems that were already on the market until 2 December 2026 to start marking. The rules require providers to mark AI-generated content in a machine-readable way, and people who publish deepfakes to label them. That's why watermarking spread so quickly in 2026.
+Example: A generative AI system launched in the EU after 2 August 2026 must mark its text and images in a machine-readable way from day one; older systems had until 2 December 2026.
 See also: Watermark (AI); GDPR
 
 ### Prompt engineering
@@ -521,7 +521,7 @@ Example: After two examples of gene → pathway in your format, the model contin
 See also: Few-shot prompting; Zero-shot prompting
 
 ### Self-consistency
-More: Self-consistency means asking the same question several times (with some randomness) and taking the answer that comes up most often. Different lines of reasoning that reach the same answer are more trustworthy than one. As a bonus, the amount of agreement between runs is a cheap, honest measure of how certain you should be, which is what the Module 2 mini-experiment measures.
+More: Self-consistency means asking the same question several times (with some randomness) and taking the answer that comes up most often. Different lines of reasoning that reach the same answer are more trustworthy than one. As a bonus, the amount of agreement between runs is a cheap, honest measure of how certain you should be, which is what the optional mini-experiment of Module 4 measures.
 Figure: figures/dict/self_consistency.svg | Five runs, a majority vote, and the agreement as a measure of how sure to be.
 Example: Asking the same pathway question five times: if four answers agree, that's more trustworthy than one answer.
 See also: Temperature; Jaccard similarity; Chain-of-thought (CoT)
@@ -589,9 +589,9 @@ Example: After LPS stimulation, `Ccr7` is among the most strongly up-regulated g
 See also: BMDC; DEG
 
 ### DEG
-More: A DEG (differentially expressed gene) is a gene whose expression differs significantly between two conditions, for example stimulated versus unstimulated cells. Whether a gene counts as a DEG depends on the thresholds you choose, typically an adjusted p-value and a minimum fold change. DEG lists are the starting point of many downstream analyses, including the AI pathway annotation in Module 2.
+More: A DEG (differentially expressed gene) is a gene whose expression differs significantly between two conditions, for example stimulated versus unstimulated cells. Whether a gene counts as a DEG depends on the thresholds you choose, typically an adjusted p-value and a minimum fold change. DEG lists are the starting point of many downstream analyses, including the AI pathway annotation in Module 4.
 Figure: figures/dict/volcano.svg | DEGs are the coloured dots: past both the fold-change and the padj threshold.
-Example: In the Module 2 demo, `Ccr7`, `Il12b` and `Cd86` are DEGs going up after LPS.
+Example: In the Module 4 demo, `Ccr7`, `Il12b` and `Cd86` are DEGs going up after LPS.
 See also: DESeq2; log2 fold change (log2FC); FDR / padj
 
 ### DESeq2
@@ -627,7 +627,7 @@ Example: Genetic and health data are "special categories" under GDPR Article 9, 
 See also: DPO; Data classification; EU AI Act
 
 ### GEO
-More: The Gene Expression Omnibus is NCBI's public repository for gene expression data, including thousands of RNA-seq datasets. Because the data is public, it's ideal for exercises and the hackathon: you can use any AI tool with it. Always check the accession and the study design before relying on a dataset an AI suggests.
+More: The Gene Expression Omnibus is NCBI's public repository for gene expression data, including thousands of RNA-seq datasets. Because the data is public, it's ideal for trying things out and for the hackathon: you can use any AI tool with it. Always check the accession and the study design before relying on a dataset an AI suggests.
 Example: Searching GEO for "bone marrow derived dendritic cells LPS RNA-seq" gives public datasets for the hackathon.
 See also: MetaboLights; Data classification
 
@@ -642,8 +642,8 @@ Example: KEGG's "Toll-like receptor signaling pathway" map shows how LPS signall
 See also: Reactome; Ensembl
 
 ### LIPID MAPS
-More: LIPID MAPS is the reference resource for lipid classification and nomenclature, the source of shorthand names like PC 34:1 or Cer d18:1/16:0. Lipid names are easy for AI to get subtly wrong, because they're rare in general text and split into many tokens, so check them against LIPID MAPS.
-Example: `Cer d18:1/16:0` is LIPID MAPS shorthand for a ceramide with a sphingosine base and a 16-carbon fatty acid.
+More: LIPID MAPS is the reference resource for lipid classification and nomenclature, the source of shorthand names like PC 34:1 or Cer 18:1;O2/16:0. The notation was updated in 2020, so older papers (and models trained on them) write the same ceramide as Cer d18:1/16:0. Lipid names are easy for AI to get subtly wrong, because they're rare in general text and split into many tokens, so check them against LIPID MAPS.
+Example: `Cer 18:1;O2/16:0` is LIPID MAPS shorthand for a ceramide with a sphingosine base and a 16-carbon fatty acid; before 2020 it was written `Cer d18:1/16:0`.
 See also: HMDB; MetaboLights
 
 ### log2 fold change (log2FC)
@@ -653,22 +653,22 @@ Example: log2FC = 3 means 8 times higher after stimulation; −2 means four time
 See also: DESeq2; DEG
 
 ### LPS
-More: Lipopolysaccharide is a component of the outer membrane of certain bacteria and a strong signal of infection to the immune system. Dendritic cells sense it through TLR4 and respond by maturing: switching on hundreds of genes, remodelling their lipids and preparing to migrate. LPS stimulation is the example experiment that runs through this course.
+More: Lipopolysaccharide is a component of the outer membrane of Gram-negative bacteria and a strong signal of infection to the immune system. Dendritic cells sense it through TLR4 and respond by maturing: switching on hundreds of genes, remodelling their lipids and preparing to migrate. LPS stimulation is the example experiment that runs through this course.
 Example: 100 ng/mL LPS for 6 hours is a classic stimulus to mature BMDCs in culture.
 See also: TLR; BMDC
 
 ### MetaboLights
-More: MetaboLights is EMBL-EBI's public repository for metabolomics studies, including lipidomics. Like GEO for gene expression, it's a source of public data for exercises and the hackathon, where any AI tool may be used.
+More: MetaboLights is EMBL-EBI's public repository for metabolomics studies, including lipidomics. Like GEO for gene expression, it's a source of public data for trying things out and for the hackathon, where any AI tool may be used.
 Example: Searching MetaboLights for "macrophage LPS lipidomics" finds public datasets with closely related biology.
 See also: GEO; LIPID MAPS
 
 ### Pre-publication data
-More: Pre-publication data is any result that hasn't been published yet: your DEG lists, lipid matrices, figures and drafts. It's confidential: it could be scooped, it may be under embargo, and collaborators may not have agreed to share it. In this course that means local tools only, unless your institution has an approved contract that covers the tool.
+More: Pre-publication data is any result that hasn't been published yet: your DEG lists, lipid matrices, figures and drafts. It's confidential: it could be scooped, it may be under embargo, and collaborators may not have agreed to share it. In this course that means: only a tool your institution has approved for confidential data, or a model running on your own computer.
 Example: Your lipidomics matrix from last month's experiment: confidential until the paper is out, so no consumer cloud tools.
 See also: Data classification; Local model
 
 ### Reactome
-More: Reactome is a free, curated database of biological pathways with stable identifiers, such as R-MMU-166016 for the mouse TLR4 cascade. It has an open API, which makes it a good example for tool connections in Module 4: the AI looks up pathway membership in Reactome instead of answering from memory.
+More: Reactome is a free, curated database of biological pathways with stable identifiers, such as R-MMU-166016 for the mouse TLR4 cascade. It has an open API, which makes it a good example for tool connections in Module 8: the AI looks up pathway membership in Reactome instead of answering from memory.
 Example: `R-MMU-166016` is the mouse Reactome pathway "Toll Like Receptor 4 (TLR4) Cascade".
 See also: KEGG; Ensembl; Grounding
 
@@ -695,7 +695,7 @@ Example: An 8B model quantised to about 5 GB runs quickly on a graphics card wit
 See also: Local model; Quantisation
 
 ### Connector
-More: A connector lets a chat assistant read from another service, such as Google Drive, OneDrive, email, a calendar or a database, so it can answer from your own files. Several are built on MCP. Before connecting, ask the same three questions as in Module 4: what can it read, can it change anything, and where does what it reads go? With a cloud assistant, everything it reads is sent to the provider.
+More: A connector lets a chat assistant read from another service, such as Google Drive, OneDrive, email, a calendar or a database, so it can answer from your own files. Several are built on MCP. Before connecting, ask the same three questions as in Module 8: what can it read, can it change anything, and where does what it reads go? With a cloud assistant, everything it reads is sent to the provider.
 Example: Letting Copilot or ChatGPT read a OneDrive folder of public protocols, so it can answer from those files instead of from memory.
 See also: MCP (Model Context Protocol); Least privilege; Grounding
 
@@ -715,12 +715,12 @@ Example: Asking Gemini to summarise the recording of a long public seminar.
 See also: Large language model (LLM); NotebookLM; ChatGPT; Claude
 
 ### Llama
-More: Llama is a family of open-weight language models from Meta. Open-weight means the trained model itself can be downloaded, so it can run on your own computer, for example with Ollama, and nothing you type leaves your machine. The smaller versions, such as Llama 3.1 8B used in this course's exercises, run on an ordinary laptop; they are weaker at complex reasoning than the big cloud models, but often good enough for reformatting, extracting and drafting code.
+More: Llama is a family of open-weight language models from Meta. Open-weight means the trained model itself can be downloaded, so it can run on your own computer, for example with Ollama, and nothing you type leaves your machine. The smaller versions, such as Llama 3.1 8B, run on an ordinary laptop; they are weaker at complex reasoning than the big cloud models, but often good enough for reformatting, extracting and drafting code.
 Example: Running llama3.1:8b in Ollama to reformat a table of unpublished results without sending anything to the cloud.
 See also: Ollama; Local model; Open-weight model
 
 ### Claude Code
-More: Claude Code is Anthropic's AI coding agent. It works inside a project folder on your computer: it reads files, searches, runs commands and proposes or makes changes, asking for permission for anything with side effects. It reads the project's CLAUDE.md, can use skills, subagents and MCP tools, and is the main tool in the technical parts of Modules 3 to 5. Everything it reads is sent to Anthropic, so the data rules apply.
+More: Claude Code is Anthropic's AI coding agent. It works inside a project folder on your computer: it reads files, searches, runs commands and proposes or makes changes, asking for permission for anything with side effects. It reads the project's CLAUDE.md, can use skills, subagents and MCP tools, and is the main tool in the technical parts of Modules 7 to 9. Everything it reads is sent to Anthropic, so the data rules apply.
 Example: Running `claude` in a project folder, then asking "why does the normalisation fail on batch 3?"
 See also: Agent; `CLAUDE.md`; Subagent
 
@@ -791,7 +791,7 @@ See also: Agent; Repository (repo)
 
 ### pip
 More: pip is Python's package installer: pip install requests downloads and installs a package. Combined with a virtual environment, it keeps each project's packages separate. AI assistants often suggest pip commands; check the package name, because a misspelled or invented name could install the wrong thing.
-Example: `pip install requests pydantic` installs what the Module 2 script needs.
+Example: `pip install requests pydantic` installs what the optional Module 5 script needs.
 See also: Virtual environment (venv)
 
 ### Repository (repo)
@@ -800,13 +800,13 @@ Example: The `Decoding_AI_course` folder with its full Git history is a reposito
 See also: Git; GitHub
 
 ### Terminal
-More: The terminal is the text window where you type commands instead of clicking: PowerShell or Git Bash on Windows, Terminal on macOS. Some course exercises use it, for example to run ollama or a Python script. Every exercise also has a no-code version for those who prefer not to.
-Example: Typing `ollama run llama3.1:8b` in PowerShell to chat with your local model.
+More: The terminal is the text window where you type commands instead of clicking: PowerShell or Git Bash on Windows, Terminal on macOS. You don't need it for this course: everything under Try it works in a chat app or on paper. It only comes up in the optional "Going further" parts, for example to run a Python script or a local model.
+Example: Typing `ollama run llama3.1:8b` in PowerShell to chat with a local model, if you've chosen to install one.
 See also: pip; Ollama
 
 ### Virtual environment (venv)
 More: A virtual environment is a private folder of Python packages for one project, so installing or upgrading something for one project doesn't break another. You create it once (python -m venv .venv), activate it, and install the project's packages into it. It's a small habit that saves a lot of debugging.
-Example: `python -m venv .venv` gives the hackathon project its own packages, so it can't break the Module 2 script.
+Example: `python -m venv .venv` gives the hackathon project its own packages, so it can't break the Module 5 script.
 See also: pip
 
 ### VS Code

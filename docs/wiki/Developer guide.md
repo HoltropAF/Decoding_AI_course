@@ -1,0 +1,56 @@
+This page is for anyone who edits a chapter, updates a fact, or wants to understand how the dashboard is put together. To take the course, start with [[Using the course]].
+
+## How it fits together
+
+![System map: the course files go through build_dashboard.py into one HTML file that opens offline in a browser](https://raw.githubusercontent.com/HoltropAF/Decoding_AI_course/main/docs/img/system_map.svg)
+
+The course is Markdown: a `README.md` chapter, a `self_check.md` and a `slides.md` in each module folder, plus the shared pages in `course/`. A Python script packs all of it, with the figures, a page template and a Markdown renderer, into one file, `course/dashboard.html`. That file is what participants open. It needs no server and contacts no other website; progress and notes stay in the reader's browser.
+
+| Where | What |
+|---|---|
+| `module_01_foundations/` to `module_11_hackathon_and_projects/` | One folder per module: chapter, self-check, slides, and example files |
+| `course/` | Orientation, Dictionary, references, extra reading, templates, and the dashboard's build script, template and tests |
+| `course/local_models/` | The two optional scripts for a local model |
+| `figures/` | The drawings, as SVG |
+| `docs/` | Images for the README, this wiki's source, and notes for maintainers |
+| `audit/` | The full check of the course against its sources, December 2026 |
+
+## Make a change
+
+You need Python 3.10 or newer and Git. The build uses only Python's standard library.
+
+1. Work on the `development` branch. `main` holds released versions only.
+2. Edit the Markdown. Chapters follow [`course/chapter_recipe.md`](https://github.com/HoltropAF/Decoding_AI_course/blob/main/course/chapter_recipe.md): running prose, an *In short* box per part, a no-install `## Try it: …` section at the end, written as an invitation.
+3. Rebuild and check:
+
+```bash
+python course/build_dashboard.py
+python course/build_dashboard.py --check
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s course/tests
+```
+
+4. Open `course/dashboard.html` and look at the page you changed.
+5. Commit the source and the rebuilt dashboard together.
+
+The same checks run on GitHub for every push to `development` and `main`.
+
+## Things that are easy to break
+
+**The parts of a chapter.** The build reads each chapter's `## 1. …` headings as its parts and takes the last `## Try it: …` section out to show it in the Try it step. Keep that shape.
+
+**The self-check.** On screen it is a deck of flashcards (the knowledge check and the misconceptions) and the critical questions, put together by the build; the mini-experiment is shown in the Try it step. The file keeps its named sections. `## Learning objectives`, `## Done when`, `## Mini-experiment` and `## Critical questions` are read by name. **Done when** items say what the reader understands ("You can explain…", "You know…"), never which tasks were completed, and the mini-experiment is presented as optional. Every **Done when** item ends with a hidden marker such as `<!-- checklist:m3-1 -->`; readers' ticks are stored under it, so reword an item freely but never reuse a marker for something else.
+
+**Module ids are not module numbers.** In `course/build_dashboard.py` each module has an `id` and a `num`. The number is what readers see; the id is what their progress is saved under. When two long chapters were split and three reading pages became modules in version 2, the new modules got the ids `m1b`, `m1c`, `m2b`, `m2c` and `m5b` and the others kept theirs, so that nobody's notes moved to another chapter.
+
+**The Dictionary.** `course/glossary.md` holds the terms as table rows, and `course/glossary_details.md` the longer explanation, example, figure and "see also" for each. The build warns when a "see also" name matches no term.
+
+**Dated facts.** Passages about tools, prices and rules carry a "checked on" date. When you re-check one, update the date there and in the table on the About page.
+
+## Releasing
+
+Versions follow `MAJOR.MINOR.PATCH`: a restructure is a major version, a new chapter or feature a minor one, a correction a patch. The number lives in the `VERSION` file. The steps, from changelog to tag, are in [CONTRIBUTING.md](https://github.com/HoltropAF/Decoding_AI_course/blob/main/CONTRIBUTING.md), along with the commit convention.
+
+## This wiki
+
+The wiki's pages and pictures are kept in the main repository under `docs/wiki/`, so they change together with the course. After a release, copy that folder's contents to the wiki.

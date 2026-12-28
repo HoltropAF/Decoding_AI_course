@@ -159,10 +159,7 @@ the changelog are already up to date, because every change raised them.
    git switch development
    ```
 
-7. Create a GitHub Release from the tag, using the changelog section as
-   release notes. Publishing it starts the `release-dashboard` workflow,
-   which attaches `course/dashboard.html` as it was at that tag, so
-   participants can download the one file. To attach it to an older
-   release, run that workflow by hand from the Actions tab with the tag.
+7. Optionally, create a GitHub Release from the tag, using the changelog
+   section as release notes.
 
 To see only the releases on `main`, use `git log --first-parent main`.

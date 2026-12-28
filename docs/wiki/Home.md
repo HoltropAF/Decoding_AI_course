@@ -1,6 +1,6 @@
 Decoding AI is a course for researchers who want to use AI well and question what it tells them. It is a course you read: a chapter at a time, with a small thing to try in a chat window if you feel like it, and a self-check to see what stuck. It starts with what a language model does when you press Enter, goes on to what an agent may touch, and ends with the models built for biology itself; a team hackathon is there as an optional closing event.
 
-Most people never need more than the dashboard. Download `dashboard.html` from the [latest release](https://github.com/HoltropAF/Decoding_AI_course/releases/latest), under **Assets**, and double-click it. It opens in your browser, works offline, and there is nothing to install. Choose **Begin with the orientation** and follow the modules in order.
+Most people never need more than the dashboard. Open the [course repository](https://github.com/HoltropAF/Decoding_AI_course), choose **Code → Download ZIP**, extract it, and double-click `course/dashboard.html`. It opens in your browser, works offline, and there is nothing to install. Choose **Begin with the orientation** and follow the modules in order.
 
 This wiki has three parts.
 

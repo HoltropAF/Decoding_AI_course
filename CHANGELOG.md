@@ -4,18 +4,6 @@ All notable changes to the course are listed here, newest first.
 Versions follow `MAJOR.MINOR.PATCH` as described in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## [3.0.0] - 2026-12-28
-
-- Version 3: the course is one file. Download `dashboard.html` from the release page and open it; nothing else is needed. The chapters are unchanged since version 2.
-
-## [2.3.0] - 2026-12-28
-
-- Releases carry the dashboard as a single file to download: a workflow attaches `dashboard.html` when a release is published, and the README and wiki point there.
-
-## [2.2.4] - 2026-12-28
-
-- Removed five pictures that only the old wiki used.
-
 ## [2.2.3] - 2026-12-28
 
 - Documentation brought up to date for the release: the orientation, About page, course README and slides describe the flashcard self-check and the "Measure it" tab.

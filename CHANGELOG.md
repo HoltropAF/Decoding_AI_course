@@ -42,6 +42,10 @@ This will be version 2.0.0: the modules are renumbered.
 - "Extra reading" is one shelf of five reference pages (Prompt cookbook,
   Limits & workarounds, Which tool for which job?, Local models, Timeline);
   the separate "Deep dives" shelf is gone.
+- A calmer start page and menu. The route is a list of parts; only the
+  part you are in is open, in the menu too. Returning visitors get a
+  short welcome with a Continue button, and the "made with AI" note sits
+  at the bottom of the page instead of over it.
 - The facilitator guide centres on discussion and the critical questions.
 - The README follows the layout of my other projects, with new
   screenshots; the wiki's source now lives in `docs/wiki/`.

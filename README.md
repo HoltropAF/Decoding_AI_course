@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/readme-mobile-home.png" alt="The dashboard on a phone: the module cards grouped in parts, with Orientation under Start here, then Part 1, Understand it, and Part 2, Use it well" width="150">
+  <img src="docs/img/readme-mobile-home.png" alt="The dashboard on a phone: the route as a list of parts, with Start here open and Parts 1 to 4 and the team event folded below it" width="150">
   <img src="docs/img/readme-mobile-chapter.png" alt="A figure in Module 1 showing how a model scores every possible next token, picks one and repeats" width="150">
   <img src="docs/img/readme-mobile-dictionary.png" alt="The Dictionary's entry for Attention: a short definition, a longer explanation and a drawing" width="150">
   <img src="docs/img/readme-mobile-practice.png" alt="The Try it step of Module 1, catch a model guessing: four small checks you can run in any chat assistant" width="150">

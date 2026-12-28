@@ -204,12 +204,12 @@ MODULES = [
 # The route in four parts. A part groups modules on the start page and in the menu;
 # it changes nothing about ids, numbers or saved progress.
 PARTS = [
-    {"id": "start", "label": "Start here", "modules": ["m0"]},
+    {"id": "start", "label": "Start here", "blurb": "What the course is for and how it works.", "modules": ["m0"]},
     {"id": "p1", "label": "Part 1 · Understand it", "blurb": "What AI is, how it works, and what is safe to do with it.", "modules": ["m1", "m1b", "m1c"]},
     {"id": "p2", "label": "Part 2 · Use it well", "blurb": "How to ask, how to check what comes back, and what the rules are when you write with it.", "modules": ["m2", "m2b", "m2c"]},
     {"id": "p3", "label": "Part 3 · Go further", "blurb": "Standing instructions, connected data and agents: what is possible beyond a chat window.", "modules": ["m3", "m4", "m5"]},
     {"id": "p4", "label": "Part 4 · In biology", "blurb": "Models built for sequences, cells and spectra, and how to read the papers about them.", "modules": ["m5b"]},
-    {"id": "close", "label": "Team event", "modules": ["m6"]},
+    {"id": "close", "label": "Team event", "blurb": "An optional two-day hackathon in small teams, for those who want to build something.", "modules": ["m6"]},
 ]
 
 RESOURCES = [

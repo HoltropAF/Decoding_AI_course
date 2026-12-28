@@ -671,11 +671,27 @@ __MARKED__</script>
   .mods7 .bar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; margin-top: auto; }
   .mods7 .bar span { display: block; height: 100%; background: var(--well-on); }
   .mods7 .team a { background: var(--amber-soft); }
-  .partrow { display: flex; flex-wrap: wrap; gap: 14px 14px; }
-  .partgroup { flex: var(--n) 1 calc(var(--n) * 128px); min-width: 0; display: flex; flex-direction: column; }
-  .partgroup > .label { display: block; margin: 0 0 6px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .partgroup .mods7 { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); flex: 1; }
-  @media (max-width: 700px) { .partgroup { flex-basis: 100%; } .partgroup .mods7 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
+  .partlist { display: grid; gap: 8px; }
+  .partcard { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .partcard.current { border-color: var(--well-on); }
+  .parthead { display: grid; grid-template-columns: auto minmax(170px, auto) minmax(0, 1fr) auto 90px 34px; gap: 12px; align-items: center; width: 100%; padding: 11px 14px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .parthead:hover, .parthead:focus-visible { background: var(--surface-2); }
+  .parthead .chev { color: var(--muted); transition: transform .15s; font-size: 16px; line-height: 1; }
+  .parthead[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .parthead .ptitle { font-family: var(--font-head); font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .parthead .pblurb { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .parthead .pmeta, .parthead .pcount { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .parthead .pcount { text-align: right; }
+  .parthead .pbar { height: 4px; border-radius: 2px; background: var(--surface-2); overflow: hidden; }
+  .parthead .pbar span { display: block; height: 100%; background: var(--well-on); }
+  .partbody { padding: 2px 14px 14px; }
+  .partbody .mods7 { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  @media (max-width: 700px) { .parthead { grid-template-columns: auto minmax(0, 1fr) auto; } .parthead .pblurb, .parthead .pbar, .parthead .pmeta { display: none; } .partbody .mods7 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } }
+  .navgroup > .partbtn { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px; align-items: center; width: 100%; padding: 8px 8px 3px; background: none; border: 0; cursor: pointer; text-align: left; font-size: 10.5px; }
+  .navgroup > .partbtn:hover, .navgroup > .partbtn:focus-visible { color: var(--ink); }
+  .navgroup > .partbtn .chev { transition: transform .15s; }
+  .navgroup > .partbtn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .navgroup > .partbtn .navcount { font-size: 10.5px; }
   .navgroup > .label.partlabel { display: block; padding: 9px 8px 2px; font-size: 10.5px; }
   .progbig { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 32px; align-items: center; }
   @media (max-width: 600px) { .progbig { grid-template-columns: 1fr; justify-items: center; } }
@@ -719,8 +735,7 @@ __MARKED__</script>
   .pactions .btn { padding: 5px 11px; font-size: 13px; }
   /* sticky "made with AI" banner at the bottom of every page */
   main { padding-block-end: 40px; }
-  main:has(> .aibar) { padding-block-end: 64px; }
-  .aibar { position: fixed; bottom: 0; left: 360px; right: 0; z-index: 15; margin: 0; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: center; text-align: center; font-size: 13px; background: var(--amber-soft); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(15, 40, 48, 0.06); }
+  .aibar { margin: 18px 0 0; border-radius: 12px; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: center; text-align: center; font-size: 13px; background: var(--amber-soft); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(15, 40, 48, 0.06); }
   .aibar a { color: var(--accent-text); font-weight: 600; }
   .aibar .short { display: none; }
   @media (max-width: 880px) { .aibar { left: 0; } }
@@ -1415,6 +1430,20 @@ __MARKDOWN_VIEW__
     return box;
   }
 
+  /* The part a reader is in: the open module's, else the last one visited, else the first unfinished. */
+  var sideOpenParts = {};
+  function partOf(modId) { return (DATA.parts || []).filter(function (p) { return p.modules.indexOf(modId) >= 0; })[0] || null; }
+  function currentPartId(route) {
+    var id = null;
+    if (route && route.kind === "mod") id = route.mod.id;
+    else {
+      var last = state.last && parseRouteString(state.last);
+      if (last && last.mod) id = last.mod.id;
+      else { var nx = stats().next; id = nx ? nx.id : "m0"; }
+    }
+    var p = partOf(id);
+    return p ? p.id : "start";
+  }
   function renderSide(route) {
     var nav = document.getElementById("nav");
     nav.textContent = "";
@@ -1451,8 +1480,21 @@ __MARKDOWN_VIEW__
     var g1 = el("div", { class: "navgroup" }, [el("span", { class: "label", text: "Course" })]);
     MODULES.forEach(function (m) {
       var n = doneCount(m), active = route.kind === "mod" && route.mod.id === m.id;
-      var part = (DATA.parts || []).filter(function (p) { return p.modules[0] === m.id && p.id !== "start"; })[0];
-      if (part) g1.appendChild(el("span", { class: "label partlabel", text: part.label }));
+      var part = partOf(m.id), curPart = currentPartId(route);
+      var grouped = part && part.id !== "start";
+      var open = !grouped || (sideOpenParts[part.id] !== undefined ? sideOpenParts[part.id] : part.id === curPart);
+      if (grouped && part.modules[0] === m.id) {
+        var pd = 0, pt = 0;
+        part.modules.forEach(function (id) { var pm = modById(id); if (pm) { pd += doneCount(pm); pt += pm.done.length; } });
+        var pb = el("button", { type: "button", class: "label partbtn", "aria-expanded": open ? "true" : "false" }, [
+          el("span", { class: "chev", "aria-hidden": "true", text: "\u203a" }),
+          el("span", { text: part.label }),
+          el("span", { class: "navcount", text: pd + "/" + pt })
+        ]);
+        (function (pid, isOpen) { pb.addEventListener("click", function () { sideOpenParts[pid] = !isOpen; renderSide(parseRoute()); }); })(part.id, open);
+        g1.appendChild(pb);
+      }
+      if (!open) return;
       g1.appendChild(el("a", {
         class: "navitem" + (active ? " active" : "") + (n === m.done.length ? " complete" : ""),
         href: "#" + m.id + "." + (active ? route.step.key : m.steps[0].key),
@@ -1615,29 +1657,53 @@ __MARKDOWN_VIEW__
     hero.appendChild(el("div", { class: "text" }, [
       el("span", { class: "label", text: returning ? "Welcome back" : "Start here" }),
       el("h2", { class: "hello", text: returning ? "Good to see you again." : "Hello, and welcome!" }),
-      el("p", { class: "lead", html: "Welcome to <strong>Decoding AI</strong>, the AI whisperer\u2019s guide to intelligence: a course we do together, as colleagues and friends, about using AI tools well in our lipidomics, metabolomics, RNA-seq and immunology work." }),
-      el("p", { text: "The goal isn't to build AI, but to use it well: to understand roughly how it works, to know the current debates and its limits, to use it in your daily work, and to prompt it so you get what you need. No programming needed. Every module reads like a chapter of a friendly textbook, from “what is a token?” to a team hackathon. Take your time, grab a coffee, and skip what you already know. No exams, no grades, no stupid questions." }),
+      returning ? el("p", { class: "lead", text: "Pick up where you left off, or open another part below." }) : null,
+      returning ? null : el("p", { class: "lead", html: "Welcome to <strong>Decoding AI</strong>, the AI whisperer\u2019s guide to intelligence: a course we do together, as colleagues and friends, about using AI tools well in our lipidomics, metabolomics, RNA-seq and immunology work." }),
+      returning ? null : el("p", { text: "The goal isn't to build AI, but to use it well: to understand roughly how it works, to know the current debates and its limits, to use it in your daily work, and to prompt it so you get what you need. No programming needed. Every module reads like a chapter of a friendly textbook, from “what is a token?” to a team hackathon. Take your time, grab a coffee, and skip what you already know. No exams, no grades, no stupid questions." }),
       el("div", { class: "actions" }, [primary,
         s.next && (!last || last.mod.id !== s.next.id) ? el("a", { class: "btn big", href: "#" + s.next.id + "." + s.next.steps[0].key, text: "First unfinished: Module " + parseInt(s.next.num, 10) }) : null,
-        el("a", { class: "btn big", href: "#m1.guide", text: "New to AI? Start with the basics" })]),
-      el("div", { class: "golinks", "aria-label": "Quick links" }, [
+        returning ? null : el("a", { class: "btn big", href: "#m1.guide", text: "New to AI? Start with the basics" })]),
+      returning ? null : el("div", { class: "golinks", "aria-label": "Quick links" }, [
         el("a", { href: "#res.about", text: "About & how to use it" }),
         el("a", { href: "#dict", text: "Dictionary" }),
         el("a", { href: "#res.references", text: "References" })
       ])
     ]));
-    hero.appendChild(tokenStrip());
+    if (!returning) hero.appendChild(tokenStrip());
     page.appendChild(hero);
 
     /* ---- 2. The modules ---- */
-    var journey = el("div", { class: "partrow" });
-    var partLists = {};
-    (DATA.parts || [{ id: "all", label: "", modules: MODULES.map(function (m) { return m.id; }) }]).forEach(function (part) {
+    var journey = el("div", { class: "partlist" });
+    var partLists = {}, curPartId = currentPartId(null);
+    function partTime(mods) {
+      var mins = 0, other = false;
+      mods.forEach(function (m) { var t = /(\d+)\s*min/.exec(m.time || ""); if (t) mins += parseInt(t[1], 10); else other = true; });
+      if (other && !mins) return mods[0].time;
+      var h = Math.floor(mins / 60), r = mins % 60;
+      return "about " + (h ? h + " h" + (r ? " " + r + " min" : "") : r + " min");
+    }
+    (DATA.parts || [{ id: "all", label: "The modules", modules: MODULES.map(function (m) { return m.id; }) }]).forEach(function (part) {
+      var mods = part.modules.map(modById).filter(Boolean), total = 0, n = 0;
+      mods.forEach(function (m) { total += m.done.length; n += doneCount(m); });
+      var open = part.id === curPartId || part.id === "all";
       var list = el("ol", { class: "mods7" });
       part.modules.forEach(function (id) { partLists[id] = list; });
-      journey.appendChild(el("div", { class: "partgroup", style: "--n: " + part.modules.length, title: part.blurb || "" }, [
-        el("span", { class: "label", text: part.label }), list
-      ]));
+      var head = el("button", { type: "button", class: "parthead", "aria-expanded": open ? "true" : "false" }, [
+        el("span", { class: "chev", "aria-hidden": "true", text: "\u203a" }),
+        el("span", { class: "ptitle", text: part.label }),
+        el("span", { class: "pblurb", text: part.blurb || "" }),
+        el("span", { class: "pmeta", text: (mods.length === 1 ? "1 module" : mods.length + " modules") + " \u00b7 " + partTime(mods) }),
+        el("span", { class: "pbar", title: n + " of " + total + " done" }, [el("span", { style: "width:" + (total ? Math.round(100 * n / total) : 0) + "%" })]),
+        el("span", { class: "pcount", text: n + "/" + total })
+      ]);
+      var body = el("div", { class: "partbody" }, [list]);
+      if (!open) body.hidden = true;
+      head.addEventListener("click", function () {
+        var isOpen = head.getAttribute("aria-expanded") === "true";
+        head.setAttribute("aria-expanded", isOpen ? "false" : "true");
+        body.hidden = isOpen;
+      });
+      journey.appendChild(el("div", { class: "partcard" + (part.id === curPartId ? " current" : "") }, [head, body]));
     });
     MODULES.forEach(function (m) {
       var total = m.done.length, n = doneCount(m), pct = total ? Math.round(100 * n / total) : 0;
@@ -1653,7 +1719,7 @@ __MARKDOWN_VIEW__
       ]));
     });
     page.appendChild(el("section", { class: "card block", "aria-label": "The modules" }, [
-      el("div", { class: "section-title" }, [el("h3", { text: "The modules" }), el("p", { text: "Four parts, in order: understand it, use it well, go further, and AI in biology. The hackathon is an optional team event at the end. Click a card to open it." })]),
+      el("div", { class: "section-title" }, [el("h3", { text: "The route" }), el("p", { text: "Four parts, in order. The one you are in is open; click another to look inside." })]),
       journey
     ]));
 
